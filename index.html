@@ -89,15 +89,38 @@
                 <!-- Create New Event -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
                     <h3 class="font-extrabold text-base"><i class="fa-solid fa-plus-circle text-fuchsia-600 mr-1.5"></i>สร้างงานใหม่ (Create Event)</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                        <input id="new-ev-id" placeholder="รหัสห้อง (อังกฤษ เช่น ny2027)" class="rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-fuchsia-500">
-                        <input id="new-ev-name" placeholder="ชื่องาน (เช่น ปีใหม่ 2027)" class="sm:col-span-2 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-fuchsia-500">
-                        <input id="new-ev-pin" placeholder="PIN ของ MC (เช่น 9999)" maxlength="8" class="rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-fuchsia-500">
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-start">
+                        <div class="space-y-1">
+                            <input id="new-ev-id" placeholder="รหัสห้อง (เช่น ny2027)" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-fuchsia-500">
+                            <p class="text-[10px] text-slate-400 px-1">ใช้อังกฤษตัวเล็ก/ตัวเลขเท่านั้น (ห้ามเว้นวรรค) เพื่อใช้ทำลิงก์ QR</p>
+                        </div>
+                        <div class="sm:col-span-2 space-y-1">
+                            <input id="new-ev-name" placeholder="ชื่องาน (เช่น ปีใหม่ 2027)" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-fuchsia-500">
+                            <p class="text-[10px] text-slate-400 px-1">ชื่อที่จะแสดงบนหัวเว็บ จอใหญ่ และหน้าลงทะเบียนแขก</p>
+                        </div>
+                        <div class="space-y-1">
+                            <input id="new-ev-pin" placeholder="PIN ของ MC (เช่น 9999)" maxlength="8" inputmode="numeric" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-fuchsia-500">
+                            <p class="text-[10px] text-slate-400 px-1">รหัสให้คนคุมเวทีเข้าหน้า MC (ถ้าเว้นว่างใช้ 1234)</p>
+                        </div>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <p class="text-[11px] text-slate-400">แขกที่สแกน QR จะเข้าได้เฉพาะงานนั้นๆ และไม่เห็นหน้า Admin Hub นี้</p>
                         <button onclick="adminCreateEvent()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-amber-500 text-white text-xs font-extrabold shadow">
                             + สร้างงาน & เข้าคุมงานเลย
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin PIN Settings -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h4 class="font-extrabold text-sm"><i class="fa-solid fa-key text-amber-500 mr-1.5"></i>เปลี่ยนรหัส PIN หน้า Admin</h4>
+                        <p class="text-[11px] text-slate-400">ใช้ล็อกหน้า Admin Hub นี้ (แยกจาก PIN ของ MC ประจำแต่ละงาน)</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input id="admin-new-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="PIN ใหม่ (4-8 หลัก)" class="w-40 rounded-xl px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-amber-400">
+                        <button onclick="adminChangePin()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">
+                            บันทึก PIN
                         </button>
                     </div>
                 </div>
@@ -115,22 +138,22 @@
     </div>
 
     <!-- =========================================================
-         QR CODE MODAL (สำหรับแชร์ลิงก์แขกเข้างาน)
+         MC PIN GATE OVERLAY (ป้องกันแขกแอบเข้าหน้า ?role=mc)
          ========================================================= -->
-    <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl border border-slate-200 dark:border-slate-700 animate-pop space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-extrabold text-fuchsia-600"><i class="fa-solid fa-qrcode mr-1.5"></i>QR Code เช็กอินเข้างาน</h3>
-                <button onclick="closeQrModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-500">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+    <div id="mc-pin-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl border border-slate-200 dark:border-slate-800 animate-pop space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-fuchsia-100 dark:bg-fuchsia-900/40 text-fuchsia-600 flex items-center justify-center text-2xl mx-auto">
+                <i class="fa-solid fa-sliders"></i>
             </div>
-            <p id="qr-modal-event-name" class="text-sm font-bold text-slate-700 dark:text-slate-200"></p>
-            <div id="qr-code-box" class="bg-white p-4 rounded-2xl inline-flex items-center justify-center shadow-inner border border-slate-200 mx-auto"></div>
-            <div class="flex items-center gap-2">
-                <input id="qr-link-input" readonly class="flex-1 rounded-xl px-3 py-2 text-[11px] bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                <button onclick="copyQrLink()" class="px-3.5 py-2 rounded-xl bg-fuchsia-600 text-white text-xs font-bold shrink-0">คัดลอก</button>
+            <div>
+                <h2 class="text-lg font-extrabold">ใส่รหัส PIN ของ MC</h2>
+                <p class="text-xs text-slate-400">สำหรับผู้คุมเวทีงาน <span id="mc-pin-event-label" class="font-bold text-fuchsia-500"></span> เท่านั้น</p>
             </div>
+            <input id="mc-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full text-center tracking-widest text-2xl font-extrabold rounded-2xl px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-fuchsia-500" onkeydown="if(event.key==='Enter') unlockMcPanel()">
+            <button onclick="unlockMcPanel()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-amber-500 text-white font-extrabold btn-3d">
+                เข้าสู่แผงควบคุม MC
+            </button>
+            <a href="?" class="inline-block text-xs text-slate-400 hover:text-slate-600">← กลับหน้าหลัก</a>
         </div>
     </div>
 
@@ -152,8 +175,8 @@
                 </div>
             </div>
 
-            <!-- Role Switcher -->
-            <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-bold">
+            <!-- Role Switcher (ซ่อนอัตโนมัติในโหมดแขก/VIP/จอใหญ่) -->
+            <div id="role-switcher-box" class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-bold">
                 <button id="role-btn-guest" onclick="switchRole('guest')" class="px-2.5 py-1.5 rounded-lg transition bg-white dark:bg-slate-900 shadow text-fuchsia-600 dark:text-fuchsia-400">
                     <i class="fa-solid fa-mobile-screen-button mr-1"></i>มือถือแขก
                 </button>
@@ -169,14 +192,14 @@
             </div>
 
             <!-- Actions -->
-            <div class="hidden sm:flex items-center gap-1.5">
+            <div id="nav-actions-box" class="hidden sm:flex items-center gap-1.5">
                 <button id="btn-back-admin" onclick="goBackToAdminHub()" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold hover:opacity-80 transition">
                     <i class="fa-solid fa-arrow-left mr-1"></i>Admin Hub
                 </button>
-                <button onclick="openQrModal(EVENT_ID, state.config.eventName)" class="px-2.5 py-1.5 rounded-xl bg-fuchsia-100 dark:bg-fuchsia-900/40 text-fuchsia-700 dark:text-fuchsia-300 text-xs font-bold hover:opacity-90 transition">
+                <button id="btn-nav-qr" onclick="openQrModal(EVENT_ID, state.config.eventName)" class="px-2.5 py-1.5 rounded-xl bg-fuchsia-100 dark:bg-fuchsia-900/40 text-fuchsia-700 dark:text-fuchsia-300 text-xs font-bold hover:opacity-90 transition">
                     <i class="fa-solid fa-qrcode mr-1"></i>QR เช็กอิน
                 </button>
-                <button onclick="openPopoutScreen()" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition">
+                <button id="btn-nav-screen" onclick="openPopoutScreen()" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition">
                     <i class="fa-solid fa-up-right-from-square mr-1"></i>แยกจอใหญ่
                 </button>
                 <button onclick="toggleDarkMode()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-amber-300" title="สลับโหมดมืด/สว่าง">
@@ -528,11 +551,13 @@
         const _urlParams = new URLSearchParams(window.location.search);
         const HAS_EVENT_PARAM = _urlParams.has('event') && _urlParams.get('event').trim() !== '';
         const EVENT_ID = (_urlParams.get('event') || 'demo').trim();
+        const URL_ROLE = (_urlParams.get('role') || 'guest').trim().toLowerCase();
         const ADMIN_DEFAULT_PIN = '1234';
+        let currentAdminPin = localStorage.getItem('muan_admin_pin') || ADMIN_DEFAULT_PIN;
         let fbDb = null;
         let fbEventRef = null;
         let isRemoteUpdate = false;
-        let mcUnlocked = false;
+        let mcUnlocked = sessionStorage.getItem(`muan_mc_unlocked_${EVENT_ID}`) === '1';
         let adminUnlocked = sessionStorage.getItem('muan_admin_unlocked') === '1';
 
         try {
@@ -540,6 +565,14 @@
                 firebase.initializeApp(FIREBASE_CONFIG);
                 fbDb = firebase.database();
                 fbEventRef = fbDb.ref(`events/${EVENT_ID}/state`);
+                // โหลด Admin PIN ล่าสุดจาก Firebase (ถ้ามี)
+                fbDb.ref('settings/adminPin').once('value').then(snap => {
+                    const val = snap.val();
+                    if (val) {
+                        currentAdminPin = String(val);
+                        try { localStorage.setItem('muan_admin_pin', currentAdminPin); } catch (e) {}
+                    }
+                }).catch(() => {});
             }
         } catch (err) {
             console.warn('Firebase init warning:', err);
@@ -563,8 +596,8 @@
 
         function unlockAdminHub() {
             const input = (document.getElementById('admin-pin-input')?.value || '').trim();
-            if (input !== ADMIN_DEFAULT_PIN) {
-                return showToast('รหัส PIN ไม่ถูกต้อง (ค่าเริ่มต้น 1234)', '⚠️');
+            if (input !== currentAdminPin) {
+                return showToast('รหัส PIN ไม่ถูกต้อง', '⚠️');
             }
             adminUnlocked = true;
             sessionStorage.setItem('muan_admin_unlocked', '1');
@@ -572,6 +605,21 @@
             document.getElementById('admin-hub-content').classList.remove('hidden');
             loadAdminEventList();
             showToast('เข้าสู่ Admin Hub เรียบร้อย!', '🔓');
+        }
+
+        function adminChangePin() {
+            const newPin = (document.getElementById('admin-new-pin-input')?.value || '').trim();
+            if (newPin.length < 4) return showToast('กรุณาตั้ง PIN อย่างน้อย 4 หลักครับ', '⚠️');
+            currentAdminPin = newPin;
+            try { localStorage.setItem('muan_admin_pin', newPin); } catch (e) {}
+            if (fbDb) {
+                fbDb.ref('settings/adminPin').set(newPin)
+                    .then(() => showToast('เปลี่ยนรหัส PIN หน้า Admin เรียบร้อย!', '✅'))
+                    .catch(() => showToast('บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)', '⚠️'));
+            } else {
+                showToast('เปลี่ยนรหัส PIN เรียบร้อย (โหมดในเครื่อง)', '✅');
+            }
+            document.getElementById('admin-new-pin-input').value = '';
         }
 
         function adminLockHub() {
@@ -907,12 +955,50 @@
         // =========================================================
         // NAVIGATION
         // =========================================================
-        function switchRole(role) {
-            state.role = role;
+        function applyRoleSecurityUI(role) {
+            const isPublicRole = (role === 'guest' || role === 'vip' || role === 'screen');
             const nav = document.getElementById('top-navbar');
+            const switcher = document.getElementById('role-switcher-box');
             const backBtn = document.getElementById('btn-back-admin');
-            if (nav) nav.classList.toggle('hidden', _urlParams.get('role') === 'screen' && role === 'screen');
+            const qrBtn = document.getElementById('btn-nav-qr');
+            const screenBtn = document.getElementById('btn-nav-screen');
+
+            // ซ่อน Navbar เต็มรูปแบบเฉพาะโหมดจอใหญ่
+            if (nav) nav.classList.toggle('hidden', URL_ROLE === 'screen' && role === 'screen');
+            // แขก/VIP/จอใหญ่ ห้ามเห็นปุ่มสลับไปหน้า MC หรือ Admin Hub
+            if (switcher) switcher.classList.toggle('hidden', isPublicRole);
             if (backBtn) backBtn.classList.toggle('hidden', role !== 'mc');
+            if (qrBtn) qrBtn.classList.toggle('hidden', isPublicRole);
+            if (screenBtn) screenBtn.classList.toggle('hidden', isPublicRole);
+        }
+
+        function showMcPinGate() {
+            const overlay = document.getElementById('mc-pin-overlay');
+            const label = document.getElementById('mc-pin-event-label');
+            if (label) label.textContent = state.config.eventName || EVENT_ID;
+            if (overlay) overlay.classList.remove('hidden');
+        }
+
+        function unlockMcPanel() {
+            const input = (document.getElementById('mc-pin-input')?.value || '').trim();
+            const expectedPin = String(state.mcPin || '1234');
+            if (input !== expectedPin) {
+                return showToast('รหัส PIN ของ MC ไม่ถูกต้อง', '⚠️');
+            }
+            mcUnlocked = true;
+            sessionStorage.setItem(`muan_mc_unlocked_${EVENT_ID}`, '1');
+            document.getElementById('mc-pin-overlay')?.classList.add('hidden');
+            switchRole('mc');
+            showToast('ปลดล็อกแผงควบคุม MC เรียบร้อย!', '🔓');
+        }
+
+        function switchRole(role) {
+            if (role === 'mc' && !mcUnlocked) {
+                showMcPinGate();
+                return;
+            }
+            state.role = role;
+            applyRoleSecurityUI(role);
             ['guest', 'vip', 'screen', 'mc'].forEach(r => {
                 const viewEl = document.getElementById(`view-${r}`);
                 if (viewEl) viewEl.classList.toggle('hidden', r !== role);
@@ -1625,11 +1711,11 @@
                 showAdminHub();
                 return;
             }
-            const urlRole = _urlParams.get('role');
+            const urlRole = URL_ROLE;
             if (urlRole === 'screen' || urlRole === 'mc' || urlRole === 'guest' || urlRole === 'vip') {
                 switchRole(urlRole);
             } else {
-                renderAll(false);
+                switchRole('guest');
             }
         });
     </script>
