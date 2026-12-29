@@ -164,13 +164,13 @@
          ========================================================= -->
     <header id="app-header" class="hidden sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
+            <button onclick="goToEventHome()" title="กลับหน้าหลักของงานนี้" class="flex items-center gap-2.5 text-left hover:opacity-80 transition cursor-pointer">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-fuchsia-600 to-amber-500 text-white flex items-center justify-center font-extrabold text-lg shadow">ม</div>
                 <div>
                     <h1 id="header-event-name" class="font-extrabold text-sm sm:text-base bg-gradient-to-r from-fuchsia-600 to-amber-500 bg-clip-text text-transparent leading-tight">ม่วน (Muan)</h1>
                     <p class="text-[10px] text-slate-400">Party Hub • Real-time Sync</p>
                 </div>
-            </div>
+            </button>
 
             <!-- Role Switcher (ซ่อนอัตโนมัติสำหรับ แขก / VIP / จอใหญ่) -->
             <div id="mc-role-switcher" class="hidden flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl text-[11px] font-bold">
@@ -755,6 +755,17 @@
 
         function goToAdminHub() {
             window.location.href = window.location.pathname;
+        }
+
+        function goToEventHome() {
+            const isMcUnlocked = sessionStorage.getItem(`muan_mc_ok_${EVENT_ID}`) === '1';
+            if (isMcUnlocked) {
+                switchRole('mc');
+                switchMcTab('control');
+            } else {
+                switchRole(URL_ROLE || 'guest');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function loadAdminEvents() {
