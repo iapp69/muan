@@ -27,19 +27,21 @@
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <style>
-        body { font-family: 'Noto Sans Thai', 'Inter', sans-serif; }
-        .btn-3d { transition: transform 0.12s ease, box-shadow 0.12s ease; }
-        .btn-3d:active { transform: translateY(2px); }
+        body { font-family: 'Noto Sans Thai', 'Inter', sans-serif; background-color: #f4f1ea; color: #22201A; }
+        .dark body { background-color: #22201A; color: #f4f1ea; }
+        .btn-3d { transition: transform 0.12s ease, box-shadow 0.12s ease; box-shadow: 0 4px 0 rgba(34, 32, 26, 0.28); }
+        .btn-3d:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(34, 32, 26, 0.28); }
+        .card-depth { box-shadow: 0 8px 24px -6px rgba(34, 32, 26, 0.14), 0 2px 0 rgba(93, 77, 59, 0.12); }
         @keyframes pop { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
         .animate-pop { animation: pop 0.22s ease-out forwards; }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen transition-colors">
+<body class="bg-[#f4f1ea] dark:bg-[#22201A] text-[#22201A] dark:text-[#f4f1ea] min-h-screen transition-colors">
 
     <!-- Toast Notification -->
-    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-extrabold shadow-2xl flex items-center gap-2 animate-pop">
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-2xl bg-[#22201A] dark:bg-[#BA9F6E] text-[#f4f1ea] dark:text-[#22201A] text-xs font-extrabold shadow-2xl flex items-center gap-2 animate-pop">
         <span id="toast-icon">✅</span>
         <span id="toast-msg">บันทึกเรียบร้อย</span>
     </div>
@@ -47,19 +49,19 @@
     <!-- =========================================================
          ADMIN PIN GATE (เข้าเมื่อไม่มี ?event=...)
          ========================================================= -->
-    <section id="view-admin-pin" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-fuchsia-600 via-purple-700 to-amber-500">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 max-w-sm w-full shadow-2xl text-center space-y-5 animate-pop">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-fuchsia-600 to-amber-500 text-white flex items-center justify-center text-3xl font-extrabold shadow-lg">ม</div>
+    <section id="view-admin-pin" class="hidden min-h-screen flex items-center justify-center p-4 bg-[#22201A]">
+        <div class="bg-[#f4f1ea] dark:bg-[#2c2820] rounded-3xl p-7 max-w-sm w-full border border-[#5D4D3B]/40 card-depth text-center space-y-5 animate-pop">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-[#823525] text-[#f4f1ea] flex items-center justify-center text-3xl font-extrabold shadow-lg border-b-4 border-[#5D4D3B]">ม</div>
             <div>
-                <h1 class="text-xl font-extrabold">ม่วน (Muan) Admin Hub</h1>
-                <p class="text-xs text-slate-500 mt-1">กรุณาใส่รหัส PIN ผู้ดูแลระบบเพื่อจัดการงานทั้งหมด</p>
+                <h1 class="text-xl font-extrabold text-[#22201A] dark:text-[#BA9F6E]">ม่วน (Muan) Admin Hub</h1>
+                <p class="text-xs text-[#5D4D3B] dark:text-[#BA9F6E]/80 mt-1">กรุณาใส่รหัส PIN ผู้ดูแลระบบเพื่อจัดการงานทั้งหมด</p>
             </div>
-            <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="10" placeholder="รหัส PIN (ค่าเริ่มต้น: 1234)" onkeydown="if(event.key==='Enter') unlockAdminHub()"
-                class="w-full text-center tracking-[0.3em] text-lg font-extrabold rounded-2xl px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-fuchsia-500">
-            <button onclick="unlockAdminHub()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-amber-500 text-white font-extrabold shadow-lg btn-3d">
+            <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="10" placeholder="กรอกรหัส PIN" onkeydown="if(event.key==='Enter') unlockAdminHub()"
+                class="w-full text-center tracking-[0.25em] text-lg font-extrabold rounded-2xl px-4 py-3 bg-white dark:bg-[#22201A] border-2 border-[#5D4D3B]/40 text-[#22201A] dark:text-[#f4f1ea] outline-none focus:border-[#BA9F6E]">
+            <button onclick="unlockAdminHub()" class="w-full py-3.5 rounded-2xl bg-[#823525] hover:bg-[#6d2b1d] text-[#f4f1ea] font-extrabold btn-3d">
                 ปลดล็อกเข้าสู่ Admin Hub
             </button>
-            <p class="text-[10px] text-slate-400">PIN หน้าเว็บใช้ป้องกันคนทั่วไปกดพลาด หากใช้งานจริงจังควรตั้ง Firebase Rules เพิ่มเติม</p>
+            <p class="text-[10px] text-[#5D4D3B]/80 dark:text-[#BA9F6E]/60">PIN หน้าเว็บใช้ป้องกันคนทั่วไปกดพลาด หากใช้งานจริงจังควรตั้ง Firebase Rules เพิ่มเติม</p>
         </div>
     </section>
 
@@ -69,46 +71,46 @@
     <section id="view-admin-hub" class="hidden max-w-5xl mx-auto p-4 sm:p-6 space-y-6">
         <header class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-amber-500 text-white flex items-center justify-center text-2xl font-extrabold shadow">ม</div>
+                <div class="w-12 h-12 rounded-2xl bg-[#823525] text-[#f4f1ea] flex items-center justify-center text-2xl font-extrabold shadow border-b-4 border-[#5D4D3B]">ม</div>
                 <div>
-                    <h1 class="text-xl font-extrabold bg-gradient-to-r from-fuchsia-600 to-amber-500 bg-clip-text text-transparent">ม่วน (Muan) — Admin Hub</h1>
-                    <p class="text-xs text-slate-500">จัดการงานอีเวนต์ทั้งหมด • แยกข้อมูลอิสระตามรหัสห้อง</p>
+                    <h1 class="text-xl font-extrabold text-[#823525] dark:text-[#BA9F6E]">ม่วน (Muan) — Admin Hub</h1>
+                    <p class="text-xs text-[#5D4D3B] dark:text-[#BA9F6E]/75">จัดการงานอีเวนต์ทั้งหมด • แยกข้อมูลอิสระตามรหัสห้อง</p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
-                <button onclick="toggleDarkMode()" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                <button onclick="toggleDarkMode()" class="w-9 h-9 rounded-xl bg-white dark:bg-[#2c2820] border border-[#5D4D3B]/30 text-xs text-[#5D4D3B] dark:text-[#BA9F6E]">
                     <i class="fa-solid fa-circle-half-stroke"></i>
                 </button>
-                <button onclick="lockAdminHub()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-extrabold">
+                <button onclick="lockAdminHub()" class="px-4 py-2 rounded-xl bg-[#5D4D3B] text-[#f4f1ea] text-xs font-extrabold btn-3d">
                     <i class="fa-solid fa-lock mr-1.5"></i>ล็อกหน้า Admin
                 </button>
             </div>
         </header>
 
         <!-- Create New Event Card -->
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-            <h2 class="font-extrabold text-base flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-fuchsia-600 text-white text-xs flex items-center justify-center">+</span>
+        <div class="bg-white dark:bg-[#2c2820] rounded-3xl p-5 sm:p-6 border border-[#5D4D3B]/25 card-depth space-y-4">
+            <h2 class="font-extrabold text-base flex items-center gap-2 text-[#22201A] dark:text-[#BA9F6E]">
+                <span class="w-6 h-6 rounded-full bg-[#98674A] text-white text-xs flex items-center justify-center">+</span>
                 สร้างงานใหม่ (Create Event)
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                    <input id="new-event-id" placeholder="รหัสห้อง (เช่น ny2027)" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-fuchsia-500">
-                    <p class="text-[10px] text-slate-400 mt-1">ตั้งเองเป็นอังกฤษพิมพ์เล็ก/ตัวเลข ห้ามเว้นวรรค เพื่อใช้เป็นลิงก์แยกห้อง</p>
+                    <input id="new-event-id" placeholder="รหัสห้อง (เช่น ny2027)" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-[#f4f1ea] dark:bg-[#22201A] border border-[#5D4D3B]/30 outline-none focus:border-[#BA9F6E]">
+                    <p class="text-[10px] text-[#5D4D3B] dark:text-[#BA9F6E]/60 mt-1">ตั้งเองเป็นอังกฤษพิมพ์เล็ก/ตัวเลข ห้ามเว้นวรรค เพื่อใช้เป็นลิงก์แยกห้อง</p>
                 </div>
                 <div>
-                    <input id="new-event-name" placeholder="ชื่องาน (เช่น ปีใหม่ 2027)" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-fuchsia-500">
-                    <p class="text-[10px] text-slate-400 mt-1">ชื่อที่แสดงให้แขกเห็นบนหน้าลงทะเบียนและจอใหญ่</p>
+                    <input id="new-event-name" placeholder="ชื่องาน (เช่น ปีใหม่ 2027)" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-[#f4f1ea] dark:bg-[#22201A] border border-[#5D4D3B]/30 outline-none focus:border-[#BA9F6E]">
+                    <p class="text-[10px] text-[#5D4D3B] dark:text-[#BA9F6E]/60 mt-1">ชื่อที่แสดงให้แขกเห็นบนหน้าลงทะเบียนและจอใหญ่</p>
                 </div>
                 <div>
-                    <input id="new-event-mc-pin" type="text" inputmode="numeric" maxlength="10" placeholder="PIN ของ MC (เช่น 9999)" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-fuchsia-500">
-                    <p class="text-[10px] text-slate-400 mt-1">รหัสผ่านเฉพาะคนคุมเวทีของงานนี้ (แยกจาก PIN หน้า Admin)</p>
+                    <input id="new-event-mc-pin" type="text" inputmode="numeric" maxlength="10" placeholder="PIN ของ MC" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-[#f4f1ea] dark:bg-[#22201A] border border-[#5D4D3B]/30 outline-none focus:border-[#BA9F6E]">
+                    <p class="text-[10px] text-[#5D4D3B] dark:text-[#BA9F6E]/60 mt-1">รหัสผ่านเฉพาะคนคุมเวทีของงานนี้ (แยกจาก PIN หน้า Admin)</p>
                 </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <p class="text-[11px] text-slate-400">แขกที่สแกน QR จะเข้าได้เฉพาะงานนั้นๆ และไม่เห็นหน้า Admin Hub นี้</p>
-                <button onclick="createNewEvent()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-amber-500 text-white text-xs font-extrabold shadow btn-3d">
-                    + สร้างงาน & เข้าคุมงานเลย
+                <p class="text-[11px] text-[#5D4D3B] dark:text-[#BA9F6E]/65">สร้างเสร็จแล้วจะพาเข้าหน้าตั้งค่างาน (Setup) ก่อนเริ่มคุมเวที</p>
+                <button onclick="createNewEvent()" class="px-5 py-2.5 rounded-2xl bg-[#823525] hover:bg-[#6d2b1d] text-[#f4f1ea] text-xs font-extrabold btn-3d">
+                    + สร้างงาน & ไปหน้าตั้งค่า (Setup)
                 </button>
             </div>
         </div>
@@ -257,6 +259,9 @@
                             <div class="flex flex-wrap gap-1.5">
                                 <button onclick="openQrModal(EVENT_ID, state.config.eventName)" class="px-2.5 py-1.5 rounded-xl bg-fuchsia-600 text-white text-[11px] font-bold">
                                     <i class="fa-solid fa-qrcode mr-1"></i>QR แขก
+                                </button>
+                                <button id="btn-toggle-qr-screen" onclick="toggleQrOnScreen()" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">
+                                    <i class="fa-solid fa-expand mr-1"></i>โชว์ QR จอใหญ่
                                 </button>
                                 <button onclick="openPopoutScreen()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[11px] font-bold">
                                     <i class="fa-solid fa-tv mr-1"></i>แยกจอใหญ่
@@ -603,6 +608,7 @@
             results: [],
             mcLogs: [],
             eventClosed: false,
+            showQrOnScreen: false,
             rules: { luckyNoDup: false, giftNoSelf: true },
             gameData: { bingoLast: null, tugRed: 0, tugBlue: 0, wheelResult: '' },
             config: {
@@ -670,6 +676,7 @@
                 results: state.results,
                 mcLogs: state.mcLogs,
                 eventClosed: state.eventClosed,
+                showQrOnScreen: !!state.showQrOnScreen,
                 rules: state.rules,
                 gameData: state.gameData,
                 config: state.config
@@ -695,6 +702,7 @@
             state.results = Array.isArray(data.results) ? data.results : [];
             state.mcLogs = Array.isArray(data.mcLogs) ? data.mcLogs : [];
             state.eventClosed = !!data.eventClosed;
+            state.showQrOnScreen = !!data.showQrOnScreen;
             if (data.rules) state.rules = Object.assign({ luckyNoDup: false, giftNoSelf: true }, data.rules);
             if (data.gameData) state.gameData = Object.assign(state.gameData, data.gameData);
             if (data.config) state.config = Object.assign(state.config, data.config);
@@ -800,7 +808,7 @@
                 fbDb.ref(`events/${rawId}/meta`).set({ mcPin, createdAt: Date.now() });
                 fbDb.ref(`events/${rawId}/state/config/eventName`).set(name);
             }
-            window.location.href = `${window.location.pathname}?event=${rawId}&role=mc`;
+            window.location.href = `${window.location.pathname}?event=${rawId}&role=mc&tab=config`;
         }
 
         function adminDeleteEvent(id) {
@@ -1185,6 +1193,21 @@
             window.open(`${window.location.origin}${window.location.pathname}?event=${EVENT_ID}&role=vip`, '_blank');
         }
 
+        function toggleQrOnScreen() {
+            state.showQrOnScreen = !state.showQrOnScreen;
+            const btn = document.getElementById('btn-toggle-qr-screen');
+            if (btn) {
+                btn.innerHTML = state.showQrOnScreen
+                    ? '<i class="fa-solid fa-eye-slash mr-1"></i>ซ่อน QR จอใหญ่'
+                    : '<i class="fa-solid fa-expand mr-1"></i>โชว์ QR จอใหญ่';
+                btn.className = state.showQrOnScreen
+                    ? 'px-2.5 py-1.5 rounded-xl bg-rose-600 text-white text-[11px] font-bold'
+                    : 'px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold';
+            }
+            showToast(state.showQrOnScreen ? 'แสดง QR บนจอใหญ่แล้ว' : 'ปิด QR บนจอใหญ่แล้ว', '📺');
+            renderAll(true);
+        }
+
         // --- Rendering ---
         function renderAll(shouldBroadcast = false) {
             document.getElementById('header-event-name').textContent = state.config.eventName;
@@ -1273,25 +1296,47 @@
         function renderVipView() {
             const c = document.getElementById('vip-container');
             if (!c) return;
+            c.className = 'bg-[#22201A] text-[#f4f1ea] rounded-3xl p-7 border-2 border-[#BA9F6E] card-depth text-center space-y-5';
+            const prizeImg = state.currentPrize?.image
+                ? `<img src="${state.currentPrize.image}" class="max-h-40 mx-auto object-contain rounded-2xl bg-white/10 p-2">`
+                : `<div class="text-6xl">👑</div>`;
             if (state.delegateId === 'VIP' && !state.pendingAction) {
                 c.innerHTML = `
-                    <div class="text-6xl">👑</div>
-                    <h2 class="text-2xl font-extrabold">ปุ่มกดพิเศษ (VIP)</h2>
-                    <p class="text-sm font-bold">รางวัล: ${state.currentPrize?.name || '-'}</p>
-                    <button onclick="triggerLuckyDraw('VIP')" class="w-full py-5 rounded-3xl bg-slate-900 text-amber-300 text-xl font-extrabold shadow-2xl btn-3d">
+                    ${prizeImg}
+                    <div>
+                        <p class="text-xs font-bold text-[#BA9F6E] uppercase tracking-wider">ปุ่มกดพิเศษ (VIP)</p>
+                        <h2 class="text-2xl font-extrabold mt-1">${state.currentPrize?.name || 'รางวัลพิเศษ'}</h2>
+                    </div>
+                    <button onclick="triggerLuckyDraw('VIP')" class="w-full py-5 rounded-2xl bg-[#BA9F6E] hover:bg-[#a98e5e] text-[#22201A] text-xl font-extrabold btn-3d">
                         🎲 กดสุ่มผู้โชคดี!
                     </button>`;
             } else {
                 c.innerHTML = `
-                    <div class="text-5xl">👑</div>
-                    <h2 class="text-xl font-extrabold">เครื่อง VIP พร้อมใช้งาน</h2>
-                    <p class="text-xs font-bold opacity-80">รอพิธีกรส่งปุ่มกดมาให้เครื่องนี้ (ไม่ปนรายชื่อแขก)</p>`;
+                    ${prizeImg}
+                    <div>
+                        <h2 class="text-xl font-extrabold text-[#BA9F6E]">เครื่อง VIP พร้อมใช้งาน</h2>
+                        <p class="text-xs text-[#f4f1ea]/75 mt-1">รางวัลรอบนี้: <strong>${state.currentPrize?.name || '-'}</strong></p>
+                        <p class="text-[11px] text-[#BA9F6E]/70 mt-2">รอพิธีกรส่งปุ่มกดมาให้เครื่องนี้ (ไม่ปนรายชื่อแขก)</p>
+                    </div>`;
             }
         }
 
         function renderScreenView() {
             const body = document.getElementById('screen-body');
             if (!body) return;
+            if (state.showQrOnScreen && EVENT_ID) {
+                const url = `${window.location.origin}${window.location.pathname}?event=${EVENT_ID}&role=guest`;
+                body.innerHTML = `
+                    <div class="text-fuchsia-300 text-sm font-extrabold uppercase tracking-widest">📱 สแกนเพื่อเข้างาน & ลุ้นรางวัล</div>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold">${state.config.eventName}</h2>
+                    <div id="screen-qr-box" class="bg-white p-5 rounded-3xl shadow-2xl inline-flex items-center justify-center"></div>
+                    <p class="text-xs sm:text-sm text-white/70 break-all max-w-xl">${url}</p>`;
+                const qrBox = document.getElementById('screen-qr-box');
+                if (qrBox && typeof QRCode !== 'undefined') {
+                    new QRCode(qrBox, { text: url, width: 260, height: 260 });
+                }
+                return;
+            }
             if (state.pendingAction) {
                 body.innerHTML = `
                     <div class="text-amber-300 text-sm font-bold uppercase tracking-widest">🎉 ผลการสุ่มรางวัล 🎉</div>
@@ -1462,7 +1507,10 @@
             } else {
                 showOnlySection(null);
                 switchRole(URL_ROLE || 'guest');
-                if (URL_ROLE === 'mc') switchMcTab('control');
+                if (URL_ROLE === 'mc') {
+                    const initialTab = urlParams.get('tab') || 'control';
+                    switchMcTab(initialTab);
+                }
             }
         });
     </script>
