@@ -57,6 +57,10 @@
             transform: translateY(3px);
             box-shadow: 0 1px 0 #22201A;
         }
+        .btn-pressed {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #22201A;
+        }
         .card-solid {
             box-shadow: 0 5px 0 rgba(34, 32, 26, 0.14);
         }
@@ -387,6 +391,105 @@
                             </button>
                         </div>
                     </div>
+                </div>
+
+                <!-- Privilege Handover & Rules -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-brand-espresso/30 card-solid space-y-4">
+                    <h2 class="font-bold text-lg text-brand-charcoal">🎮 ให้สิทธิ์การกด & เงื่อนไขหน้างาน</h2>
+                    <div class="bg-brand-canvas rounded-2xl p-4 border-2 border-brand-gold text-sm font-bold text-brand-charcoal">
+                        ผู้ถือสิทธิ์กดตอนนี้: <span id="mc-delegate-status" class="text-brand-burgundy">ไม่มี (MC กดเอง)</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button onclick="delegateToVip()" class="py-3 rounded-2xl bg-brand-gold text-brand-charcoal border-2 border-brand-charcoal text-xs font-bold btn-solid">
+                            👑 ส่งปุ่มไปเครื่อง VIP
+                        </button>
+                        <button onclick="delegateRandomGuest()" class="py-3 rounded-2xl bg-brand-caramel text-white border-2 border-brand-charcoal text-xs font-bold btn-solid">
+                            🎲 สุ่มคนกดจากแขก
+                        </button>
+                        <button onclick="delegateToLastWinner()" class="py-3 rounded-2xl bg-brand-espresso text-white border-2 border-brand-charcoal text-xs font-bold btn-solid">
+                            ส่งให้ผู้โชคดีล่าสุด
+                        </button>
+                        <button onclick="startManualHandover()" class="py-3 rounded-2xl bg-brand-burgundy text-white border-2 border-brand-charcoal text-xs font-bold btn-solid">
+                            มอบสิทธิ์ให้คนนี้
+                        </button>
+                    </div>
+                    <button onclick="revokeDelegate()" class="w-full py-2.5 rounded-2xl bg-brand-canvas text-brand-charcoal border-2 border-brand-espresso/40 text-xs font-bold">
+                        ดึงคืน (MC กดเอง)
+                    </button>
+                    <label class="flex items-center justify-between gap-3 bg-brand-canvas p-3.5 rounded-2xl border border-brand-espresso/30 cursor-pointer">
+                        <span class="text-xs font-bold text-brand-charcoal">ห้ามผู้โชคดีได้รางวัลซ้ำ (คนละ 1 รางวัล)</span>
+                        <input id="cfg-wheel-no-dup" type="checkbox" onchange="toggleWheelNoDup(this.checked)" class="w-5 h-5 accent-brand-burgundy">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Tab 3: Gift Exchange -->
+            <div id="mc-panel-gift" class="hidden space-y-5">
+                <div class="bg-white rounded-3xl p-5 border-2 border-brand-espresso/30 card-solid flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-bold text-lg text-brand-charcoal">🎁 ช่วงแลกของขวัญ (ของขวัญของใคร)</h2>
+                        <p class="text-xs text-brand-espresso">ล็อกรายชื่อก่อนเริ่มสุ่มเฉลย เพื่อไม่ให้แขกแก้ไขรูปของขวัญระหว่างเล่น</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button id="btn-lock-gifts" onclick="toggleLockGifts()" class="px-4 py-2.5 rounded-xl border-2 border-brand-charcoal text-xs font-bold btn-solid bg-brand-espresso text-white">
+                            <i class="fa-solid fa-lock-open mr-1"></i>ยังไม่ล็อกรายชื่อ
+                        </button>
+                        <button onclick="drawGiftExchange()" class="px-5 py-2.5 rounded-xl bg-brand-burgundy text-white border-2 border-brand-charcoal text-xs font-bold btn-solid">
+                            🎲 สุ่มเฉลยของขวัญขึ้นจอใหญ่
+                        </button>
+                    </div>
+                </div>
+                <div id="mc-gift-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- Tab 4: Guests List -->
+            <div id="mc-panel-guests" class="hidden bg-white rounded-3xl p-6 border-2 border-brand-espresso/30 card-solid space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="font-bold text-lg text-brand-charcoal">👥 รายชื่อแขกเช็กอิน</h2>
+                    <input id="guest-search-input" oninput="renderGuestsTab()" placeholder="ค้นหาชื่อ / โต๊ะ..." class="w-full sm:w-64 rounded-xl px-3.5 py-2 text-xs bg-brand-canvas border-2 border-brand-espresso/40 outline-none focus:border-brand-burgundy">
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterGuests('all')" data-filter="all" class="guest-filter-pill px-3.5 py-1.5 rounded-full border-2 border-brand-charcoal text-xs font-bold">ทั้งหมด</button>
+                    <button onclick="filterGuests('wheel')" data-filter="wheel" class="guest-filter-pill px-3.5 py-1.5 rounded-full border-2 border-brand-charcoal text-xs font-bold">มีสิทธิ์วงล้อ</button>
+                    <button onclick="filterGuests('gift')" data-filter="gift" class="guest-filter-pill px-3.5 py-1.5 rounded-full border-2 border-brand-charcoal text-xs font-bold">จับของขวัญ</button>
+                    <button onclick="filterGuests('nophoto')" data-filter="nophoto" class="guest-filter-pill px-3.5 py-1.5 rounded-full border-2 border-brand-charcoal text-xs font-bold">ยังไม่มีรูป</button>
+                </div>
+                <div id="mc-guests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Tab 5: Config, Theme & End of Event -->
+            <div id="mc-panel-config" class="hidden space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- General Settings & Switches -->
+                    <div class="bg-white rounded-3xl p-6 border-2 border-brand-espresso/30 card-solid space-y-4">
+                        <h2 class="font-bold text-lg text-brand-charcoal">⚙️ ตั้งค่างาน (Setup)</h2>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-xs font-bold text-brand-espresso">ชื่องาน</label>
+                                <input id="cfg-event-name" class="w-full mt-1 rounded-xl px-3 py-2 text-sm bg-brand-canvas border-2 border-brand-espresso/40 outline-none focus:border-brand-burgundy">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-brand-espresso">ข้อความต้อนรับ (หน้าลงทะเบียน)</label>
+                                <textarea id="cfg-welcome" rows="2" class="w-full mt-1 rounded-xl px-3 py-2 text-sm bg-brand-canvas border-2 border-brand-espresso/40 outline-none focus:border-brand-burgundy"></textarea>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-brand-espresso">ข้อความรอเปิดกิจกรรม (มือถือแขก)</label>
+                                <textarea id="cfg-lobby-msg" rows="2" class="w-full mt-1 rounded-xl px-3 py-2 text-sm bg-brand-canvas border-2 border-brand-espresso/40 outline-none focus:border-brand-burgundy"></textarea>
+                            </div>
+                            <label class="flex items-center justify-between gap-3 bg-brand-canvas p-3 rounded-2xl border border-brand-espresso/30 cursor-pointer">
+                                <span class="text-xs font-bold text-brand-charcoal">งานนี้มีช่วงแลกของขวัญ</span>
+                                <input id="cfg-enable-gift" type="checkbox" class="w-5 h-5 accent-brand-burgundy">
+                            </label>
+                            <label class="flex items-center justify-between gap-3 bg-brand-canvas p-3 rounded-2xl border border-brand-espresso/30 cursor-pointer">
+                                <span class="text-xs font-bold text-brand-charcoal">ให้แขกถ่ายรูปของขวัญตอนเช็กอิน</span>
+                                <input id="cfg-gift-photo-checkin" type="checkbox" class="w-5 h-5 accent-brand-burgundy">
+                            </label>
+                            <label class="flex items-center justify-between gap-3 bg-brand-canvas p-3 rounded-2xl border border-brand-espresso/30 cursor-pointer">
+                                <span class="text-xs font-bold text-brand-charcoal">เปิดให้แขกติ๊กสละสิทธิ์วงล้อเองตอนเช็กอิน</span>
+                                <input id="cfg-allow-wheel-optout" type="checkbox" class="w-5 h-5 accent-brand-burgundy">
+                            </label>
+                        </div>
+                    </div>
 
                     <!-- Event Custom Palette Picker -->
                     <div class="bg-white rounded-3xl p-6 border-2 border-brand-espresso/30 card-solid space-y-4 flex flex-col justify-between">
@@ -447,7 +550,7 @@
                 <!-- End-of-Event Closure (No grace period) -->
                 <div class="bg-white rounded-3xl p-6 border-2 border-brand-burgundy card-solid space-y-3">
                     <h3 class="font-extrabold text-lg text-brand-burgundy">🛑 จบงาน & ลบข้อมูลถาวร (No Grace Period)</h3>
-                    <p class="text-sm text-brand-espresso">กรุณา <strong>ดาวน์โหลดสรุปผล (.txt)</strong> ก่อนปิดงานถาวร เมื่อลบแล้วข้อมูลแขกและรูปภาพทั้งหมดของห้องนี้จะถูกลบทันทีโดยไม่มีช่วงผ่อนผัน</p>
+                    <p class="text-sm text-brand-espresso">คุณสามารถ <strong>ดาวน์โหลดสรุปผล (.txt)</strong> เพื่อสำรองข้อมูลก่อนปิดงานถาวรได้ เมื่อลบแล้วข้อมูลแขกและรูปภาพทั้งหมดของห้องนี้จะถูกลบทันทีโดยไม่มีช่วงผ่อนผัน</p>
                     <div class="flex flex-wrap gap-3 pt-1">
                         <button onclick="downloadSummaryTxt()" class="px-5 py-3 rounded-2xl bg-brand-charcoal text-brand-canvas border-2 border-brand-charcoal text-xs font-bold btn-solid">
                             📥 ดาวน์โหลดสรุปผล (.txt)
@@ -509,11 +612,11 @@
         const bc = EVENT_ID && 'BroadcastChannel' in window ? new BroadcastChannel(`muan_sync_${EVENT_ID}`) : null;
 
         let currentGuestFilter = 'all';
-        let isManualHandoverMode = false;
         let mcPhotoTargetGuestId = null;
         let pendingPrizeImage = '';
         let tempGuestGiftPhoto = '';
-        let pendingDeleteEventId = null;
+        window._pendingDeleteEventId = null;
+
         function getDefaultEventState(name = 'ม่วน (Muan) Party', mcPin = '1234') {
             return {
                 meta: { mcPin, createdAt: Date.now() },
@@ -623,6 +726,31 @@
             }
         });
 
+        // --- Navigation Helpers ---
+        function goToAdminHub() {
+            window.location.href = window.location.pathname;
+        }
+        function goToEventHome() {
+            if (ROLE === 'mc') switchMcTab('control');
+            else window.location.href = `${window.location.pathname}?event=${EVENT_ID}&role=${ROLE}`;
+        }
+        function openPopoutScreen() {
+            window.open(`${window.location.pathname}?event=${EVENT_ID}&role=screen`, '_blank', 'noopener');
+        }
+        function openPopoutVip() {
+            window.open(`${window.location.pathname}?event=${EVENT_ID}&role=vip`, '_blank', 'noopener');
+        }
+        function copyCheckInLinkDirect() {
+            const url = `${window.location.origin}${window.location.pathname}?event=${EVENT_ID}&role=guest`;
+            const tmp = document.createElement('input');
+            tmp.value = url;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            document.body.removeChild(tmp);
+            showToast('คัดลอกลิงก์เช็กอินเรียบร้อยแล้ว', '🔗');
+        }
+
         // --- Admin Hub Functions ---
         function getEventsIndex() {
             try { return JSON.parse(localStorage.getItem(EVENTS_INDEX_KEY) || '[]'); } catch { return []; }
@@ -711,6 +839,338 @@
             document.getElementById('confirm-export-chk').checked = false;
             document.getElementById('close-event-modal').classList.remove('hidden');
         }
+
+        // --- MC PIN Gate ---
+        function unlockMcView() {
+            const val = document.getElementById('mc-pin-input').value.trim();
+            if (val !== (state.meta.mcPin || '1234')) return showToast('รหัส PIN ของ MC ไม่ถูกต้อง', '❌');
+            sessionStorage.setItem(`muan_mc_ok_${EVENT_ID}`, '1');
+            document.getElementById('view-mc-pin').classList.add('hidden');
+            document.getElementById('app-header').classList.remove('hidden');
+            document.getElementById('app-main').classList.remove('hidden');
+            document.getElementById('view-mc').classList.remove('hidden');
+            document.getElementById('mc-header-controls').classList.remove('hidden');
+            switchMcTab(INITIAL_TAB);
+            renderAll();
+        }
+
+        // --- MC Tabs ---
+        function switchMcTab(tab) {
+            const tabs = ['control', 'wheel', 'gift', 'guests', 'config'];
+            tabs.forEach(t => {
+                const panel = document.getElementById(`mc-panel-${t}`);
+                const btn = document.getElementById(`mc-tab-${t}`);
+                if (!panel || !btn) return;
+                if (t === tab) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap border-2 border-brand-charcoal bg-brand-burgundy text-brand-canvas btn-solid';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap border-2 border-brand-espresso/30 bg-white text-brand-charcoal hover:bg-brand-gold/20';
+                }
+            });
+            if (tab === 'config') loadConfigForm();
+            if (tab === 'guests') renderGuestsTab();
+        }
+
+        // --- Stage & QR Controls ---
+        function setStageMode(mode) {
+            state.stageMode = mode;
+            state.showQrOnScreen = false;
+            saveEventState();
+            renderAll();
+        }
+        function toggleQrOnScreen() {
+            state.showQrOnScreen = !state.showQrOnScreen;
+            saveEventState();
+            renderAll();
+        }
+
+        // --- Prize & Lucky Wheel ---
+        function getCurrentPrize() {
+            return state.prizes.find(p => p.id === state.currentPrizeId) || state.prizes[0] || { id: 'none', name: 'ยังไม่มีรางวัล', image: '' };
+        }
+        async function handleNewPrizeImg(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            pendingPrizeImage = await resizeImageNoCrop(file);
+            showToast('แนบรูปรางวัลเรียบร้อย กด "+ เพิ่ม" ได้เลย', '🖼️');
+        }
+        function addPrize() {
+            const input = document.getElementById('new-prize-name');
+            const name = input.value.trim();
+            if (!name) return showToast('กรุณากรอกชื่อรางวัล', '⚠️');
+            const p = { id: 'p_' + Date.now(), name, image: pendingPrizeImage || '' };
+            state.prizes.push(p);
+            if (!state.currentPrizeId) state.currentPrizeId = p.id;
+            input.value = '';
+            pendingPrizeImage = '';
+            saveEventState();
+            renderAll();
+            showToast('เพิ่มของรางวัลแล้ว', '🎁');
+        }
+        function deletePrize(id) {
+            state.prizes = state.prizes.filter(p => p.id !== id);
+            if (state.currentPrizeId === id) {
+                state.currentPrizeId = state.prizes[0]?.id || '';
+                state.lastWinnerResult = null;
+            }
+            saveEventState();
+            renderAll();
+        }
+        function selectCurrentPrize(id) {
+            state.currentPrizeId = id;
+            state.lastWinnerResult = null;
+            state.stageMode = 'wheel';
+            state.showQrOnScreen = false;
+            saveEventState();
+            renderAll();
+        }
+        function showCurrentPrizeOnScreen() {
+            state.lastWinnerResult = null;
+            state.stageMode = 'wheel';
+            state.showQrOnScreen = false;
+            saveEventState();
+            renderAll();
+            showToast('ส่งภาพรางวัลขึ้นจอใหญ่แล้ว', '📺');
+        }
+        function toggleWheelNoDup(checked) {
+            state.wheelNoDup = !!checked;
+            saveEventState();
+        }
+        function spinLuckyWheel(byLabel = 'MC') {
+            const wonIds = new Set(state.results.filter(r => r.type === 'wheel').map(r => r.guestId));
+            let pool = state.guests.filter(g => g.wheelEligible !== false);
+            if (state.wheelNoDup) pool = pool.filter(g => !wonIds.has(g.id));
+            if (!pool.length) return showToast('ไม่มีแขกที่มีสิทธิ์ลุ้นรางวัลในรอบนี้', '⚠️');
+
+            const winner = pool[Math.floor(Math.random() * pool.length)];
+            const prize = getCurrentPrize();
+            const res = {
+                id: 'r_' + Date.now(),
+                type: 'wheel',
+                title: prize.name,
+                prizeImage: prize.image || '',
+                guestId: winner.id,
+                guestName: winner.name,
+                by: byLabel,
+                time: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })
+            };
+            state.lastWinnerId = winner.id;
+            state.lastWinnerResult = res;
+            state.stageMode = 'wheel';
+            state.showQrOnScreen = false;
+            state.delegateId = null;
+            state.results.unshift(res);
+            saveEventState();
+            renderAll();
+            showToast(`ผู้โชคดีคือ คุณ ${winner.name}!`, '🎉');
+        }
+
+        // --- Privilege Handover ---
+        function delegateToVip() {
+            state.delegateId = 'VIP';
+            saveEventState();
+            renderAll();
+            showToast('ส่งปุ่มกดไปที่เครื่อง VIP แล้ว', '👑');
+        }
+        function delegateRandomGuest() {
+            if (!state.guests.length) return showToast('ยังไม่มีแขกเช็กอิน', '⚠️');
+            const g = state.guests[Math.floor(Math.random() * state.guests.length)];
+            state.delegateId = g.id;
+            saveEventState();
+            renderAll();
+            showToast(`สุ่มสิทธิ์กดให้คุณ ${g.name}`, '🎲');
+        }
+        function delegateToLastWinner() {
+            if (!state.lastWinnerId) return showToast('ยังไม่มีผู้โชคดีล่าสุด', '⚠️');
+            state.delegateId = state.lastWinnerId;
+            saveEventState();
+            renderAll();
+            showToast('ส่งสิทธิ์กดให้ผู้โชคดีล่าสุดแล้ว', '🎯');
+        }
+        function startManualHandover() {
+            switchMcTab('guests');
+            setTimeout(() => document.getElementById('guest-search-input')?.focus(), 100);
+            showToast('เลือกแขกที่ต้องการมอบสิทธิ์กดได้เลย', '👉');
+        }
+        function revokeDelegate() {
+            state.delegateId = null;
+            saveEventState();
+            renderAll();
+            showToast('ดึงสิทธิ์กดคืนมาที่ MC แล้ว', '↩️');
+        }
+        function grantPrivilegeToGuest(id) {
+            state.delegateId = id;
+            saveEventState();
+            renderAll();
+            const g = state.guests.find(x => x.id === id);
+            showToast(`มอบสิทธิ์กดให้คุณ ${g ? g.name : ''} แล้ว`, '🎯');
+        }
+
+        // --- Gift Exchange ---
+        function toggleLockGifts() {
+            state.giftsLocked = !state.giftsLocked;
+            saveEventState();
+            renderAll();
+            showToast(state.giftsLocked ? 'ล็อกรายชื่อจับของขวัญแล้ว' : 'ปลดล็อกรายชื่อแล้ว', state.giftsLocked ? '🔒' : '🔓');
+        }
+        function drawGiftExchange() {
+            const opted = state.guests.filter(g => g.giftOptIn);
+            if (!opted.length) return showToast('ยังไม่มีแขกเข้าร่วมจับของขวัญ', '⚠️');
+            const g = opted[Math.floor(Math.random() * opted.length)];
+            const res = {
+                id: 'gr_' + Date.now(),
+                type: 'gift',
+                title: 'ของขวัญจากคุณ ' + g.name,
+                giftPhoto: g.giftPhoto || '',
+                guestId: g.id,
+                guestName: g.name,
+                time: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })
+            };
+            state.lastGiftResult = res;
+            state.stageMode = 'gift';
+            state.showQrOnScreen = false;
+            state.results.unshift(res);
+            saveEventState();
+            renderAll();
+            showToast(`เฉลยของขวัญของคุณ ${g.name}!`, '🎁');
+        }
+
+        // --- Guest Actions ---
+        function filterGuests(f) {
+            currentGuestFilter = f;
+            renderGuestsTab();
+        }
+        function toggleGuestWheel(id) {
+            const g = state.guests.find(x => x.id === id);
+            if (!g) return;
+            g.wheelEligible = g.wheelEligible === false;
+            saveEventState();
+            renderAll();
+        }
+        function triggerMcGuestPhoto(id) {
+            mcPhotoTargetGuestId = id;
+            document.getElementById('mc-guest-photo-input').click();
+        }
+        async function handleMcGuestPhotoSelected(e) {
+            const file = e.target.files[0];
+            if (!file || !mcPhotoTargetGuestId) return;
+            const g = state.guests.find(x => x.id === mcPhotoTargetGuestId);
+            if (g) {
+                g.giftPhoto = await resizeImageNoCrop(file);
+                g.giftOptIn = true;
+                saveEventState();
+                renderAll();
+                showToast(`อัปเดตรูปของขวัญของคุณ ${g.name} แล้ว`, '🖼️');
+            }
+            e.target.value = '';
+        }
+        async function handleGuestGiftUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            tempGuestGiftPhoto = await resizeImageNoCrop(file);
+            const prev = document.getElementById('guest-photo-preview');
+            if (prev) prev.innerHTML = `<img src="${tempGuestGiftPhoto}" class="w-full max-h-40 object-contain rounded-xl bg-[var(--ev-surface)] p-1">`;
+        }
+        function submitGuestCheckIn() {
+            const name = document.getElementById('g-name').value.trim();
+            const table = document.getElementById('g-table').value.trim();
+            if (!name) return showToast('กรุณากรอกชื่อเล่นของคุณ', '⚠️');
+            if (state.guests.some(g => g.name.toLowerCase() === name.toLowerCase())) {
+                return showToast('ชื่อนี้มีคนใช้แล้ว กรุณาเติมอักษรเพิ่ม', '⚠️');
+            }
+            const optOutChk = document.getElementById('g-optout-wheel');
+            const wheelEligible = optOutChk ? !optOutChk.checked : true;
+            const giftYes = document.getElementById('g-gift-yes');
+            const giftOptIn = state.config.enableGift && giftYes ? giftYes.checked : false;
+
+            const guest = {
+                id: 'g_' + Date.now(),
+                name,
+                table,
+                wheelEligible,
+                giftOptIn,
+                giftPhoto: giftOptIn ? tempGuestGiftPhoto : ''
+            };
+            state.guests.push(guest);
+            localStorage.setItem(GUEST_SESSION_KEY, guest.id);
+            tempGuestGiftPhoto = '';
+            saveEventState();
+            renderAll();
+            showToast('เช็กอินสำเร็จ ยินดีต้อนรับ!', '🎉');
+        }
+        function toggleGuestSelfGift() {
+            const me = state.guests.find(g => g.id === localStorage.getItem(GUEST_SESSION_KEY));
+            if (!me || state.giftsLocked) return;
+            me.giftOptIn = !me.giftOptIn;
+            saveEventState();
+            renderAll();
+        }
+        async function handleGuestEditGiftPhoto(e) {
+            const file = e.target.files[0];
+            if (!file || state.giftsLocked) return;
+            const me = state.guests.find(g => g.id === localStorage.getItem(GUEST_SESSION_KEY));
+            if (me) {
+                me.giftPhoto = await resizeImageNoCrop(file);
+                saveEventState();
+                renderAll();
+                showToast('อัปเดตรูปของขวัญของคุณแล้ว', '🖼️');
+            }
+        }
+
+        // --- Config & Custom Theme ---
+        function loadConfigForm() {
+            document.getElementById('cfg-event-name').value = state.config.eventName || '';
+            document.getElementById('cfg-welcome').value = state.config.welcome || '';
+            document.getElementById('cfg-lobby-msg').value = state.config.lobbyMsg || '';
+            document.getElementById('cfg-enable-gift').checked = state.config.enableGift !== false;
+            document.getElementById('cfg-gift-photo-checkin').checked = state.config.giftPhotoCheckIn !== false;
+            document.getElementById('cfg-allow-wheel-optout').checked = !!state.config.allowWheelOptOut;
+
+            const t = state.config.theme || DEFAULT_THEME;
+            ['bg', 'surface', 'accent', 'text'].forEach(k => {
+                const val = t[k] || DEFAULT_THEME[k];
+                document.getElementById(`pick-${k}`).value = val;
+                document.getElementById(`hex-${k}`).value = val.toUpperCase();
+            });
+            applyEventThemeCSS(t);
+        }
+        function syncHexFromPicker(key, val) {
+            document.getElementById(`hex-${key}`).value = val.toUpperCase();
+            document.documentElement.style.setProperty(`--ev-${key}`, val);
+        }
+        function syncPickerFromHex(key, val) {
+            if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+                document.getElementById(`pick-${key}`).value = val;
+                document.documentElement.style.setProperty(`--ev-${key}`, val);
+            }
+        }
+        function resetEventTheme() {
+            ['bg', 'surface', 'accent', 'text'].forEach(k => {
+                document.getElementById(`pick-${k}`).value = DEFAULT_THEME[k];
+                document.getElementById(`hex-${k}`).value = DEFAULT_THEME[k];
+            });
+            applyEventThemeCSS(DEFAULT_THEME);
+        }
+        function saveConfig() {
+            state.config.eventName = document.getElementById('cfg-event-name').value.trim() || state.config.eventName;
+            state.config.welcome = document.getElementById('cfg-welcome').value.trim();
+            state.config.lobbyMsg = document.getElementById('cfg-lobby-msg').value.trim();
+            state.config.enableGift = document.getElementById('cfg-enable-gift').checked;
+            state.config.giftPhotoCheckIn = document.getElementById('cfg-gift-photo-checkin').checked;
+            state.config.allowWheelOptOut = document.getElementById('cfg-allow-wheel-optout').checked;
+            state.config.theme = {
+                bg: document.getElementById('pick-bg').value,
+                surface: document.getElementById('pick-surface').value,
+                accent: document.getElementById('pick-accent').value,
+                text: document.getElementById('pick-text').value
+            };
+            saveEventState();
+            renderAll();
+            showToast('บันทึกการตั้งค่าและโทนสีเรียบร้อยแล้ว', '💾');
+        }
+
         // --- End of Event Closure ---
         function downloadSummaryTxt() {
             const targetId = window._pendingDeleteEventId || EVENT_ID;
@@ -759,6 +1219,49 @@
                 renderAdminEvents();
             } else {
                 setTimeout(goToAdminHub, 900);
+            }
+        }
+
+        // --- Central Renderers ---
+        function renderAll() {
+            if (!state) return;
+            applyEventThemeCSS(state.config.theme);
+            const hName = document.getElementById('header-event-name');
+            if (hName) hName.textContent = state.config.eventName;
+
+            if (ROLE === 'screen') {
+                renderScreenView();
+            } else if (ROLE === 'vip') {
+                renderVipView();
+            } else if (ROLE === 'mc') {
+                document.getElementById('stat-total-guests').textContent = state.guests.length;
+                document.getElementById('stat-wheel-eligible').textContent = state.guests.filter(g => g.wheelEligible !== false).length;
+                document.getElementById('stat-gift-optin').textContent = state.guests.filter(g => g.giftOptIn).length;
+
+                document.querySelectorAll('.stage-mode-btn').forEach(btn => {
+                    const active = !state.showQrOnScreen && btn.dataset.mode === state.stageMode;
+                    btn.className = `stage-mode-btn p-4 rounded-2xl border-2 border-brand-charcoal text-center font-bold text-sm btn-solid ${active ? 'bg-brand-burgundy text-white btn-pressed' : 'bg-brand-canvas text-brand-charcoal'}`;
+                });
+
+                const qrBtn = document.getElementById('btn-toggle-qr-screen');
+                const qrDot = document.getElementById('qr-active-dot');
+                if (qrBtn && qrDot) {
+                    if (state.showQrOnScreen) {
+                        qrBtn.className = 'px-3 py-1.5 rounded-xl bg-brand-burgundy text-brand-canvas border-2 border-brand-charcoal text-xs font-bold btn-solid btn-pressed flex items-center gap-1.5';
+                        qrDot.className = 'w-2 h-2 rounded-full bg-brand-gold';
+                    } else {
+                        qrBtn.className = 'px-3 py-1.5 rounded-xl bg-brand-canvas text-brand-charcoal border-2 border-brand-espresso/40 text-xs font-bold btn-solid flex items-center gap-1.5';
+                        qrDot.className = 'w-2 h-2 rounded-full bg-brand-espresso/40';
+                    }
+                }
+
+                renderLiveMonitor();
+                renderWheelTab();
+                renderGiftTab();
+                renderGuestsTab();
+            } else {
+                renderGuestView();
+                renderBoard();
             }
         }
 
@@ -951,12 +1454,6 @@
                     new QRCode(qr, { text: url, width: 220, height: 220 });
                 }
             }
-        }
-
-        function renderLiveMonitor() {
-            const mon = document.getElementById('mc-live-monitor');
-            if (!mon) return;
-            mon.innerHTML = `<div class="scale-[0.5] origin-center w-[190%] flex flex-col items-center justify-center gap-3 pointer-events-none">${buildStageHTML()}</div>`;
         }
 
         function renderWheelTab() {
