@@ -378,138 +378,13 @@
                     <div class="pt-3 border-t border-brand-espresso/20 space-y-2">
                         <label class="text-xs font-bold text-brand-espresso">รางวัลที่กำลังจะจับรอบนี้:</label>
                         <select id="mc-current-prize-select" onchange="selectCurrentPrize(this.value)" class="w-full rounded-xl px-3 py-2.5 text-sm font-bold bg-brand-canvas border-2 border-brand-espresso/40"></select>
-                        <button onclick="spinLuckyWheel('MC')" class="w-full py-3.5 rounded-2xl bg-brand-burgundy text-brand-canvas border-2 border-brand-charcoal text-base font-bold btn-solid">
-                            🎲 กดสุ่มผู้โชคดีทันที (MC)
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Delegation Box & Rules -->
-                <div class="bg-white rounded-3xl p-6 border-2 border-brand-espresso/30 card-solid space-y-4">
-                    <h2 class="font-bold text-lg text-brand-charcoal">🎮 ให้สิทธิ์การกด & เงื่อนไขหน้างาน</h2>
-                    <div class="p-3.5 rounded-2xl bg-brand-canvas border-2 border-brand-gold text-sm">
-                        <span class="text-brand-espresso">ผู้ถือสิทธิ์กดตอนนี้:</span>
-                        <strong id="mc-delegate-status" class="text-brand-burgundy ml-1.5">ไม่มี (MC กดเอง)</strong>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <button onclick="delegateToVip()" class="px-3.5 py-3 rounded-xl bg-brand-gold text-brand-charcoal border-2 border-brand-charcoal text-xs font-bold btn-solid">
-                            👑 ส่งปุ่มไปเครื่อง VIP
-                        </button>
-                        <button onclick="delegateRandomGuest()" class="px-3.5 py-3 rounded-xl bg-brand-caramel text-brand-canvas border-2 border-brand-charcoal text-xs font-bold btn-solid">
-                            🎲 สุ่มคนกดจากแขก
-                        </button>
-                        <button onclick="delegateToLastWinner()" class="px-3.5 py-3 rounded-xl bg-brand-espresso text-brand-canvas border-2 border-brand-charcoal text-xs font-bold btn-solid">
-                            ส่งให้ผู้โชคดีล่าสุด
-                        </button>
-                        <button onclick="startManualHandover()" class="px-3.5 py-3 rounded-xl bg-brand-burgundy text-brand-canvas border-2 border-brand-charcoal text-xs font-bold btn-solid">
-                            มอบสิทธิ์ให้คนนี้
-                        </button>
-                        <button onclick="clearDelegate()" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-brand-canvas text-brand-charcoal border-2 border-brand-espresso/50 text-xs font-bold">
-                            ดึงคืน (MC กดเอง)
-                        </button>
-                    </div>
-                    <div class="pt-3 border-t border-brand-espresso/20">
-                        <label class="flex items-center justify-between text-sm font-bold bg-brand-canvas p-3.5 rounded-2xl border border-brand-espresso/30 cursor-pointer">
-                            <span>ห้ามผู้โชคดีได้รางวัลซ้ำ (คนละ 1 รางวัล)</span>
-                            <input id="cfg-wheel-no-dup" type="checkbox" onchange="toggleWheelNoDup(this.checked)" class="w-5 h-5 accent-brand-burgundy">
-                        </label>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tab 3: Gift Exchange -->
-            <div id="mc-panel-gift" class="hidden space-y-5">
-                <div class="bg-white rounded-3xl p-6 border-2 border-brand-espresso/30 card-solid flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                        <h2 class="font-bold text-lg text-brand-charcoal">🎁 ของขวัญของใคร (Gift Exchange)</h2>
-                        <p class="text-xs text-brand-espresso">ล็อกรายชื่อก่อนเริ่มจับคู่เพื่อกันแขกแก้ไขรูปหรือสถานะระหว่างสุ่ม</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button id="btn-lock-gifts" onclick="toggleGiftLock()" class="px-4 py-2.5 rounded-xl bg-brand-espresso text-white border-2 border-brand-charcoal text-xs font-bold btn-solid">
-                            <i class="fa-solid fa-lock-open mr-1"></i>ยังไม่ล็อกรายชื่อ
-                        </button>
-                        <button onclick="revealNextGiftPair()" class="px-5 py-2.5 rounded-xl bg-brand-burgundy text-white border-2 border-brand-charcoal text-xs font-bold btn-solid">
-                            🎲 จับคู่ & เฉลยกล่องถัดไป
-                        </button>
-                    </div>
-                </div>
-                <div id="mc-gift-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-            </div>
-
-            <!-- Tab 4: Guests List -->
-            <div id="mc-panel-guests" class="hidden space-y-4">
-                <!-- Manual Handover Banner -->
-                <div id="manual-handover-banner" class="hidden bg-brand-burgundy text-brand-canvas rounded-2xl px-4 py-3 border-2 border-brand-charcoal flex items-center justify-between gap-3 animate-pop">
-                    <span class="text-sm font-bold"><i class="fa-solid fa-hand-pointer mr-2"></i>กำลังเลือกแขกเพื่อมอบสิทธิ์กด</span>
-                    <button onclick="cancelManualHandover()" class="px-3 py-1 rounded-xl bg-brand-canvas text-brand-charcoal text-xs font-bold">ยกเลิก</button>
-                </div>
-
-                <div class="bg-white rounded-3xl p-5 border-2 border-brand-espresso/30 card-solid space-y-4">
-                    <div class="flex flex-wrap gap-2">
-                        <input id="guest-search-input" oninput="renderGuestsTab()" placeholder="🔍 ค้นหาชื่อ หรือโต๊ะ..." class="flex-1 min-w-[200px] rounded-xl px-4 py-2.5 text-sm bg-brand-canvas border-2 border-brand-espresso/40 outline-none focus:border-brand-burgundy">
-                        <button onclick="addTestGuest()" class="px-4 py-2.5 rounded-xl bg-brand-caramel text-white border-2 border-brand-charcoal text-xs font-bold btn-solid">+ เพิ่มแขกทดสอบ</button>
-                    </div>
-                    <!-- Filter Pills -->
-                    <div class="flex flex-wrap gap-2 text-xs font-bold">
-                        <button onclick="setGuestFilter('all')" class="guest-filter-pill px-3.5 py-1.5 rounded-full border-2 border-brand-charcoal" data-filter="all">ทั้งหมด</button>
-                        <button onclick="setGuestFilter('wheel')" class="guest-filter-pill px-3.5 py-1.5 rounded-full border-2 border-brand-charcoal" data-filter="wheel">มีสิทธิ์วงล้อ</button>
-                        <button onclick="setGuestFilter('gift')" class="guest-filter-pill px-3.5 py-1.5 rounded-full border-2 border-brand-charcoal" data-filter="gift">จับของขวัญ</button>
-                        <button onclick="setGuestFilter('nophoto')" class="guest-filter-pill px-3.5 py-1.5 rounded-full border-2 border-brand-charcoal" data-filter="nophoto">ยังไม่มีรูปของขวัญ</button>
-                    </div>
-                    <div id="mc-guests-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-                </div>
-            </div>
-
-            <!-- Tab 5: Config, Custom Palette & End-of-Event Closure -->
-            <div id="mc-panel-config" class="hidden space-y-5">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                    <!-- General Config -->
-                    <div class="bg-white rounded-3xl p-6 border-2 border-brand-espresso/30 card-solid space-y-4">
-                        <h2 class="font-bold text-lg text-brand-charcoal">⚙️ ตั้งค่างาน & ข้อความ</h2>
-                        <div class="space-y-3">
-                            <div>
-                                <label class="text-xs font-bold text-brand-espresso">ชื่องาน</label>
-                                <input id="cfg-event-name" class="w-full mt-1 rounded-xl px-3 py-2 text-sm bg-brand-canvas border-2 border-brand-espresso/40 outline-none focus:border-brand-burgundy">
-                            </div>
-                            <div>
-                                <label class="text-xs font-bold text-brand-espresso">ข้อความต้อนรับหน้าเช็กอิน</label>
-                                <input id="cfg-welcome" class="w-full mt-1 rounded-xl px-3 py-2 text-sm bg-brand-canvas border-2 border-brand-espresso/40 outline-none focus:border-brand-burgundy">
-                            </div>
-                            <div>
-                                <label class="text-xs font-bold text-brand-espresso">ข้อความหน้าต้อนรับ (Lobby)</label>
-                                <input id="cfg-lobby" class="w-full mt-1 rounded-xl px-3 py-2 text-sm bg-brand-canvas border-2 border-brand-espresso/40 outline-none focus:border-brand-burgundy">
-                            </div>
-                            <div>
-                                <label class="text-xs font-bold text-brand-espresso">กำหนดการ (Agenda)</label>
-                                <textarea id="cfg-agenda" rows="3" class="w-full mt-1 rounded-xl px-3 py-2 text-sm bg-brand-canvas border-2 border-brand-espresso/40 outline-none focus:border-brand-burgundy"></textarea>
-                            </div>
-                            <!-- Checkboxes -->
-                            <div class="bg-brand-canvas p-4 rounded-2xl border border-brand-espresso/30 space-y-2.5 text-sm font-semibold">
-                                <label class="flex items-center justify-between cursor-pointer">
-                                    <span>งานนี้มีช่วงแลกของขวัญ</span>
-                                    <input id="cfg-enable-gift" type="checkbox" class="w-5 h-5 accent-brand-burgundy">
-                                </label>
-                                <label class="flex items-center justify-between cursor-pointer">
-                                    <span>ให้แขกถ่ายรูปของขวัญตอนเช็กอิน</span>
-                                    <input id="cfg-gift-photo" type="checkbox" class="w-5 h-5 accent-brand-burgundy">
-                                </label>
-                                <label class="flex items-center justify-between cursor-pointer">
-                                    <span>เปิดให้แขกติ๊กสละสิทธิ์วงล้อเองตอนเช็กอิน</span>
-                                    <input id="cfg-allow-optout" type="checkbox" class="w-5 h-5 accent-brand-burgundy">
-                                </label>
-                            </div>
-                            <!-- Poster Upload -->
-                            <div class="space-y-2">
-                                <label class="text-xs font-bold text-brand-espresso">รูปโปสเตอร์งาน (แสดงแบบ object-contain ไม่ครอป)</label>
-                                <div id="cfg-poster-preview" class="rounded-2xl bg-brand-canvas border-2 border-dashed border-brand-espresso/40 min-h-[120px] flex items-center justify-center p-2 text-xs text-brand-espresso">ยังไม่มีรูปโปสเตอร์</div>
-                                <div class="flex gap-2">
-                                    <label class="px-4 py-2 rounded-xl bg-brand-espresso text-white text-xs font-bold cursor-pointer border-2 border-brand-charcoal btn-solid">
-                                        <i class="fa-solid fa-upload mr-1"></i>อัปโหลดโปสเตอร์
-                                        <input type="file" accept="image/*" class="hidden" onchange="handlePosterUpload(event)">
-                                    </label>
-                                    <button onclick="clearPoster()" class="px-4 py-2 rounded-xl bg-brand-canvas border-2 border-brand-espresso/40 text-xs font-bold">ลบรูป</button>
-                                </div>
-                            </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button onclick="showCurrentPrizeOnScreen()" class="w-full py-3 rounded-2xl bg-brand-gold text-brand-charcoal border-2 border-brand-charcoal text-sm font-bold btn-solid">
+                                📺 โชว์รางวัลนี้บนจอใหญ่
+                            </button>
+                            <button onclick="spinLuckyWheel('MC')" class="w-full py-3 rounded-2xl bg-brand-burgundy text-brand-canvas border-2 border-brand-charcoal text-sm font-bold btn-solid">
+                                🎲 กดสุ่มผู้โชคดีทันที (MC)
+                            </button>
                         </div>
                     </div>
 
@@ -941,8 +816,20 @@
 
         function selectCurrentPrize(id) {
             state.currentPrizeId = id;
+            state.lastWinnerResult = null;
+            state.stageMode = 'wheel';
+            state.showQrOnScreen = false;
             saveEventState();
             renderAll();
+        }
+
+        function showCurrentPrizeOnScreen() {
+            state.lastWinnerResult = null;
+            state.stageMode = 'wheel';
+            state.showQrOnScreen = false;
+            saveEventState();
+            renderAll();
+            showToast('ส่งภาพรางวัลขึ้นจอใหญ่แล้ว!', '📺');
         }
 
         function getCurrentPrize() {
@@ -1419,13 +1306,13 @@
             `;
         }
 
-        function buildStageHTML() {
+        function buildStageHTML(qrBoxId = 'stage-qr-box') {
             if (state.showQrOnScreen) {
                 const url = `${window.location.origin}${window.location.pathname}?event=${EVENT_ID}&role=guest`;
                 return `
                     <div class="text-sm font-bold ev-accent-text uppercase tracking-widest">📱 สแกนเพื่อเช็กอินเข้างาน</div>
                     <h2 class="text-3xl sm:text-5xl font-extrabold ev-text">${state.config.eventName}</h2>
-                    <div id="stage-qr-box" class="bg-white p-5 rounded-3xl border-4 border-[var(--ev-accent)] inline-flex"></div>
+                    <div id="${qrBoxId}" class="bg-white p-5 rounded-3xl border-4 border-[var(--ev-accent)] inline-flex"></div>
                     <p class="text-xs ev-text opacity-80 break-all max-w-lg">${url}</p>
                 `;
             }
@@ -1468,12 +1355,25 @@
         function renderScreenView() {
             const body = document.getElementById('screen-body');
             if (!body) return;
-            body.innerHTML = buildStageHTML();
+            body.innerHTML = buildStageHTML('stage-qr-box');
             if (state.showQrOnScreen) {
                 const qr = document.getElementById('stage-qr-box');
                 if (qr && typeof QRCode !== 'undefined') {
                     const url = `${window.location.origin}${window.location.pathname}?event=${EVENT_ID}&role=guest`;
                     new QRCode(qr, { text: url, width: 250, height: 250 });
+                }
+            }
+        }
+
+        function renderLiveMonitor() {
+            const mon = document.getElementById('mc-live-monitor');
+            if (!mon) return;
+            mon.innerHTML = `<div class="scale-[0.5] origin-center w-[190%] flex flex-col items-center justify-center gap-3 pointer-events-none">${buildStageHTML('monitor-qr-box')}</div>`;
+            if (state.showQrOnScreen) {
+                const qr = document.getElementById('monitor-qr-box');
+                if (qr && typeof QRCode !== 'undefined') {
+                    const url = `${window.location.origin}${window.location.pathname}?event=${EVENT_ID}&role=guest`;
+                    new QRCode(qr, { text: url, width: 220, height: 220 });
                 }
             }
         }
