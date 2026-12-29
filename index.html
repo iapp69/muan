@@ -469,14 +469,14 @@
         <div class="bg-brand-canvas rounded-3xl p-6 max-w-sm w-full border-2 border-brand-burgundy card-solid space-y-4 animate-pop">
             <h3 class="text-lg font-extrabold text-brand-burgundy">⚠️ ยืนยันปิดงาน & ลบข้อมูลถาวร</h3>
             <p class="text-xs text-brand-espresso leading-relaxed">
-                ระบบจะไม่มีช่วงผ่อนผันหลังจากปิดงาน กรุณากด <strong>ดาวน์โหลดสรุปผล (.txt)</strong> เก็บไว้ก่อนยืนยันลบห้องนี้ถาวรครับ
+                เมื่อยืนยันแล้วข้อมูลแขกและรูปภาพทั้งหมดของห้องนี้จะถูกลบถาวรโดยไม่มีช่วงผ่อนผัน คุณสามารถกด <strong>ดาวน์โหลดสรุปผล (.txt)</strong> เพื่อสำรองข้อมูลก่อนลบได้ครับ
             </p>
             <button onclick="downloadSummaryTxt()" class="w-full py-2.5 rounded-xl bg-brand-charcoal text-brand-canvas text-xs font-bold btn-solid">
-                📥 ดาวน์โหลดสรุปผล (.txt) ตอนนี้
+                📥 ดาวน์โหลดสรุปผล (.txt) (ไม่บังคับ)
             </button>
-            <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
-                <input id="confirm-export-chk" type="checkbox" class="w-4 h-4 accent-brand-burgundy">
-                <span>ฉันดาวน์โหลดไฟล์สรุปผลเรียบร้อยแล้ว</span>
+            <label class="flex items-start gap-2 text-xs font-bold cursor-pointer">
+                <input id="confirm-export-chk" type="checkbox" class="w-4 h-4 mt-0.5 accent-brand-burgundy">
+                <span>เข้าใจว่าข้อมูลจะถูกลบถาวรและไม่ต้องการเก็บไฟล์สำรอง</span>
             </label>
             <div class="flex gap-2">
                 <button onclick="document.getElementById('close-event-modal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-white border-2 border-brand-espresso/40 text-xs font-bold">ยกเลิก</button>
@@ -513,7 +513,7 @@
         let mcPhotoTargetGuestId = null;
         let pendingPrizeImage = '';
         let tempGuestGiftPhoto = '';
-
+        let pendingDeleteEventId = null;
         function getDefaultEventState(name = 'ม่วน (Muan) Party', mcPin = '1234') {
             return {
                 meta: { mcPin, createdAt: Date.now() },
@@ -707,483 +707,58 @@
         }
 
         function adminDeleteEvent(id) {
-            localStorage.removeItem(`muan_event_${id}`);
-            saveEventsIndex(getEventsIndex().filter(x => x !== id));
-            renderAdminEvents();
-            showToast(`ลบห้อง ${id} แล้ว`, '🗑️');
+            window._pendingDeleteEventId = id;
+            document.getElementById('confirm-export-chk').checked = false;
+            document.getElementById('close-event-modal').classList.remove('hidden');
         }
-
-        function goToAdminHub() {
-            window.location.href = window.location.pathname;
-        }
-
-        function goToEventHome() {
-            if (ROLE === 'mc') {
-                switchMcTab('control');
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // --- MC PIN Gate ---
-        function unlockMcView() {
-            const val = document.getElementById('mc-pin-input').value.trim();
-            if (val !== (state.meta.mcPin || '1234')) return showToast('PIN ของ MC ไม่ถูกต้อง', '❌');
-            sessionStorage.setItem(`muan_mc_ok_${EVENT_ID}`, '1');
-            document.getElementById('view-mc-pin').classList.add('hidden');
-            document.getElementById('app-header').classList.remove('hidden');
-            document.getElementById('app-main').classList.remove('hidden');
-            document.getElementById('view-mc').classList.remove('hidden');
-            document.getElementById('mc-header-controls').classList.remove('hidden');
-            switchMcTab(INITIAL_TAB);
-            renderAll();
-        }
-
-        // --- MC Tabs ---
-        function switchMcTab(tab) {
-            ['control', 'wheel', 'gift', 'guests', 'config'].forEach(t => {
-                document.getElementById(`mc-panel-${t}`).classList.toggle('hidden', t !== tab);
-                const btn = document.getElementById(`mc-tab-${t}`);
-                if (btn) {
-                    btn.className = t === tab
-                        ? 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap border-2 border-brand-charcoal bg-brand-burgundy text-brand-canvas btn-solid'
-                        : 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap border-2 border-brand-espresso/40 bg-white text-brand-espresso';
-                }
-            });
-            if (tab === 'guests') renderGuestsTab();
-            if (tab === 'wheel') renderWheelTab();
-            if (tab === 'gift') renderGiftTab();
-            if (tab === 'config') loadConfigInputs();
-        }
-
-        // --- Stage Mode & QR ---
-        function setStageMode(mode) {
-            state.stageMode = mode;
-            state.showQrOnScreen = false;
-            saveEventState();
-            renderAll();
-        }
-
-        function toggleQrOnScreen() {
-            state.showQrOnScreen = !state.showQrOnScreen;
-            saveEventState();
-            renderAll();
-        }
-
-        function copyCheckInLinkDirect() {
-            const url = `${window.location.origin}${window.location.pathname}?event=${EVENT_ID}&role=guest`;
-            const temp = document.createElement('textarea');
-            temp.value = url;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast('คัดลอกลิงก์เช็กอินแล้ว', '📋');
-        }
-        function openPopoutScreen() {
-            window.open(`${window.location.origin}${window.location.pathname}?event=${EVENT_ID}&role=screen`, '_blank');
-        }
-        function openPopoutVip() {
-            window.open(`${window.location.origin}${window.location.pathname}?event=${EVENT_ID}&role=vip`, '_blank');
-        }
-
-        // --- Prizes & Lucky Wheel ---
-        async function handleNewPrizeImg(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            pendingPrizeImage = await resizeImageNoCrop(file, 1000, 0.82);
-            showToast('แนบรูปรางวัลเรียบร้อย', '🖼️');
-        }
-
-        function addPrize() {
-            const name = document.getElementById('new-prize-name').value.trim();
-            if (!name) return showToast('กรุณากรอกชื่อรางวัล', '⚠️');
-            const id = 'p_' + Date.now();
-            state.prizes.push({ id, name, image: pendingPrizeImage });
-            if (!state.currentPrizeId) state.currentPrizeId = id;
-            pendingPrizeImage = '';
-            document.getElementById('new-prize-name').value = '';
-            saveEventState();
-            renderAll();
-            showToast('เพิ่มรางวัลแล้ว', '🎁');
-        }
-
-        function deletePrize(id) {
-            state.prizes = state.prizes.filter(p => p.id !== id);
-            if (state.currentPrizeId === id) state.currentPrizeId = state.prizes[0]?.id || null;
-            saveEventState();
-            renderAll();
-        }
-
-        function selectCurrentPrize(id) {
-            state.currentPrizeId = id;
-            state.lastWinnerResult = null;
-            state.stageMode = 'wheel';
-            state.showQrOnScreen = false;
-            saveEventState();
-            renderAll();
-        }
-
-        function showCurrentPrizeOnScreen() {
-            state.lastWinnerResult = null;
-            state.stageMode = 'wheel';
-            state.showQrOnScreen = false;
-            saveEventState();
-            renderAll();
-            showToast('ส่งภาพรางวัลขึ้นจอใหญ่แล้ว!', '📺');
-        }
-
-        function getCurrentPrize() {
-            return state.prizes.find(p => p.id === state.currentPrizeId) || state.prizes[0] || { name: 'รางวัลพิเศษ', image: '' };
-        }
-
-        function toggleWheelNoDup(checked) {
-            state.wheelNoDup = !!checked;
-            saveEventState();
-            renderAll();
-        }
-
-        function spinLuckyWheel(by = 'MC') {
-            let pool = state.guests.filter(g => g.wheelEligible !== false);
-            if (state.wheelNoDup) {
-                const winnerIds = new Set(state.results.filter(r => r.type === 'wheel').map(r => r.guestId));
-                pool = pool.filter(g => !winnerIds.has(g.id));
-            }
-            if (!pool.length) return showToast('ไม่มีแขกที่มีสิทธิ์สุ่มแล้ว', '⚠️');
-            const winner = pool[Math.floor(Math.random() * pool.length)];
-            const prize = getCurrentPrize();
-            const res = {
-                id: 'res_' + Date.now(),
-                type: 'wheel',
-                title: prize.name,
-                prizeImage: prize.image || '',
-                guestId: winner.id,
-                guestName: winner.name,
-                by,
-                time: new Date().toLocaleTimeString('th-TH')
-            };
-            state.results.unshift(res);
-            state.lastWinnerId = winner.id;
-            state.lastWinnerResult = res;
-            state.stageMode = 'wheel';
-            state.delegateId = null;
-            saveEventState();
-            renderAll();
-            showToast(`ผู้โชคดีคือ คุณ ${winner.name}!`, '🎉');
-        }
-
-        // --- Delegation ---
-        function delegateToVip() {
-            state.delegateId = 'VIP';
-            saveEventState(); renderAll();
-            showToast('ส่งปุ่มกดไปเครื่อง VIP แล้ว', '👑');
-        }
-        function delegateRandomGuest() {
-            const pool = state.guests.filter(g => g.wheelEligible !== false);
-            if (!pool.length) return showToast('ยังไม่มีแขกมีสิทธิ์', '⚠️');
-            const g = pool[Math.floor(Math.random() * pool.length)];
-            state.delegateId = g.id;
-            saveEventState(); renderAll();
-            showToast(`สุ่มให้คุณ ${g.name} เป็นคนกด!`, '🎲');
-        }
-        function delegateToLastWinner() {
-            if (!state.lastWinnerId) return showToast('ยังไม่มีผู้โชคดีล่าสุด', '⚠️');
-            state.delegateId = state.lastWinnerId;
-            saveEventState(); renderAll();
-            showToast('ส่งสิทธิ์ให้ผู้โชคดีล่าสุดแล้ว', '🎁');
-        }
-        function clearDelegate() {
-            state.delegateId = null;
-            saveEventState(); renderAll();
-            showToast('ดึงสิทธิ์คืน (MC กดเอง)', '↩️');
-        }
-        function startManualHandover() {
-            isManualHandoverMode = true;
-            switchMcTab('guests');
-            document.getElementById('manual-handover-banner').classList.remove('hidden');
-            setTimeout(() => document.getElementById('guest-search-input')?.focus(), 100);
-        }
-        function cancelManualHandover() {
-            isManualHandoverMode = false;
-            document.getElementById('manual-handover-banner').classList.add('hidden');
-        }
-        function grantPrivilegeToGuest(guestId) {
-            const g = state.guests.find(x => x.id === guestId);
-            if (!g) return;
-            state.delegateId = guestId;
-            isManualHandoverMode = false;
-            document.getElementById('manual-handover-banner').classList.add('hidden');
-            saveEventState(); renderAll();
-            showToast(`มอบสิทธิ์กดให้คุณ ${g.name} แล้ว`, '🎯');
-        }
-
-        // --- Gift Exchange ---
-        function toggleGiftLock() {
-            state.giftsLocked = !state.giftsLocked;
-            saveEventState(); renderAll();
-            showToast(state.giftsLocked ? 'ล็อกรายชื่อของขวัญแล้ว' : 'ปลดล็อกให้แขกแก้ไขได้แล้ว', state.giftsLocked ? '🔒' : '🔓');
-        }
-
-        function revealNextGiftPair() {
-            const pool = state.guests.filter(g => g.giftOptIn);
-            if (pool.length < 2) return showToast('ต้องมีผู้เข้าร่วมจับของขวัญอย่างน้อย 2 คน', '⚠️');
-            const giver = pool[Math.floor(Math.random() * pool.length)];
-            const receivers = pool.filter(g => g.id !== giver.id);
-            const receiver = receivers[Math.floor(Math.random() * receivers.length)];
-            const res = {
-                id: 'gift_' + Date.now(),
-                type: 'gift',
-                title: `ของขวัญจากคุณ ${giver.name}`,
-                giftPhoto: giver.giftPhoto || '',
-                giverName: giver.name,
-                guestId: receiver.id,
-                guestName: receiver.name,
-                time: new Date().toLocaleTimeString('th-TH')
-            };
-            state.results.unshift(res);
-            state.lastGiftResult = res;
-            state.stageMode = 'gift';
-            saveEventState(); renderAll();
-            showToast(`คุณ ${receiver.name} ได้ของขวัญจากคุณ ${giver.name}!`, '🎁');
-        }
-
-        // --- Guests Tab ---
-        function setGuestFilter(filter) {
-            currentGuestFilter = filter;
-            renderGuestsTab();
-        }
-        function addTestGuest() {
-            const n = `แขกทดสอบ_${state.guests.length + 1}`;
-            state.guests.push({
-                id: 'g_' + Date.now(),
-                name: n,
-                table: `โต๊ะ ${Math.floor(Math.random() * 5) + 1}`,
-                wheelEligible: true,
-                giftOptIn: Math.random() > 0.3,
-                giftPhoto: ''
-            });
-            saveEventState(); renderAll();
-            showToast(`เพิ่ม ${n} แล้ว`, '✅');
-        }
-        function toggleGuestWheel(id) {
-            const g = state.guests.find(x => x.id === id);
-            if (!g) return;
-            g.wheelEligible = g.wheelEligible === false ? true : false;
-            saveEventState(); renderAll();
-        }
-        function triggerMcGuestPhoto(id) {
-            mcPhotoTargetGuestId = id;
-            document.getElementById('mc-guest-photo-input').click();
-        }
-        async function handleMcGuestPhotoSelected(e) {
-            const file = e.target.files[0];
-            if (!file || !mcPhotoTargetGuestId) return;
-            const g = state.guests.find(x => x.id === mcPhotoTargetGuestId);
-            if (g) {
-                g.giftPhoto = await resizeImageNoCrop(file, 1000, 0.82);
-                g.giftOptIn = true;
-                saveEventState(); renderAll();
-                showToast(`อัปเดตรูปของขวัญของคุณ ${g.name} แล้ว`, '📸');
-            }
-            e.target.value = '';
-            mcPhotoTargetGuestId = null;
-        }
-
-        // --- Guest Registration & Photo UX ---
-        async function handleGuestGiftUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            tempGuestGiftPhoto = await resizeImageNoCrop(file, 1000, 0.82);
-            const prev = document.getElementById('guest-photo-preview');
-            if (prev) prev.innerHTML = `<img src="${tempGuestGiftPhoto}" class="w-full max-h-48 object-contain rounded-xl bg-[var(--ev-bg)] p-1">`;
-            showToast('แนบรูปของขวัญแล้ว (ไม่ครอป)', '📸');
-        }
-
-        async function handleGuestEditGiftPhoto(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const me = state.guests.find(g => g.id === localStorage.getItem(GUEST_SESSION_KEY));
-            if (!me) return;
-            me.giftPhoto = await resizeImageNoCrop(file, 1000, 0.82);
-            me.giftOptIn = true;
-            saveEventState(); renderAll();
-            showToast('อัปเดตรูปของขวัญเรียบร้อย!', '📸');
-        }
-
-        function toggleGuestSelfGift() {
-            const me = state.guests.find(g => g.id === localStorage.getItem(GUEST_SESSION_KEY));
-            if (!me || state.giftsLocked) return;
-            me.giftOptIn = !me.giftOptIn;
-            saveEventState(); renderAll();
-        }
-
-        function submitGuestCheckIn() {
-            const name = document.getElementById('g-name').value.trim();
-            const table = document.getElementById('g-table').value.trim();
-            const optOutWheel = document.getElementById('g-optout-wheel')?.checked || false;
-            const giftOptIn = document.getElementById('g-gift-yes')?.checked || false;
-            if (!name) return showToast('กรุณากรอกชื่อเล่น', '⚠️');
-            if (state.guests.some(g => g.name.toLowerCase() === name.toLowerCase())) {
-                return showToast('ชื่อนี้ถูกใช้งานแล้ว กรุณาเปลี่ยนชื่อครับ', '⚠️');
-            }
-            const id = 'g_' + Date.now();
-            state.guests.push({
-                id,
-                name,
-                table,
-                wheelEligible: !optOutWheel,
-                giftOptIn: state.config.enableGift ? giftOptIn : false,
-                giftPhoto: tempGuestGiftPhoto || ''
-            });
-            localStorage.setItem(GUEST_SESSION_KEY, id);
-            tempGuestGiftPhoto = '';
-            saveEventState(); renderAll();
-            showToast('เช็กอินเข้างานสำเร็จ!', '🎉');
-        }
-
-        // --- Config & Theme Picker ---
-        function loadConfigInputs() {
-            document.getElementById('cfg-event-name').value = state.config.eventName;
-            document.getElementById('cfg-welcome').value = state.config.welcome;
-            document.getElementById('cfg-lobby').value = state.config.lobbyMsg;
-            document.getElementById('cfg-agenda').value = state.config.agenda;
-            document.getElementById('cfg-enable-gift').checked = !!state.config.enableGift;
-            document.getElementById('cfg-gift-photo').checked = !!state.config.giftPhotoCheckIn;
-            document.getElementById('cfg-allow-optout').checked = !!state.config.allowWheelOptOut;
-
-            const t = state.config.theme || DEFAULT_THEME;
-            ['bg', 'surface', 'accent', 'text'].forEach(k => {
-                document.getElementById(`pick-${k}`).value = t[k];
-                document.getElementById(`hex-${k}`).value = t[k].toUpperCase();
-            });
-            renderPosterPreview();
-        }
-
-        function syncHexFromPicker(key, val) {
-            document.getElementById(`hex-${key}`).value = val.toUpperCase();
-            state.config.theme[key] = val;
-            applyEventThemeCSS(state.config.theme);
-        }
-
-        function syncPickerFromHex(key, val) {
-            if (/^#[0-9A-Fa-f]{6}$/.test(val.trim())) {
-                document.getElementById(`pick-${key}`).value = val.trim();
-                state.config.theme[key] = val.trim();
-                applyEventThemeCSS(state.config.theme);
-            }
-        }
-
-        function resetEventTheme() {
-            state.config.theme = { ...DEFAULT_THEME };
-            applyEventThemeCSS(state.config.theme);
-            loadConfigInputs();
-            saveEventState();
-            renderAll();
-            showToast('คืนค่าสีตั้งต้นของแอปแล้ว', '🎨');
-        }
-
-        async function handlePosterUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            state.config.posterImage = await resizeImageNoCrop(file, 1000, 0.85);
-            renderPosterPreview();
-            saveEventState(); renderAll();
-            showToast('อัปโหลดโปสเตอร์เรียบร้อย', '🖼️');
-        }
-
-        function clearPoster() {
-            state.config.posterImage = '';
-            renderPosterPreview();
-            saveEventState(); renderAll();
-        }
-
-        function renderPosterPreview() {
-            const el = document.getElementById('cfg-poster-preview');
-            el.innerHTML = state.config.posterImage
-                ? `<img src="${state.config.posterImage}" class="w-full max-h-52 object-contain rounded-xl">`
-                : 'ยังไม่มีรูปโปสเตอร์';
-        }
-
-        function saveConfig() {
-            state.config.eventName = document.getElementById('cfg-event-name').value.trim() || 'ม่วน (Muan)';
-            state.config.welcome = document.getElementById('cfg-welcome').value.trim();
-            state.config.lobbyMsg = document.getElementById('cfg-lobby').value.trim();
-            state.config.agenda = document.getElementById('cfg-agenda').value;
-            state.config.enableGift = document.getElementById('cfg-enable-gift').checked;
-            state.config.giftPhotoCheckIn = document.getElementById('cfg-gift-photo').checked;
-            state.config.allowWheelOptOut = document.getElementById('cfg-allow-optout').checked;
-            saveEventState(); renderAll();
-            showToast('บันทึกการตั้งค่า & ซิงก์ธีมสีทั้งหมดแล้ว!', '💾');
-        }
-
         // --- End of Event Closure ---
         function downloadSummaryTxt() {
+            const targetId = window._pendingDeleteEventId || EVENT_ID;
+            if (!targetId) return showToast('ไม่พบรหัสห้องสำหรับส่งออก', '⚠️');
+            const targetState = targetId === EVENT_ID && state
+                ? state
+                : JSON.parse(localStorage.getItem(`muan_event_${targetId}`) || 'null');
+            if (!targetState) return showToast('ไม่พบข้อมูลห้องนี้', '⚠️');
+
             const lines = [
-                `สรุปผลกิจกรรม: ${state.config.eventName}`,
+                `สรุปผลกิจกรรม: ${targetState.config.eventName}`,
                 `วันที่ส่งออก: ${new Date().toLocaleString('th-TH')}`,
-                `จำนวนแขกทั้งหมด: ${state.guests.length} คน`,
+                `จำนวนแขกทั้งหมด: ${targetState.guests.length} คน`,
                 `----------------------------------------`,
                 `ผลรางวัล & ของขวัญ:`,
-                ...(state.results.length ? state.results.map(r => `[${r.type === 'gift' ? 'ของขวัญ' : 'วงล้อ'}] ${r.title} -> ${r.guestName} (${r.time})`) : ['(ยังไม่มีผลรางวัล)']),
+                ...(targetState.results.length ? targetState.results.map(r => `[${r.type === 'gift' ? 'ของขวัญ' : 'วงล้อ'}] ${r.title} -> ${r.guestName} (${r.time})`) : ['(ยังไม่มีผลรางวัล)']),
                 `----------------------------------------`,
                 `รายชื่อแขก:`,
-                ...state.guests.map(g => `- ${g.name} (${g.table || 'ไม่ระบุโต๊ะ'}) | วงล้อ: ${g.wheelEligible !== false ? 'ได้สิทธิ์' : 'ตัดสิทธิ์'} | ของขวัญ: ${g.giftOptIn ? 'เข้าร่วม' : 'ไม่เข้าร่วม'}`)
+                ...targetState.guests.map(g => `- ${g.name} (${g.table || 'ไม่ระบุโต๊ะ'}) | วงล้อ: ${g.wheelEligible !== false ? 'ได้สิทธิ์' : 'ตัดสิทธิ์'} | ของขวัญ: ${g.giftOptIn ? 'เข้าร่วม' : 'ไม่เข้าร่วม'}`)
             ];
             const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = `muan-summary-${EVENT_ID}.txt`;
+            a.download = `muan-summary-${targetId}.txt`;
             a.click();
             showToast('ดาวน์โหลดไฟล์สรุป (.txt) เรียบร้อย', '📥');
         }
 
         function openCloseEventModal() {
+            window._pendingDeleteEventId = EVENT_ID;
             document.getElementById('confirm-export-chk').checked = false;
             document.getElementById('close-event-modal').classList.remove('hidden');
         }
 
         function confirmCloseAndDeleteEvent() {
             if (!document.getElementById('confirm-export-chk').checked) {
-                return showToast('กรุณาติ๊กยืนยันว่าดาวน์โหลดไฟล์สรุปผลแล้ว', '⚠️');
+                return showToast('กรุณาติ๊กยืนยันว่าเข้าใจและต้องการลบข้อมูลถาวร', '⚠️');
             }
-            localStorage.removeItem(EVENT_STORAGE_KEY);
-            saveEventsIndex(getEventsIndex().filter(x => x !== EVENT_ID));
+            const targetId = window._pendingDeleteEventId || EVENT_ID;
+            localStorage.removeItem(`muan_event_${targetId}`);
+            saveEventsIndex(getEventsIndex().filter(x => x !== targetId));
+            window._pendingDeleteEventId = null;
             document.getElementById('close-event-modal').classList.add('hidden');
-            showToast('ลบข้อมูลห้องถาวรแล้ว กำลังกลับหน้า Admin Hub...', '🗑️');
-            setTimeout(goToAdminHub, 900);
-        }
-
-        // --- Rendering ---
-        function renderAll() {
-            if (!state) return;
-            applyEventThemeCSS(state.config.theme);
-            document.getElementById('header-event-name').textContent = state.config.eventName;
-
-            renderGuestView();
-            renderVipView();
-            renderScreenView();
-            renderBoard();
-
-            if (ROLE === 'mc') {
-                document.getElementById('stat-total-guests').textContent = state.guests.length;
-                document.getElementById('stat-wheel-eligible').textContent = state.guests.filter(g => g.wheelEligible !== false).length;
-                document.getElementById('stat-gift-optin').textContent = state.guests.filter(g => g.giftOptIn).length;
-                document.querySelectorAll('.stage-mode-btn').forEach(btn => {
-                    const active = btn.dataset.mode === state.stageMode && !state.showQrOnScreen;
-                    btn.className = `stage-mode-btn p-4 rounded-2xl border-2 text-center font-bold text-sm btn-solid ${active ? 'bg-brand-burgundy text-brand-canvas border-brand-charcoal' : 'bg-brand-canvas text-brand-charcoal border-brand-espresso/40'}`;
-                });
-                const qrBtn = document.getElementById('btn-toggle-qr-screen');
-                const qrDot = document.getElementById('qr-active-dot');
-                if (state.showQrOnScreen) {
-                    qrBtn.className = 'px-3 py-1.5 rounded-xl bg-brand-burgundy text-brand-canvas border-2 border-brand-charcoal text-xs font-bold flex items-center gap-1.5 translate-y-[2px] shadow-[inset_0_2px_0_rgba(0,0,0,0.25)]';
-                    qrDot.className = 'w-2 h-2 rounded-full bg-brand-gold animate-pulse';
-                } else {
-                    qrBtn.className = 'px-3 py-1.5 rounded-xl bg-brand-canvas text-brand-charcoal border-2 border-brand-espresso/40 text-xs font-bold btn-solid flex items-center gap-1.5';
-                    qrDot.className = 'w-2 h-2 rounded-full bg-brand-espresso/40';
-                }
-                renderLiveMonitor();
-                renderWheelTab();
-                renderGiftTab();
-                renderGuestsTab();
+            showToast(`ลบข้อมูลห้อง ${targetId} ถาวรแล้ว`, '🗑️');
+            if (!EVENT_ID) {
+                renderAdminEvents();
+            } else {
+                setTimeout(goToAdminHub, 900);
             }
         }
 
