@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ม่วน (Muan) — Party Hub & Real-time Stage Console</title>
+    <title>ม่วน (Muan) — Party Hub, Stage Console & Mini-Games</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -27,10 +27,10 @@
             }
         }
     </script>
-    <!-- Google Font: Kanit -->
+    <!-- Google Font: Kanit & JetBrains Mono for Stopwatch -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- QRCode.js -->
@@ -48,9 +48,7 @@
             --ev-accent-ink: #22201A;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             font-family: 'Kanit', sans-serif;
@@ -59,7 +57,12 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Subtle Solid Dot-Matrix Texture using Pure Solid SVG Circles (No CSS Gradients) */
+        .font-mono-timer {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Solid SVG Dot-Matrix Texture (Strictly NO CSS Gradients) */
         .bg-console-dots {
             background-color: #F4EFE6;
             background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1' fill='%235D4D3B' fill-opacity='0.11'/%3E%3C/svg%3E");
@@ -103,7 +106,7 @@
             outline: none;
         }
 
-        /* Tactile Push Buttons */
+        /* Tactile 3D Push Buttons */
         .btn-3d {
             position: relative;
             border: 2.5px solid #22201A;
@@ -138,7 +141,7 @@
             box-shadow: inset 0 2px 0 rgba(34, 32, 26, 0.2), 0 1px 0 #22201A;
         }
 
-        /* Custom Tactile Toggle Switch */
+        /* Tactile Hardware Toggle Switch */
         .tactile-switch {
             position: relative;
             display: inline-block;
@@ -146,11 +149,7 @@
             height: 30px;
             flex-shrink: 0;
         }
-        .tactile-switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
+        .tactile-switch input { opacity: 0; width: 0; height: 0; }
         .tactile-slider {
             position: absolute;
             cursor: pointer;
@@ -174,9 +173,7 @@
             box-shadow: 0 2px 0 #22201A;
             transition: transform 0.18s ease;
         }
-        .tactile-switch input:checked + .tactile-slider {
-            background-color: #823525;
-        }
+        .tactile-switch input:checked + .tactile-slider { background-color: #823525; }
         .tactile-switch input:checked + .tactile-slider::before {
             transform: translateX(22px);
             background-color: #BA9F6E;
@@ -215,14 +212,9 @@
             border: 2px solid var(--ev-accent);
             box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.25);
         }
-        .ev-input::placeholder {
-            color: var(--ev-text);
-            opacity: 0.5;
-        }
-        .ev-input:focus {
-            outline: 3px solid var(--ev-accent);
-            outline-offset: 1px;
-        }
+        .ev-input::placeholder { color: var(--ev-text); opacity: 0.5; }
+        .ev-input:focus { outline: 3px solid var(--ev-accent); outline-offset: 1px; }
+
         .ev-accent-btn {
             background-color: var(--ev-accent);
             color: var(--ev-accent-ink);
@@ -259,9 +251,12 @@
             box-shadow: 0 3px 0 #22201A;
         }
 
-        /* =========================================================
-           ANIMATIONS
-           ========================================================= */
+        /* Picture Puzzle Smooth Zoom & Mystery Filter Transitions */
+        .puzzle-img-transition {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+        }
+
+        /* Animations */
         @keyframes popIn {
             0% { transform: scale(0.9) translateY(8px); opacity: 0; }
             100% { transform: scale(1) translateY(0); opacity: 1; }
@@ -272,13 +267,13 @@
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.025); }
         }
-        .animate-arcade { animation: arcadePulse 1.6s ease-in-out infinite; }
+        .animate-arcade { animation: arcadePulse 1.5s ease-in-out infinite; }
 
         @keyframes ledBlink {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0.45; }
+            50% { opacity: 0.4; }
         }
-        .animate-led { animation: ledBlink 1.4s ease-in-out infinite; }
+        .animate-led { animation: ledBlink 1.3s ease-in-out infinite; }
 
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -299,7 +294,6 @@
          ========================================================= -->
     <section id="view-admin-pin" class="hidden min-h-screen flex items-center justify-center p-4 bg-dark-dots">
         <div class="card-3d rounded-[2rem] p-8 max-w-sm w-full text-center space-y-6 animate-pop relative">
-            <!-- Hardware Corner Rivets -->
             <span class="w-2.5 h-2.5 rounded-full bg-brand-espresso/40 border border-brand-charcoal absolute top-4 left-4"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-brand-espresso/40 border border-brand-charcoal absolute top-4 right-4"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-brand-espresso/40 border border-brand-charcoal absolute bottom-4 left-4"></span>
@@ -330,7 +324,6 @@
          ADMIN HUB (App Brand Palette)
          ========================================================= -->
     <section id="view-admin-hub" class="hidden max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 space-y-7">
-        <!-- Admin Header Console -->
         <header class="card-3d rounded-[1.75rem] p-5 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3.5">
                 <div class="w-14 h-14 rounded-2xl bg-brand-burgundy text-brand-paper flex items-center justify-center text-3xl font-black border-[2.5px] border-brand-charcoal shadow-[inset_0_2px_0_rgba(255,255,255,0.28),0_4px_0_#22201A]">
@@ -339,7 +332,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="px-2.5 py-0.5 rounded-md bg-brand-gold text-brand-charcoal border border-brand-charcoal text-[10px] font-black uppercase tracking-wider">MASTER HUB</span>
-                        <span class="text-xs font-bold text-brand-espresso">Single-File Event System</span>
+                        <span class="text-xs font-bold text-brand-espresso">Single-File Event & Party Game System</span>
                     </div>
                     <h1 class="text-xl sm:text-2xl font-black text-brand-charcoal leading-tight mt-0.5">ม่วน (Muan) — ศูนย์จัดการห้องอีเวนต์</h1>
                 </div>
@@ -349,7 +342,6 @@
             </button>
         </header>
 
-        <!-- Create Event + Security Row -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <!-- Create New Event Card -->
             <div class="lg:col-span-8 card-3d rounded-[1.75rem] p-6 space-y-5">
@@ -366,12 +358,12 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="space-y-1.5">
                         <label class="text-xs font-extrabold text-brand-espresso block">รหัสห้อง (Room ID)</label>
-                        <input id="new-event-id" placeholder="เช่น party2026" class="w-full rounded-xl px-3.5 py-2.5 text-sm font-bold input-3d">
+                        <input id="new-event-id" placeholder="เช่น ny2027" class="w-full rounded-xl px-3.5 py-2.5 text-sm font-bold input-3d">
                         <p class="text-[11px] text-brand-espresso/80">อังกฤษพิมพ์เล็ก/ตัวเลข ห้ามเว้นวรรค</p>
                     </div>
                     <div class="space-y-1.5">
                         <label class="text-xs font-extrabold text-brand-espresso block">ชื่องานอีเวนต์</label>
-                        <input id="new-event-name" placeholder="เช่น Staff Party 2026" class="w-full rounded-xl px-3.5 py-2.5 text-sm font-bold input-3d">
+                        <input id="new-event-name" placeholder="เช่น New Year Party 2027" class="w-full rounded-xl px-3.5 py-2.5 text-sm font-bold input-3d">
                         <p class="text-[11px] text-brand-espresso/80">แสดงบนจอใหญ่และมือถือแขก</p>
                     </div>
                     <div class="space-y-1.5">
@@ -454,9 +446,7 @@
     </section>
 
     <!-- =========================================================
-         TOP HEADER
-         - Hidden in ?role=screen (Pure Stage Mode)
-         - Backstage brand palette on MC; clean event-themed bar on Guest/VIP
+         TOP HEADER (Hidden in ?role=screen Pure Stage Mode)
          ========================================================= -->
     <header id="app-header" class="hidden sticky top-0 z-40 bg-brand-paper border-b-[3px] border-brand-charcoal shadow-[0_4px_0_rgba(34,32,26,0.12)]">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -474,7 +464,7 @@
                 </div>
             </button>
 
-            <!-- MC Header Controls (NO QR button on top header per spec) -->
+            <!-- MC Header Controls (Strictly NO QR button on top header) -->
             <div id="mc-header-controls" class="hidden flex flex-wrap items-center gap-2">
                 <button onclick="goToAdminHub()" class="px-3.5 py-2 rounded-xl bg-brand-well text-brand-charcoal text-xs font-extrabold btn-3d-sm">
                     ← Admin Hub
@@ -505,7 +495,6 @@
         <!-- 1. GUEST VIEW (?role=guest) — Event Custom Palette -->
         <section id="view-guest" class="hidden min-h-[calc(100vh-68px)] ev-bg px-4 py-6 sm:p-8">
             <div class="max-w-md mx-auto space-y-6">
-                <!-- Dynamic Check-in / Pass Card -->
                 <div id="guest-card-container"></div>
 
                 <!-- Live Hall of Fame & Revealed Gifts -->
@@ -513,7 +502,7 @@
                     <div class="flex items-center justify-between border-b-2 border-[var(--ev-accent)]/40 pb-2.5">
                         <h3 class="font-extrabold text-sm ev-text flex items-center gap-2">
                             <span class="w-7 h-7 rounded-lg ev-badge flex items-center justify-center text-xs"><i class="fa-solid fa-trophy"></i></span>
-                            ทำเนียบผู้โชคดี & ของขวัญ
+                            ทำเนียบผู้โชคดี & ผลกิจกรรม
                         </h3>
                         <span id="guest-board-count" class="text-xs font-black px-2.5 py-1 rounded-full ev-well ev-accent-text">0 รายการ</span>
                     </div>
@@ -546,6 +535,9 @@
                 <button id="mc-tab-gift" onclick="switchMcTab('gift')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap">
                     <i class="fa-solid fa-gift mr-1.5"></i>ของขวัญของใคร
                 </button>
+                <button id="mc-tab-games" onclick="switchMcTab('games')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap">
+                    <i class="fa-solid fa-gamepad mr-1.5"></i>มินิเกมปาร์ตี้
+                </button>
                 <button id="mc-tab-guests" onclick="switchMcTab('guests')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap">
                     <i class="fa-solid fa-users mr-1.5"></i>รายชื่อแขก
                 </button>
@@ -558,7 +550,6 @@
                  TAB 1: ปล่อยกิจกรรม & คุมสด (#mc-panel-control)
                  ===================================================== -->
             <div id="mc-panel-control" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Stage Switcher Console -->
                 <div class="lg:col-span-7 card-3d rounded-[1.75rem] p-5 sm:p-6 space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-brand-espresso/20 pb-4">
                         <div>
@@ -566,12 +557,10 @@
                             <h2 class="font-black text-lg sm:text-xl text-brand-charcoal">ควบคุมช่วงกิจกรรมบนจอใหญ่</h2>
                         </div>
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <!-- Independent Copy Link Button -->
                             <button onclick="copyCheckInLinkDirect()" class="px-3.5 py-2 rounded-xl bg-brand-paper text-brand-charcoal text-xs font-extrabold btn-3d-sm flex items-center gap-1.5">
                                 <i class="fa-solid fa-link text-brand-caramel"></i>
                                 <span>คัดลอกลิงก์เช็กอิน</span>
                             </button>
-                            <!-- QR Big Screen Toggle: Static Text, NO Green/Red Swap, Pressed/Border + Status Dot (●) -->
                             <button id="btn-toggle-qr-screen" onclick="toggleQrOnScreen()" class="px-3.5 py-2 rounded-xl bg-brand-paper text-brand-charcoal text-xs font-extrabold btn-3d-sm flex items-center gap-2">
                                 <span id="qr-active-dot" class="text-sm leading-none text-brand-espresso/35">●</span>
                                 <i class="fa-solid fa-qrcode"></i>
@@ -580,40 +569,82 @@
                         </div>
                     </div>
 
-                    <!-- 3 Stage Mode Console Pads -->
+                    <!-- Primary 3 Stage Pads -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                         <button onclick="setStageMode('lobby')" data-mode="lobby" class="stage-mode-btn p-4 rounded-2xl text-left btn-3d flex sm:flex-col items-center sm:items-start justify-between gap-3">
                             <div class="w-full flex items-center justify-between">
-                                <span class="w-11 h-11 rounded-xl bg-brand-well border-2 border-brand-charcoal flex items-center justify-center text-2xl">🎉</span>
+                                <span class="w-10 h-10 rounded-xl bg-brand-well border-2 border-brand-charcoal flex items-center justify-center text-xl">🎉</span>
                                 <span class="mode-led w-3 h-3 rounded-full border-2 border-brand-charcoal bg-brand-well"></span>
                             </div>
-                            <div class="mt-1">
-                                <div class="font-black text-base">หน้าต้อนรับ</div>
+                            <div>
+                                <div class="font-black text-sm sm:text-base">หน้าต้อนรับ</div>
                                 <div class="text-[11px] opacity-80 font-medium">โปสเตอร์งาน & ต้อนรับ</div>
                             </div>
                         </button>
 
                         <button onclick="setStageMode('wheel')" data-mode="wheel" class="stage-mode-btn p-4 rounded-2xl text-left btn-3d flex sm:flex-col items-center sm:items-start justify-between gap-3">
                             <div class="w-full flex items-center justify-between">
-                                <span class="w-11 h-11 rounded-xl bg-brand-well border-2 border-brand-charcoal flex items-center justify-center text-2xl">🎡</span>
+                                <span class="w-10 h-10 rounded-xl bg-brand-well border-2 border-brand-charcoal flex items-center justify-center text-xl">🎡</span>
                                 <span class="mode-led w-3 h-3 rounded-full border-2 border-brand-charcoal bg-brand-well"></span>
                             </div>
-                            <div class="mt-1">
-                                <div class="font-black text-base">วงล้อแจกโชค</div>
+                            <div>
+                                <div class="font-black text-sm sm:text-base">วงล้อแจกโชค</div>
                                 <div class="text-[11px] opacity-80 font-medium">โชว์รางวัล & ผู้โชคดี</div>
                             </div>
                         </button>
 
                         <button onclick="setStageMode('gift')" data-mode="gift" class="stage-mode-btn p-4 rounded-2xl text-left btn-3d flex sm:flex-col items-center sm:items-start justify-between gap-3">
                             <div class="w-full flex items-center justify-between">
-                                <span class="w-11 h-11 rounded-xl bg-brand-well border-2 border-brand-charcoal flex items-center justify-center text-2xl">🎁</span>
+                                <span class="w-10 h-10 rounded-xl bg-brand-well border-2 border-brand-charcoal flex items-center justify-center text-xl">🎁</span>
                                 <span class="mode-led w-3 h-3 rounded-full border-2 border-brand-charcoal bg-brand-well"></span>
                             </div>
-                            <div class="mt-1">
-                                <div class="font-black text-base">ของขวัญของใคร</div>
+                            <div>
+                                <div class="font-black text-sm sm:text-base">ของขวัญของใคร</div>
                                 <div class="text-[11px] opacity-80 font-medium">เปิดรูปเฉลยเจ้าของ</div>
                             </div>
                         </button>
+                    </div>
+
+                    <!-- Mini-Game Quick Stage Pads -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between px-1">
+                            <span class="text-xs font-black text-brand-espresso"><i class="fa-solid fa-gamepad mr-1.5 text-brand-burgundy"></i>สลับจอใหญ่เข้ามินิเกมปาร์ตี้</span>
+                            <button onclick="switchMcTab('games')" class="text-xs font-extrabold text-brand-burgundy underline">เปิดแผงคุมเกม →</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button onclick="setStageMode('picgame')" data-mode="picgame" class="stage-mode-btn p-3 rounded-2xl text-left btn-3d-sm flex items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="w-9 h-9 rounded-xl bg-brand-well border border-brand-charcoal flex items-center justify-center text-base shrink-0">🔍</span>
+                                    <div class="min-w-0">
+                                        <div class="font-black text-xs truncate">ซูมมั่ว & ใครกันนะ</div>
+                                        <div class="text-[10px] opacity-80 truncate">ทายภาพซูม/เงา</div>
+                                    </div>
+                                </div>
+                                <span class="mode-led w-2.5 h-2.5 rounded-full border border-brand-charcoal bg-brand-well shrink-0"></span>
+                            </button>
+
+                            <button onclick="setStageMode('stopwatch')" data-mode="stopwatch" class="stage-mode-btn p-3 rounded-2xl text-left btn-3d-sm flex items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="w-9 h-9 rounded-xl bg-brand-well border border-brand-charcoal flex items-center justify-center text-base shrink-0">⏱️</span>
+                                    <div class="min-w-0">
+                                        <div class="font-black text-xs truncate">เป๊ะป่ะล่ะ!</div>
+                                        <div class="text-[10px] opacity-80 truncate">กดหยุดเวลาให้ตรงเป้า</div>
+                                    </div>
+                                </div>
+                                <span class="mode-led w-2.5 h-2.5 rounded-full border border-brand-charcoal bg-brand-well shrink-0"></span>
+                            </button>
+
+                            <button onclick="setStageMode('dare')" data-mode="dare" class="stage-mode-btn p-3 rounded-2xl text-left btn-3d-sm flex items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="w-9 h-9 rounded-xl bg-brand-well border border-brand-charcoal flex items-center justify-center text-base shrink-0">🎯</span>
+                                    <div class="min-w-0">
+                                        <div class="font-black text-xs truncate">วงล้อพาไป</div>
+                                        <div class="text-[10px] opacity-80 truncate">สุ่มคำถาม/ภารกิจฮาๆ</div>
+                                    </div>
+                                </div>
+                                <span class="mode-led w-2.5 h-2.5 rounded-full border border-brand-charcoal bg-brand-well shrink-0"></span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Recessed Telemetry Counters -->
@@ -647,8 +678,7 @@
                         </button>
                     </div>
 
-                    <!-- Recessed Screen Viewport (Uses Event Custom Palette!) -->
-                    <div id="mc-live-monitor" class="flex-1 min-h-[270px] rounded-2xl ev-bg border-[3px] border-black shadow-[inset_0_4px_0_rgba(0,0,0,0.45)] p-4 flex flex-col items-center justify-center text-center overflow-hidden relative">
+                    <div id="mc-live-monitor" class="flex-1 min-h-[290px] rounded-2xl ev-bg border-[3px] border-black shadow-[inset_0_4px_0_rgba(0,0,0,0.45)] p-4 flex flex-col items-center justify-center text-center overflow-hidden relative">
                     </div>
 
                     <div class="flex items-center justify-between text-[11px] text-brand-gold/90 font-semibold px-1">
@@ -662,7 +692,6 @@
                  TAB 2: วงล้อแจกโชค (#mc-panel-wheel)
                  ===================================================== -->
             <div id="mc-panel-wheel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Left: Prize Management & Spin Deck -->
                 <div class="lg:col-span-7 card-3d rounded-[1.75rem] p-5 sm:p-6 space-y-5">
                     <div class="flex items-center justify-between border-b-2 border-brand-espresso/20 pb-3">
                         <h2 class="font-black text-lg text-brand-charcoal flex items-center gap-2">
@@ -672,7 +701,6 @@
                         <span id="mc-prize-count" class="text-xs font-black bg-brand-gold text-brand-charcoal px-3 py-1 rounded-full border-2 border-brand-charcoal">0 รางวัล</span>
                     </div>
 
-                    <!-- Add New Prize Bar -->
                     <div class="well-3d p-3.5 rounded-2xl space-y-2.5">
                         <div class="flex flex-wrap gap-2">
                             <input id="new-prize-name" placeholder="ชื่อรางวัลใหม่ (เช่น ทองคำ 1 สลึง, iPad Air)" class="flex-1 min-w-[180px] rounded-xl px-3.5 py-2.5 text-sm font-bold input-3d">
@@ -693,10 +721,8 @@
                         </div>
                     </div>
 
-                    <!-- Prize List -->
                     <div id="mc-prize-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1"></div>
 
-                    <!-- Active Round Selector & Action Buttons -->
                     <div class="well-3d p-4 rounded-2xl space-y-3.5">
                         <div>
                             <label class="text-xs font-extrabold text-brand-espresso block mb-1.5">🎯 รางวัลที่กำลังจะจับในรอบนี้:</label>
@@ -713,7 +739,6 @@
                     </div>
                 </div>
 
-                <!-- Right: Privilege Handover & Rules -->
                 <div class="lg:col-span-5 card-3d rounded-[1.75rem] p-5 sm:p-6 flex flex-col justify-between space-y-5">
                     <div class="space-y-4">
                         <div class="border-b-2 border-brand-espresso/20 pb-3">
@@ -721,10 +746,9 @@
                                 <span class="w-8 h-8 rounded-xl bg-brand-caramel text-brand-paper border-2 border-brand-charcoal flex items-center justify-center text-sm"><i class="fa-solid fa-gamepad"></i></span>
                                 มอบสิทธิ์การกดสุ่ม
                             </h2>
-                            <p class="text-xs text-brand-espresso mt-1">ส่งปุ่มกดไปที่แท็บเล็ต VIP หรือมือถือแขกในงานแบบเรียลไทม์</p>
+                            <p class="text-xs text-brand-espresso mt-1">ส่งปุ่มกดไปที่แท็บเล็ต VIP หรือมือถือแขกในงาน (รองรับทั้งวงล้อและมินิเกม)</p>
                         </div>
 
-                        <!-- Current Holder Readout -->
                         <div class="well-3d rounded-2xl p-4 flex items-center justify-between gap-3">
                             <div>
                                 <div class="text-[11px] font-extrabold text-brand-espresso uppercase">ผู้ถือสิทธิ์กดตอนนี้</div>
@@ -733,7 +757,6 @@
                             <span class="w-10 h-10 rounded-xl bg-brand-paper border-2 border-brand-charcoal flex items-center justify-center text-lg shadow-[0_2px_0_#22201A]">🎛️</span>
                         </div>
 
-                        <!-- 4 Delegation Buttons -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <button onclick="delegateToVip()" class="py-3.5 px-3 rounded-2xl bg-brand-gold text-brand-charcoal text-xs font-black btn-3d">
                                 <i class="fa-solid fa-crown mr-1.5"></i>ส่งปุ่มไปเครื่อง VIP
@@ -754,7 +777,6 @@
                         </button>
                     </div>
 
-                    <!-- No-Duplicate Winner Rule Switch -->
                     <div class="well-3d p-4 rounded-2xl flex items-center justify-between gap-3">
                         <div>
                             <div class="text-xs font-black text-brand-charcoal">ห้ามผู้โชคดีได้รางวัลซ้ำ</div>
@@ -770,7 +792,6 @@
 
             <!-- =====================================================
                  TAB 3: ของขวัญของใคร (#mc-panel-gift)
-                 - Random One-by-One Owner Reveal onto Big Screen
                  ===================================================== -->
             <div id="mc-panel-gift" class="hidden space-y-6">
                 <div class="card-3d rounded-[1.75rem] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
@@ -785,7 +806,7 @@
                         <button id="btn-lock-gifts" onclick="toggleLockGifts()" class="px-4 py-3 rounded-xl text-xs font-extrabold btn-3d-sm bg-brand-espresso text-brand-paper">
                             <i class="fa-solid fa-lock-open mr-1.5"></i>ยังไม่ล็อกการส่งรูป
                         </button>
-                        <button onclick="resetGiftReveals()" class="px-3.5 py-3 rounded-xl bg-brand-paper text-brand-charcoal text-xs font-extrabold btn-3d-sm" title="ล้างสถานะเพื่อสุ่มใหม่ตั้งแต่ต้น">
+                        <button onclick="resetGiftReveals()" class="px-3.5 py-3 rounded-xl bg-brand-paper text-brand-charcoal text-xs font-extrabold btn-3d-sm">
                             <i class="fa-solid fa-arrows-rotate mr-1"></i>เริ่มรอบใหม่
                         </button>
                         <button onclick="drawGiftExchange()" class="px-5 py-3 rounded-xl bg-brand-burgundy text-brand-paper text-xs sm:text-sm font-black btn-3d">
@@ -793,13 +814,293 @@
                         </button>
                     </div>
                 </div>
-
-                <!-- Gift Cards Status & Reveal List -->
                 <div id="mc-gift-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
 
             <!-- =====================================================
-                 TAB 4: รายชื่อแขก (#mc-panel-guests)
+                 TAB 4: มินิเกมปาร์ตี้ (#mc-panel-games) — NEW ARCADE DECK!
+                 1) ซูมมั่ว & ใครกันนะ? (Picture Zoom / Silhouette & Hints)
+                 2) เป๊ะป่ะล่ะ! (Precision Stop-the-Clock Challenge)
+                 3) วงล้อพาไป (Dare / Mission / Question Roulette)
+                 ===================================================== -->
+            <div id="mc-panel-games" class="hidden space-y-6">
+                <!-- Game Cartridge Selector Bar -->
+                <div class="card-3d rounded-[1.75rem] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-brand-caramel">PARTY ARCADE DECK</span>
+                        <h2 class="font-black text-lg sm:text-xl text-brand-charcoal">🎮 มินิเกมเรียกเสียงฮาหน้างาน</h2>
+                    </div>
+                    <div class="well-3d p-1.5 rounded-2xl flex flex-wrap gap-2">
+                        <button id="subgame-btn-picgame" onclick="switchMiniGameSubTab('picgame')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black">
+                            🔍 ซูมมั่ว & ใครกันนะ?
+                        </button>
+                        <button id="subgame-btn-stopwatch" onclick="switchMiniGameSubTab('stopwatch')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black">
+                            ⏱️ เป๊ะป่ะล่ะ!
+                        </button>
+                        <button id="subgame-btn-dare" onclick="switchMiniGameSubTab('dare')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black">
+                            🎯 วงล้อพาไป
+                        </button>
+                    </div>
+                </div>
+
+                <!-- -------------------------------------------------
+                     MINI-GAME 1: ซูมมั่ว...แต่ชัวร์ไหม? + ใครกันนะ?
+                     ------------------------------------------------- -->
+                <div id="subgame-panel-picgame" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left: Add & Select Picture Puzzles -->
+                    <div class="lg:col-span-5 card-3d rounded-[1.75rem] p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b-2 border-brand-espresso/20 pb-3">
+                            <h3 class="font-black text-base text-brand-charcoal">🖼️ คลังโจทย์ทายภาพ</h3>
+                            <span id="picgame-count-badge" class="px-2.5 py-0.5 rounded-full bg-brand-gold text-brand-charcoal border border-brand-charcoal text-xs font-black">0 ข้อ</span>
+                        </div>
+
+                        <!-- Create New Puzzle Form -->
+                        <div class="well-3d p-4 rounded-2xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-brand-charcoal">+ เพิ่มโจทย์ภาพใหม่</span>
+                                <select id="new-pic-mode" class="rounded-lg px-2.5 py-1 text-xs font-black input-3d">
+                                    <option value="zoom">🔍 โหมดซูมมั่ว (ขยายจุดโฟกัส)</option>
+                                    <option value="who">👤 โหมดใครกันนะ? (เงาดำ/เบลอ)</option>
+                                </select>
+                            </div>
+
+                            <input id="new-pic-answer" placeholder="คำตอบเฉลย (เช่น บอสใหญ่ตอนเด็ก / ทุเรียนหมอนทอง)" class="w-full rounded-xl px-3 py-2 text-xs font-bold input-3d">
+
+                            <div class="grid grid-cols-3 gap-2">
+                                <input id="new-pic-hint1" placeholder="คำใบ้ 1 (ถ้ามี)" class="rounded-xl px-2.5 py-2 text-xs font-medium input-3d">
+                                <input id="new-pic-hint2" placeholder="คำใบ้ 2 (ถ้ามี)" class="rounded-xl px-2.5 py-2 text-xs font-medium input-3d">
+                                <input id="new-pic-hint3" placeholder="คำใบ้ 3 (ถ้ามี)" class="rounded-xl px-2.5 py-2 text-xs font-medium input-3d">
+                            </div>
+
+                            <!-- Interactive Focal Point Picker Preview -->
+                            <div id="new-pic-preview-box" class="hidden space-y-1.5">
+                                <div class="text-[11px] font-bold text-brand-burgundy flex items-center justify-between">
+                                    <span>👆 แตะบนรูปเพื่อเลือกจุดที่จะซูมเข้าไปลึกสุด</span>
+                                    <span id="new-pic-focus-readout">จุดซูม: 50%, 50%</span>
+                                </div>
+                                <div onclick="pickNewPuzzleFocus(event)" class="relative w-full h-40 bg-brand-charcoal rounded-xl overflow-hidden border-2 border-brand-charcoal cursor-crosshair flex items-center justify-center">
+                                    <img id="new-pic-preview-img" src="" class="w-full h-full object-contain pointer-events-none">
+                                    <span id="new-pic-focus-pin" style="left:50%;top:50%" class="w-6 h-6 -ml-3 -mt-3 rounded-full bg-brand-burgundy/90 border-2 border-white text-white text-[10px] flex items-center justify-center absolute pointer-events-none shadow-md">🎯</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <label class="flex-1 py-2.5 px-3 rounded-xl bg-brand-espresso text-brand-paper text-xs font-extrabold cursor-pointer text-center btn-3d-sm">
+                                    <i class="fa-solid fa-upload mr-1.5 text-brand-gold"></i>เลือกรูปโจทย์
+                                    <input id="new-pic-file" type="file" accept="image/*" class="hidden" onchange="handleNewPicUpload(event)">
+                                </label>
+                                <button onclick="addPicPuzzle()" class="px-4 py-2.5 rounded-xl bg-brand-gold text-brand-charcoal text-xs font-black btn-3d-sm">
+                                    + บันทึกโจทย์
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Puzzle List -->
+                        <div id="picgame-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <!-- Right: Live Stage Controller for Active Picture Puzzle -->
+                    <div class="lg:col-span-7 card-3d rounded-[1.75rem] p-5 sm:p-6 flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brand-espresso/20 pb-3">
+                                <div>
+                                    <span class="text-[10px] font-black uppercase tracking-widest text-brand-burgundy">LIVE PUZZLE DIRECTOR</span>
+                                    <h3 id="active-pic-title" class="font-black text-lg text-brand-charcoal">ควบคุมโจทย์บนจอใหญ่</h3>
+                                </div>
+                                <button onclick="launchPicGameOnScreen()" class="px-4 py-2 rounded-xl bg-brand-charcoal text-brand-paper text-xs font-black btn-3d-sm">
+                                    <i class="fa-solid fa-tv mr-1.5 text-brand-gold"></i>ส่งโจทย์นี้ขึ้นจอใหญ่
+                                </button>
+                            </div>
+
+                            <!-- MC Backstage Answer & Step Readout -->
+                            <div id="mc-picgame-control-body" class="space-y-4"></div>
+                        </div>
+
+                        <!-- Delegation & Winner Recording Footer -->
+                        <div class="well-3d p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="delegateToVip()" class="px-3.5 py-2 rounded-xl bg-brand-gold text-brand-charcoal text-xs font-black btn-3d-sm">
+                                    <i class="fa-solid fa-crown mr-1"></i>ให้ VIP กดเปิดสเต็ป
+                                </button>
+                                <button onclick="revokeDelegate()" class="px-3 py-2 rounded-xl bg-brand-paper text-brand-charcoal text-xs font-extrabold btn-3d-sm">
+                                    ดึงปุ่มคืน MC
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input id="picgame-winner-name" placeholder="ชื่อคนทายถูก (บันทึกสถิติ)" class="w-44 rounded-xl px-3 py-2 text-xs font-bold input-3d">
+                                <button onclick="recordPicGameWinner()" class="px-3.5 py-2 rounded-xl bg-brand-burgundy text-brand-paper text-xs font-black btn-3d-sm">
+                                    🏆 บันทึกผู้ชนะ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- -------------------------------------------------
+                     MINI-GAME 2: เป๊ะป่ะล่ะ! (Stop the Clock Challenge)
+                     ------------------------------------------------- -->
+                <div id="subgame-panel-stopwatch" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 card-3d rounded-[1.75rem] p-5 sm:p-6 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brand-espresso/20 pb-3">
+                            <div>
+                                <span class="text-[10px] font-black uppercase tracking-widest text-brand-caramel">PRECISION TIMING</span>
+                                <h3 class="font-black text-lg text-brand-charcoal">⏱️ เป๊ะป่ะล่ะ! — กดหยุดเวลาให้ตรงเป้า</h3>
+                            </div>
+                            <button onclick="setStageMode('stopwatch')" class="px-4 py-2 rounded-xl bg-brand-charcoal text-brand-paper text-xs font-black btn-3d-sm">
+                                <i class="fa-solid fa-tv mr-1.5 text-brand-gold"></i>เปิดเกมนี้บนจอใหญ่
+                            </button>
+                        </div>
+
+                        <!-- Target Time Presets + Blind Mode -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="well-3d p-4 rounded-2xl space-y-2.5">
+                                <label class="text-xs font-black text-brand-charcoal block">🎯 เวลาเป้าหมาย (วินาที)</label>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button onclick="setStopwatchTarget(5.00)" class="px-3 py-1.5 rounded-lg bg-brand-paper text-xs font-black btn-3d-sm">5.00s</button>
+                                    <button onclick="setStopwatchTarget(7.77)" class="px-3 py-1.5 rounded-lg bg-brand-paper text-xs font-black btn-3d-sm">7.77s</button>
+                                    <button onclick="setStopwatchTarget(9.99)" class="px-3 py-1.5 rounded-lg bg-brand-paper text-xs font-black btn-3d-sm">9.99s</button>
+                                    <input id="sw-custom-target" type="number" step="0.01" min="1" max="30" onchange="setStopwatchTarget(this.value)" class="w-20 rounded-lg px-2 py-1 text-xs font-black input-3d text-center">
+                                </div>
+                            </div>
+
+                            <div class="well-3d p-4 rounded-2xl flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="text-xs font-black text-brand-charcoal">🙈 โหมดซ่อนเลข (Blind)</div>
+                                    <div class="text-[11px] text-brand-espresso">ซ่อนตัวเลขเป็น <code class="font-bold">??.??</code> หลังผ่านครึ่งทาง</div>
+                                </div>
+                                <label class="tactile-switch">
+                                    <input id="sw-blind-toggle" type="checkbox" onchange="toggleStopwatchBlind(this.checked)">
+                                    <span class="tactile-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Challenger Selection & Button Handover -->
+                        <div class="well-3d p-4 rounded-2xl space-y-3">
+                            <label class="text-xs font-black text-brand-charcoal block">👤 ผู้ท้าชิงรอบนี้ & สิทธิ์ปุ่มกด START/STOP</label>
+                            <div class="flex flex-wrap gap-2">
+                                <input id="sw-player-name" oninput="updateStopwatchPlayerName(this.value)" placeholder="ชื่อผู้เล่นบนเวที (เช่น คุณเอก โต๊ะ 2)" class="flex-1 min-w-[170px] rounded-xl px-3.5 py-2.5 text-xs font-bold input-3d">
+                                <button onclick="pickRandomGuestForStopwatch()" class="px-3.5 py-2.5 rounded-xl bg-brand-caramel text-brand-paper text-xs font-black btn-3d-sm">
+                                    🎲 สุ่มแขก + ส่งปุ่มให้มือถือเขา
+                                </button>
+                                <button onclick="assignVipForStopwatch()" class="px-3.5 py-2.5 rounded-xl bg-brand-gold text-brand-charcoal text-xs font-black btn-3d-sm">
+                                    👑 ให้เครื่อง VIP กดเล่น
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Giant Live Backstage Readout & Start/Stop Trigger -->
+                        <div class="bg-brand-charcoal text-brand-paper rounded-3xl p-6 border-[3px] border-brand-charcoal shadow-[0_6px_0_#5D4D3B] text-center space-y-4">
+                            <div class="flex items-center justify-between text-xs font-bold text-brand-gold">
+                                <span id="mc-sw-player-badge">ผู้เล่น: MC ทดสอบ</span>
+                                <span id="mc-sw-target-badge">เป้าหมาย: 5.00 วินาที</span>
+                            </div>
+                            <div id="mc-sw-live-digits" class="font-mono-timer text-5xl sm:text-6xl font-extrabold tracking-tight text-brand-paper">
+                                0.00
+                            </div>
+                            <div id="mc-sw-diff-label" class="text-xs font-extrabold text-brand-gold h-5">พร้อมเริ่มจับเวลา</div>
+                            <div class="grid grid-cols-3 gap-3 pt-1">
+                                <button onclick="resetStopwatchRound()" class="py-3.5 rounded-2xl bg-brand-espresso text-brand-paper text-xs font-black btn-3d-sm">
+                                    ↺ รีเซ็ต 0.00
+                                </button>
+                                <button id="mc-sw-main-btn" onclick="triggerStopwatchAction('MC')" class="col-span-2 py-3.5 rounded-2xl bg-brand-burgundy text-brand-paper text-base font-black btn-3d">
+                                    ▶ กดเริ่มเวลา (START)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stopwatch Top 5 Leaderboard -->
+                    <div class="lg:col-span-5 card-3d rounded-[1.75rem] p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b-2 border-brand-espresso/20 pb-3">
+                                <h3 class="font-black text-base text-brand-charcoal">🏆 อันดับคนมือนิ่ง (Top 5)</h3>
+                                <button onclick="clearStopwatchBoard()" class="text-xs font-extrabold text-brand-burgundy underline">ล้างสถิติ</button>
+                            </div>
+                            <div id="mc-sw-leaderboard" class="space-y-2.5"></div>
+                        </div>
+                        <div class="well-3d p-3.5 rounded-2xl text-xs text-brand-espresso font-medium">
+                            💡 <strong>ทิปหน้างาน:</strong> เปิดปุ่ม VIP บนไอแพดหน้าเวที แล้วกด <strong>"ให้เครื่อง VIP กดเล่น"</strong> เพื่อให้แขกขึ้นมาตบปุ่มยักษ์แข่งกันสดๆ บนเวทีได้เลย!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- -------------------------------------------------
+                     MINI-GAME 3: วงล้อพาไป (Dare / Question Roulette)
+                     ------------------------------------------------- -->
+                <div id="subgame-panel-dare" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 card-3d rounded-[1.75rem] p-5 sm:p-6 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brand-espresso/20 pb-3">
+                            <div>
+                                <span class="text-[10px] font-black uppercase tracking-widest text-brand-burgundy">PARTY ROULETTE</span>
+                                <h3 class="font-black text-lg text-brand-charcoal">🎯 วงล้อพาไป — สุ่มคำถาม / ภารกิจ / บทลงโทษ</h3>
+                            </div>
+                            <button onclick="setStageMode('dare')" class="px-4 py-2 rounded-xl bg-brand-charcoal text-brand-paper text-xs font-black btn-3d-sm">
+                                <i class="fa-solid fa-tv mr-1.5 text-brand-gold"></i>เปิดเกมนี้บนจอใหญ่
+                            </button>
+                        </div>
+
+                        <!-- Category Pills -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-black text-brand-espresso block">เลือกหมวดโจทย์ที่จะสุ่ม:</label>
+                            <div id="dare-cat-pills" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <!-- Optional Target Guest + Spin Controls -->
+                        <div class="well-3d p-4 rounded-2xl space-y-3.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="text-xs font-black text-brand-charcoal">
+                                    ผู้รับภารกิจบนเวที: <span id="dare-target-readout" class="text-brand-burgundy">ไม่ระบุ (เล่นรวม/คนบนเวที)</span>
+                                </div>
+                                <div class="flex gap-1.5">
+                                    <button onclick="pickRandomDareGuest()" class="px-3 py-1.5 rounded-xl bg-brand-caramel text-brand-paper text-xs font-black btn-3d-sm">
+                                        🎲 สุ่มชื่อแขกมารับโจทย์
+                                    </button>
+                                    <button onclick="clearDareGuest()" class="px-2.5 py-1.5 rounded-xl bg-brand-paper text-brand-charcoal text-xs font-bold btn-3d-sm">
+                                        ล้างชื่อ
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button onclick="spinDareRoulette('MC')" class="py-4 rounded-2xl bg-brand-burgundy text-brand-paper text-sm font-black btn-3d">
+                                    🎯 หมุนสุ่มโจทย์ขึ้นจอใหญ่!
+                                </button>
+                                <button onclick="delegateToVip(); setStageMode('dare');" class="py-4 rounded-2xl bg-brand-gold text-brand-charcoal text-xs sm:text-sm font-black btn-3d">
+                                    👑 ส่งปุ่มให้ VIP / คนบนเวทีกดสุ่มเอง
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Current Active Dare Card Readout -->
+                        <div id="mc-dare-current-box" class="bg-brand-paper rounded-2xl p-5 border-2 border-brand-charcoal shadow-[0_4px_0_#22201A] text-center space-y-1.5">
+                        </div>
+                    </div>
+
+                    <!-- Right: Custom Prompts Bank -->
+                    <div class="lg:col-span-5 card-3d rounded-[1.75rem] p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b-2 border-brand-espresso/20 pb-3">
+                            <h3 class="font-black text-base text-brand-charcoal">📝 รายการโจทย์ในหมวดนี้</h3>
+                            <button onclick="resetDefaultDares()" class="text-xs font-extrabold text-brand-burgundy underline">คืนค่าโจทย์ตั้งต้น</button>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <select id="new-dare-cat" class="rounded-xl px-2.5 py-2 text-xs font-black input-3d">
+                                <option value="fun">🤣 สายฮา</option>
+                                <option value="secret">🤫 ล้วงความลับ</option>
+                                <option value="mission">🔥 ภารกิจวัดใจ</option>
+                            </select>
+                            <input id="new-dare-text" onkeydown="if(event.key==='Enter') addDareItem()" placeholder="พิมพ์คำถาม/บทลงโทษเพิ่ม..." class="flex-1 rounded-xl px-3 py-2 text-xs font-bold input-3d">
+                            <button onclick="addDareItem()" class="px-3.5 py-2 rounded-xl bg-brand-gold text-brand-charcoal text-xs font-black btn-3d-sm">+ เพิ่ม</button>
+                        </div>
+
+                        <div id="mc-dare-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =====================================================
+                 TAB 5: รายชื่อแขก (#mc-panel-guests)
                  ===================================================== -->
             <div id="mc-panel-guests" class="hidden card-3d rounded-[1.75rem] p-5 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-brand-espresso/20 pb-4">
@@ -813,7 +1114,6 @@
                     </div>
                 </div>
 
-                <!-- Filter Pills -->
                 <div class="flex flex-wrap gap-2">
                     <button onclick="filterGuests('all')" data-filter="all" class="guest-filter-pill px-4 py-1.5 rounded-full text-xs font-extrabold btn-3d-sm">ทั้งหมด</button>
                     <button onclick="filterGuests('wheel')" data-filter="wheel" class="guest-filter-pill px-4 py-1.5 rounded-full text-xs font-extrabold btn-3d-sm">มีสิทธิ์วงล้อ</button>
@@ -825,7 +1125,7 @@
             </div>
 
             <!-- =====================================================
-                 TAB 5: ตั้งค่า & จบงาน (#mc-panel-config)
+                 TAB 6: ตั้งค่า & จบงาน (#mc-panel-config)
                  ===================================================== -->
             <div id="mc-panel-config" class="hidden space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -930,7 +1230,6 @@
                                 </button>
                             </div>
 
-                            <!-- 4 Color Pickers + Hex Inputs -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div class="well-3d p-3 rounded-2xl space-y-1.5">
                                     <label class="text-[11px] font-black text-brand-espresso block">พื้นหลังหลัก (Background)</label>
@@ -1013,7 +1312,6 @@
 
     <!-- =========================================================
          UNIFIED PERMANENT DELETE / CLOSE EVENT MODAL (#close-event-modal)
-         Shared by Admin Hub Trash Icon & MC Setup Tab
          ========================================================= -->
     <div id="close-event-modal" class="hidden fixed inset-0 z-[130] bg-brand-charcoal/85 flex items-center justify-center p-4">
         <div class="card-3d rounded-[2rem] p-6 sm:p-7 max-w-md w-full space-y-5 animate-pop">
@@ -1028,15 +1326,13 @@
             </div>
 
             <p class="text-xs text-brand-espresso leading-relaxed bg-brand-well p-3.5 rounded-2xl border border-brand-espresso/40">
-                เมื่อกดยืนยันลบถาวร ข้อมูลรายชื่อแขก รูปของขวัญ โปสเตอร์ และผลรางวัลทั้งหมดของห้องนี้จะถูกลบทันทีโดยไม่มีช่วงผ่อนผัน
+                เมื่อกดยืนยันลบถาวร ข้อมูลรายชื่อแขก รูปของขวัญ โปสเตอร์ มินิเกม และผลรางวัลทั้งหมดของห้องนี้จะถูกลบทันทีโดยไม่มีช่วงผ่อนผัน
             </p>
 
-            <!-- Optional .txt backup button -->
             <button onclick="downloadSummaryTxt()" class="w-full py-3 rounded-xl bg-brand-charcoal text-brand-paper text-xs font-extrabold btn-3d-sm">
                 <i class="fa-solid fa-download mr-1.5 text-brand-gold"></i>ดาวน์โหลดสรุปผล (.txt) เก็บสำรอง (ไม่บังคับ)
             </button>
 
-            <!-- Confirmation Checkbox (Does NOT force downloading .txt first) -->
             <label class="flex items-start gap-3 p-3 rounded-2xl bg-brand-paper border-2 border-brand-espresso/40 text-xs font-extrabold text-brand-charcoal cursor-pointer select-none">
                 <input id="confirm-export-chk" type="checkbox" class="w-4 h-4 mt-0.5 accent-brand-burgundy shrink-0">
                 <span>รับทราบว่าการลบนี้เป็นการลบข้อมูลถาวรและไม่สามารถกู้คืนได้</span>
@@ -1064,8 +1360,33 @@
             text: '#F6F3EE'
         };
 
-        // Default initial fallback PIN for very first time use (changeable anytime, never hinted in UI)
+        // Initial default PIN for first-time boot (changeable anytime, never hinted on UI)
         const INITIAL_FALLBACK_PIN = '1234';
+
+        // Built-in SVG Sample Picture Puzzles (100% solid vector illustrations so MC can test immediately!)
+        const SAMPLE_SVG_CAT = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#BA9F6E"/><circle cx="200" cy="170" r="85" fill="#22201A"/><polygon points="125,130 140,55 188,105" fill="#22201A"/><polygon points="275,130 260,55 212,105" fill="#22201A"/><polygon points="140,118 148,74 176,105" fill="#98674A"/><polygon points="260,118 252,74 224,105" fill="#98674A"/><circle cx="168" cy="158" r="14" fill="#F4EFE6"/><circle cx="232" cy="158" r="14" fill="#F4EFE6"/><circle cx="168" cy="158" r="6" fill="#22201A"/><circle cx="232" cy="158" r="6" fill="#22201A"/><polygon points="200,175 190,190 210,190" fill="#823525"/><rect x="145" y="232" width="110" height="18" rx="9" fill="#823525"/><circle cx="200" cy="252" r="11" fill="#F4EFE6"/></svg>`);
+        const SAMPLE_SVG_MOO = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#5D4D3B"/><ellipse cx="200" cy="225" rx="135" ry="42" fill="#22201A"/><ellipse cx="200" cy="215" rx="120" ry="34" fill="#BA9F6E"/><path d="M120 215 Q200 115 280 215 Z" fill="#98674A"/><rect x="172" y="145" width="18" height="28" rx="4" fill="#823525"/><rect x="210" y="152" width="18" height="26" rx="4" fill="#823525"/><rect x="145" y="178" width="22" height="16" rx="4" fill="#F4EFE6"/><rect x="235" y="180" width="22" height="16" rx="4" fill="#F4EFE6"/></svg>`);
+
+        const DEFAULT_DARES = [
+            { id: 'd1', cat: 'fun', text: 'เต้นท่าประจำตัว 15 วินาที ให้คนทั้งห้องปรบมือตามจังหวะ!' },
+            { id: 'd2', cat: 'fun', text: 'พูดอวยพรงานวันนี้ด้วยเสียงพากย์หนังจีนกำลังภายใน!' },
+            { id: 'd3', cat: 'fun', text: 'โพสท่านางแบบ/นายแบบ 3 ท่าติดกันให้ตากล้องรัวชัตเตอร์!' },
+            { id: 'd4', cat: 'secret', text: 'เผาเรื่องฮาๆ ของคนข้างซ้ายมือ 1 เรื่อง (แบบไม่โกรธกันนะ)!' },
+            { id: 'd5', cat: 'secret', text: 'สารภาพมาซะดีๆ วันนี้เล็งรางวัลชิ้นไหนไว้ในใจ!' },
+            { id: 'd6', cat: 'secret', text: 'ประโยคติดปากที่ได้ยินบ่อยที่สุดในออฟฟิศ/กลุ่มเราคือคำว่าอะไร?' },
+            { id: 'd7', cat: 'mission', text: 'เดินไปชนแก้ว + เซลฟี่กับเพื่อนต่างโต๊ะให้ครบ 3 คนภายใน 30 วินาที!' },
+            { id: 'd8', cat: 'mission', text: 'แข่งจ้องตากับคนที่ MC เลือก ห้ามกะพริบตาและห้ามขำเกิน 10 วินาที!' },
+            { id: 'd9', cat: 'mission', text: 'ร้องเพลงฮิตท่อนฮุก 1 เพลงแบบห้ามดูเนื้อ ถ้าร้องจบรับเสียงกรี๊ดไปเลย!' }
+        ];
+
+        const ZOOM_SCALES = [8, 4.8, 2.8, 1.6, 1];
+        const WHO_STYLES = [
+            'brightness(0) contrast(1.2) blur(4px)', // Step 0: Mystery Shadow Silhouette
+            'brightness(0.45) blur(22px)',           // Step 1: Deep Blur
+            'blur(11px)',                            // Step 2: Medium Blur
+            'blur(4px)',                             // Step 3: Light Blur
+            'none'                                   // Step 4: Full Reveal
+        ];
 
         const urlParams = new URLSearchParams(window.location.search);
         const EVENT_ID = (urlParams.get('event') || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
@@ -1080,10 +1401,19 @@
         const bc = EVENT_ID && 'BroadcastChannel' in window ? new BroadcastChannel(`muan_sync_${EVENT_ID}`) : null;
 
         let currentGuestFilter = 'all';
+        let currentMiniGameTab = 'picgame';
         let mcPhotoTargetGuestId = null;
         let pendingPrizeImage = '';
         let tempGuestGiftPhoto = '';
         let draftPosterImg = '';
+
+        // Draft New Picture Puzzle State
+        let draftPicImg = '';
+        let draftPicFocusX = 50;
+        let draftPicFocusY = 50;
+
+        // Animation Frame handle for smooth 60fps Stopwatch rendering
+        let stopwatchRafId = null;
         window._pendingDeleteEventId = null;
 
         function escapeHtml(str) {
@@ -1105,6 +1435,52 @@
             return yiq >= 145 ? '#22201A' : '#F6F3EE';
         }
 
+        function getDefaultGamesState() {
+            return {
+                picGame: {
+                    items: [
+                        {
+                            id: 'pic_demo_1',
+                            mode: 'zoom',
+                            answer: 'เจ้าเหมียวปลอกคอแดง',
+                            image: SAMPLE_SVG_CAT,
+                            focusX: 50,
+                            focusY: 84,
+                            hints: ['สิ่งมีชีวิตขนปุย', 'ชอบร้องเมี้ยวๆ', 'ใส่ปลอกคอสีแดงด้วย!']
+                        },
+                        {
+                            id: 'pic_demo_2',
+                            mode: 'who',
+                            answer: 'หมูกระทะเยียวยาทุกสิ่ง',
+                            image: SAMPLE_SVG_MOO,
+                            focusX: 50,
+                            focusY: 55,
+                            hints: ['เมนูยอดฮิตหลังเลิกงาน', 'มีทั้งปิ้งและต้มในเตาเดียว', 'กินกับน้ำจิ้มรสเด็ด']
+                        }
+                    ],
+                    currentId: 'pic_demo_1',
+                    step: 0,          // 0..4 (4 = full image revealed)
+                    hintsShown: 0,    // 0..3
+                    answerShown: false
+                },
+                stopwatch: {
+                    targetSec: 5.00,
+                    blindMode: true,
+                    status: 'idle',   // idle | running | stopped
+                    startedAt: 0,
+                    elapsedMs: 0,
+                    playerName: 'ผู้ท้าชิงบนเวที',
+                    leaderboard: []
+                },
+                dare: {
+                    category: 'all',  // all | fun | secret | mission
+                    items: JSON.parse(JSON.stringify(DEFAULT_DARES)),
+                    targetGuestName: '',
+                    currentPrompt: null
+                }
+            };
+        }
+
         function getDefaultEventState(name = 'ม่วน (Muan) Party', mcPin = INITIAL_FALLBACK_PIN) {
             return {
                 meta: {
@@ -1121,7 +1497,7 @@
                     allowWheelOptOut: false,
                     theme: { ...DEFAULT_THEME }
                 },
-                stageMode: 'lobby', // lobby | wheel | gift
+                stageMode: 'lobby', // lobby | wheel | gift | picgame | stopwatch | dare
                 showQrOnScreen: false,
                 wheelNoDup: true,
                 giftsLocked: false,
@@ -1134,6 +1510,7 @@
                 lastWinnerId: null,
                 lastWinnerResult: null,
                 lastGiftResult: null,
+                games: getDefaultGamesState(),
                 guests: [],
                 results: []
             };
@@ -1150,6 +1527,11 @@
             if (!Array.isArray(parsed.prizes)) parsed.prizes = [];
             if (!Array.isArray(parsed.guests)) parsed.guests = [];
             if (!Array.isArray(parsed.results)) parsed.results = [];
+            const defGames = getDefaultGamesState();
+            if (!parsed.games) parsed.games = defGames;
+            if (!parsed.games.picGame) parsed.games.picGame = defGames.picGame;
+            if (!parsed.games.stopwatch) parsed.games.stopwatch = defGames.stopwatch;
+            if (!parsed.games.dare) parsed.games.dare = defGames.dare;
             return parsed;
         }
 
@@ -1158,9 +1540,7 @@
         function loadEventState() {
             try {
                 const raw = localStorage.getItem(EVENT_STORAGE_KEY);
-                if (raw) {
-                    return normalizeLoadedState(JSON.parse(raw));
-                }
+                if (raw) return normalizeLoadedState(JSON.parse(raw));
             } catch (e) {}
             const fresh = getDefaultEventState(EVENT_ID);
             saveEventState(fresh, false);
@@ -1171,11 +1551,9 @@
             if (!EVENT_STORAGE_KEY || !newState) return;
             try {
                 localStorage.setItem(EVENT_STORAGE_KEY, JSON.stringify(newState));
-                if (broadcast && bc) {
-                    bc.postMessage(newState);
-                }
+                if (broadcast && bc) bc.postMessage(newState);
             } catch (err) {
-                showToast('พื้นที่จัดเก็บในเบราว์เซอร์เต็ม กรุณาลดขนาดหรือลบรูปที่ไม่ใช้', '⚠️');
+                showToast('พื้นที่จัดเก็บในเบราว์เซอร์เต็ม กรุณาลบรูปที่ไม่ใช้ออกบางส่วน', '⚠️');
             }
         }
 
@@ -1192,7 +1570,6 @@
             document.documentElement.style.setProperty('--ev-accent-ink', getContrastInk(accent));
         }
 
-        // --- Toast Notification ---
         function showToast(msg, icon = '✅') {
             const t = document.getElementById('toast');
             document.getElementById('toast-icon').textContent = icon;
@@ -1202,7 +1579,7 @@
             window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2700);
         }
 
-        // --- Non-Cropping Image Resizer (Preserves full aspect ratio, object-contain ready) ---
+        // Non-Cropping Image Resizer (Preserves aspect ratio, object-contain ready)
         function resizeImageNoCrop(file, maxSide = 960, quality = 0.82) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
@@ -1223,7 +1600,7 @@
             });
         }
 
-        // --- Real-time Multi-Window Sync ---
+        // Real-time Multi-Tab Sync
         if (bc) {
             bc.onmessage = (e) => {
                 if (e.data) {
@@ -1241,16 +1618,13 @@
             }
         });
 
-        // --- Navigation & Popout Helpers ---
+        // Navigation & Clipboard (iframe-safe document.execCommand)
         function goToAdminHub() {
             window.location.href = window.location.pathname;
         }
         function goToEventHome() {
-            if (ROLE === 'mc') {
-                switchMcTab('control');
-            } else {
-                window.location.href = `${window.location.pathname}?event=${EVENT_ID}&role=${ROLE}`;
-            }
+            if (ROLE === 'mc') switchMcTab('control');
+            else window.location.href = `${window.location.pathname}?event=${EVENT_ID}&role=${ROLE}`;
         }
         function openPopoutScreen() {
             window.open(`${window.location.pathname}?event=${EVENT_ID}&role=screen`, '_blank', 'noopener');
@@ -1258,22 +1632,21 @@
         function openPopoutVip() {
             window.open(`${window.location.pathname}?event=${EVENT_ID}&role=vip`, '_blank', 'noopener');
         }
-        async function copyCheckInLinkDirect() {
+        function copyCheckInLinkDirect() {
             const url = `${window.location.origin}${window.location.pathname}?event=${EVENT_ID}&role=guest`;
             try {
-                if (navigator.clipboard && window.isSecureContext) {
-                    await navigator.clipboard.writeText(url);
-                } else {
-                    const tmp = document.createElement('input');
-                    tmp.value = url;
-                    document.body.appendChild(tmp);
-                    tmp.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(tmp);
-                }
+                const tmp = document.createElement('textarea');
+                tmp.value = url;
+                tmp.style.position = 'fixed';
+                tmp.style.opacity = '0';
+                document.body.appendChild(tmp);
+                tmp.focus();
+                tmp.select();
+                document.execCommand('copy');
+                document.body.removeChild(tmp);
                 showToast('คัดลอกลิงก์เช็กอินเรียบร้อยแล้ว', '🔗');
             } catch (e) {
-                showToast('ไม่สามารถคัดลอกอัตโนมัติได้', '⚠️');
+                showToast('ไม่สามารถคัดลอกลิงก์ได้', '⚠️');
             }
         }
 
@@ -1289,7 +1662,6 @@
         function getAdminPin() {
             return localStorage.getItem(ADMIN_PIN_KEY) || INITIAL_FALLBACK_PIN;
         }
-
         function unlockAdminHub() {
             const val = document.getElementById('admin-pin-input').value.trim();
             if (val !== getAdminPin()) return showToast('รหัส PIN ไม่ถูกต้อง', '❌');
@@ -1298,14 +1670,12 @@
             document.getElementById('view-admin-hub').classList.remove('hidden');
             renderAdminEvents();
         }
-
         function lockAdminHub() {
             sessionStorage.removeItem('muan_admin_ok');
             document.getElementById('view-admin-hub').classList.add('hidden');
             document.getElementById('view-admin-pin').classList.remove('hidden');
             document.getElementById('admin-pin-input').value = '';
         }
-
         function saveNewAdminPin() {
             const val = document.getElementById('change-admin-pin-input').value.trim();
             if (val.length < 4) return showToast('กรุณาตั้งรหัส PIN อย่างน้อย 4 หลัก', '⚠️');
@@ -1313,7 +1683,6 @@
             document.getElementById('change-admin-pin-input').value = '';
             showToast('เปลี่ยนรหัส PIN หน้า Admin เรียบร้อยแล้ว', '🔐');
         }
-
         function createNewEvent() {
             const rawId = document.getElementById('new-event-id').value.trim().toLowerCase();
             const id = rawId.replace(/[^a-z0-9-_]/g, '');
@@ -1332,7 +1701,6 @@
             const evState = getDefaultEventState(name, mcPin);
             localStorage.setItem(`muan_event_${id}`, JSON.stringify(evState));
             sessionStorage.setItem(`muan_mc_ok_${id}`, '1');
-            // Immediately jump into Setup & Custom Palette tab (?tab=config)
             window.location.href = `${window.location.pathname}?event=${id}&role=mc&tab=config`;
         }
 
@@ -1362,7 +1730,6 @@
                         <div class="flex items-center justify-between gap-2">
                             <span class="px-3 py-1 rounded-full bg-brand-well text-brand-charcoal border border-brand-charcoal text-xs font-black">?event=${escapeHtml(id)}</span>
                             <div class="flex items-center gap-2">
-                                <!-- Theme Swatch Dots -->
                                 <div class="flex items-center -space-x-1" title="โทนสีของงาน">
                                     <span class="w-4 h-4 rounded-full border border-brand-charcoal" style="background:${escapeHtml(t.bg)}"></span>
                                     <span class="w-4 h-4 rounded-full border border-brand-charcoal" style="background:${escapeHtml(t.surface)}"></span>
@@ -1373,7 +1740,6 @@
                                 </button>
                             </div>
                         </div>
-
                         <div>
                             <h3 class="font-black text-lg text-brand-charcoal truncate">${escapeHtml(st.config.eventName)}</h3>
                             <div class="flex flex-wrap gap-2 mt-2 text-[11px] font-extrabold text-brand-espresso">
@@ -1383,7 +1749,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="grid grid-cols-2 gap-2 pt-2 border-t-2 border-brand-espresso/15">
                         <a href="${base}?event=${encodeURIComponent(id)}&role=mc&tab=control" class="text-center py-2.5 rounded-xl bg-brand-burgundy text-brand-paper text-xs font-black btn-3d-sm">
                             <i class="fa-solid fa-sliders mr-1"></i>คุมงาน (MC)
@@ -1431,7 +1796,7 @@
         }
 
         function switchMcTab(tab) {
-            const validTabs = ['control', 'wheel', 'gift', 'guests', 'config'];
+            const validTabs = ['control', 'wheel', 'gift', 'games', 'guests', 'config'];
             const target = validTabs.includes(tab) ? tab : 'control';
             validTabs.forEach(t => {
                 const panel = document.getElementById(`mc-panel-${t}`);
@@ -1448,6 +1813,27 @@
             if (target === 'config') loadConfigForm();
             if (target === 'guests') renderGuestsTab();
             if (target === 'gift') renderGiftTab();
+            if (target === 'games') {
+                switchMiniGameSubTab(currentMiniGameTab);
+                renderMiniGamesTab();
+            }
+        }
+
+        function switchMiniGameSubTab(sub) {
+            currentMiniGameTab = ['picgame', 'stopwatch', 'dare'].includes(sub) ? sub : 'picgame';
+            ['picgame', 'stopwatch', 'dare'].forEach(k => {
+                const p = document.getElementById(`subgame-panel-${k}`);
+                const b = document.getElementById(`subgame-btn-${k}`);
+                if (!p || !b) return;
+                if (k === currentMiniGameTab) {
+                    p.classList.remove('hidden');
+                    b.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-brand-charcoal text-brand-paper btn-3d-sm is-pressed';
+                } else {
+                    p.classList.add('hidden');
+                    b.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-brand-paper text-brand-charcoal border border-brand-espresso/40 hover:bg-brand-gold/25';
+                }
+            });
+            renderMiniGamesTab();
         }
 
         // =========================================================
@@ -1501,9 +1887,7 @@
             if (!name) return showToast('กรุณากรอกชื่อรางวัลก่อนเพิ่ม', '⚠️');
             const p = { id: 'p_' + Date.now(), name, image: pendingPrizeImage || '' };
             state.prizes.push(p);
-            if (!state.currentPrizeId || state.prizes.length === 1) {
-                state.currentPrizeId = p.id;
-            }
+            if (!state.currentPrizeId || state.prizes.length === 1) state.currentPrizeId = p.id;
             input.value = '';
             clearPendingPrizeImg();
             saveEventState();
@@ -1548,9 +1932,7 @@
             const wonIds = new Set(state.results.filter(r => r.type === 'wheel').map(r => r.guestId));
             let pool = state.guests.filter(g => g.wheelEligible !== false);
             if (state.wheelNoDup) pool = pool.filter(g => !wonIds.has(g.id));
-            if (!pool.length) {
-                return showToast('ไม่มีแขกที่มีสิทธิ์ลุ้นรางวัลในรอบนี้แล้ว', '⚠️');
-            }
+            if (!pool.length) return showToast('ไม่มีแขกที่มีสิทธิ์ลุ้นรางวัลในรอบนี้แล้ว', '⚠️');
 
             const winner = pool[Math.floor(Math.random() * pool.length)];
             const prize = getCurrentPrize();
@@ -1577,7 +1959,7 @@
         }
 
         // =========================================================
-        // PRIVILEGE HANDOVER (DELEGATION)
+        // PRIVILEGE HANDOVER (Works across Wheel & Mini-Games!)
         // =========================================================
         function delegateToVip() {
             state.delegateId = 'VIP';
@@ -1585,7 +1967,6 @@
             renderAll();
             showToast('ส่งสิทธิ์ปุ่มกดไปที่หน้าจอ VIP แล้ว', '👑');
         }
-
         function delegateRandomGuest() {
             if (!state.guests.length) return showToast('ยังไม่มีแขกเช็กอินในระบบ', '⚠️');
             const g = state.guests[Math.floor(Math.random() * state.guests.length)];
@@ -1594,7 +1975,6 @@
             renderAll();
             showToast(`สุ่มมอบปุ่มกดให้ คุณ ${g.name}`, '🎲');
         }
-
         function delegateToLastWinner() {
             if (!state.lastWinnerId) return showToast('ยังไม่มีผู้โชคดีรอบก่อนหน้า', '⚠️');
             const g = state.guests.find(x => x.id === state.lastWinnerId);
@@ -1604,54 +1984,40 @@
             renderAll();
             showToast(`ส่งปุ่มกดต่อให้ผู้โชคดีล่าสุด (คุณ ${g.name}) แล้ว`, '🎯');
         }
-
         function startManualHandover() {
             switchMcTab('guests');
-            setTimeout(() => {
-                const search = document.getElementById('guest-search-input');
-                if (search) search.focus();
-            }, 90);
+            setTimeout(() => document.getElementById('guest-search-input')?.focus(), 90);
             showToast('ค้นหาชื่อ/โต๊ะ แล้วกด "มอบสิทธิ์กด" ที่รายชื่อแขกได้เลย', '👉');
         }
-
         function revokeDelegate() {
             state.delegateId = null;
             saveEventState();
             renderAll();
             showToast('ดึงปุ่มกดกลับมาที่ MC เรียบร้อย', '↩️');
         }
-
         function grantPrivilegeToGuest(id) {
             const g = state.guests.find(x => x.id === id);
             if (!g) return;
             state.delegateId = id;
             saveEventState();
             renderAll();
-            showToast(`มอบสิทธิ์กดสุ่มให้ คุณ ${g.name} แล้ว`, '🎯');
+            showToast(`มอบสิทธิ์กดให้ คุณ ${g.name} แล้ว`, '🎯');
         }
 
         // =========================================================
-        // GIFT OWNER REVEAL (สุ่มเปิดเฉลยเจ้าของของขวัญทีละคนขึ้นจอใหญ่ ไม่ซ้ำ)
+        // GIFT OWNER REVEAL
         // =========================================================
         function toggleLockGifts() {
             state.giftsLocked = !state.giftsLocked;
             saveEventState();
             renderAll();
-            showToast(
-                state.giftsLocked ? 'ล็อกการส่ง/แก้รูปของขวัญแล้ว' : 'ปลดล็อกให้แขกแก้รูปของขวัญได้แล้ว',
-                state.giftsLocked ? '🔒' : '🔓'
-            );
+            showToast(state.giftsLocked ? 'ล็อกการส่ง/แก้รูปของขวัญแล้ว' : 'ปลดล็อกให้แขกแก้รูปของขวัญได้แล้ว', state.giftsLocked ? '🔒' : '🔓');
         }
-
         function drawGiftExchange() {
             const opted = state.guests.filter(g => g.giftOptIn);
-            if (!opted.length) {
-                return showToast('ยังไม่มีแขกเข้าร่วมช่วงของขวัญ', '⚠️');
-            }
+            if (!opted.length) return showToast('ยังไม่มีแขกเข้าร่วมช่วงของขวัญ', '⚠️');
             const remaining = opted.filter(g => !g.giftRevealed);
-            if (!remaining.length) {
-                return showToast('เปิดเฉลยเจ้าของของขวัญครบทุกคนแล้ว! (กด "เริ่มรอบใหม่" หากต้องการรีเซ็ต)', '🎉');
-            }
+            if (!remaining.length) return showToast('เปิดเฉลยเจ้าของของขวัญครบทุกคนแล้ว! (กด "เริ่มรอบใหม่" หากต้องการรีเซ็ต)', '🎉');
 
             const picked = remaining[Math.floor(Math.random() * remaining.length)];
             picked.giftRevealed = true;
@@ -1677,7 +2043,6 @@
             renderAll();
             showToast(`เฉลยชิ้นที่ #${picked.giftRevealOrder}: ของขวัญของคุณ ${picked.name}!`, '🎁');
         }
-
         function spotlightGiftOnScreen(guestId) {
             const g = state.guests.find(x => x.id === guestId);
             if (!g) return;
@@ -1700,12 +2065,7 @@
             renderAll();
             showToast(`ส่งของขวัญของคุณ ${g.name} ขึ้นจอใหญ่แล้ว`, '📺');
         }
-
         function resetGiftReveals() {
-            const hasRevealed = state.guests.some(g => g.giftRevealed);
-            if (!hasRevealed && !state.lastGiftResult) {
-                return showToast('ยังไม่มีรายการที่เปิดเฉลย', 'ℹ️');
-            }
             state.guests.forEach(g => {
                 g.giftRevealed = false;
                 delete g.giftRevealOrder;
@@ -1718,6 +2078,400 @@
         }
 
         // =========================================================
+        // MINI-GAME 1: ซูมมั่ว...แต่ชัวร์ไหม? & ใครกันนะ? (picGame)
+        // =========================================================
+        function getActivePicPuzzle() {
+            const pg = state.games.picGame;
+            return pg.items.find(x => x.id === pg.currentId) || pg.items[0] || null;
+        }
+
+        async function handleNewPicUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            draftPicImg = await resizeImageNoCrop(file, 1000, 0.84);
+            draftPicFocusX = 50;
+            draftPicFocusY = 50;
+            document.getElementById('new-pic-preview-img').src = draftPicImg;
+            document.getElementById('new-pic-preview-box').classList.remove('hidden');
+            updateDraftFocusPinUI();
+            showToast('เลือกรูปแล้ว แตะบนรูปเพื่อกำหนดจุดซูมได้เลย!', '🎯');
+            e.target.value = '';
+        }
+
+        function pickNewPuzzleFocus(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            draftPicFocusX = Math.max(5, Math.min(95, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+            draftPicFocusY = Math.max(5, Math.min(95, Math.round(((e.clientY - rect.top) / rect.height) * 100)));
+            updateDraftFocusPinUI();
+        }
+
+        function updateDraftFocusPinUI() {
+            const pin = document.getElementById('new-pic-focus-pin');
+            const lbl = document.getElementById('new-pic-focus-readout');
+            if (pin) {
+                pin.style.left = `${draftPicFocusX}%`;
+                pin.style.top = `${draftPicFocusY}%`;
+            }
+            if (lbl) lbl.textContent = `จุดซูม: ${draftPicFocusX}%, ${draftPicFocusY}%`;
+        }
+
+        function addPicPuzzle() {
+            const answer = document.getElementById('new-pic-answer').value.trim();
+            const mode = document.getElementById('new-pic-mode').value;
+            if (!answer) return showToast('กรุณากรอกคำตอบเฉลยของภาพนี้', '⚠️');
+            if (!draftPicImg) return showToast('กรุณาเลือกรูปโจทย์ก่อนบันทึก', '⚠️');
+
+            const hints = [
+                document.getElementById('new-pic-hint1').value.trim(),
+                document.getElementById('new-pic-hint2').value.trim(),
+                document.getElementById('new-pic-hint3').value.trim()
+            ].filter(Boolean);
+
+            const item = {
+                id: 'pic_' + Date.now(),
+                mode,
+                answer,
+                image: draftPicImg,
+                focusX: draftPicFocusX,
+                focusY: draftPicFocusY,
+                hints
+            };
+            state.games.picGame.items.push(item);
+            state.games.picGame.currentId = item.id;
+            state.games.picGame.step = 0;
+            state.games.picGame.hintsShown = 0;
+            state.games.picGame.answerShown = false;
+
+            document.getElementById('new-pic-answer').value = '';
+            document.getElementById('new-pic-hint1').value = '';
+            document.getElementById('new-pic-hint2').value = '';
+            document.getElementById('new-pic-hint3').value = '';
+            draftPicImg = '';
+            document.getElementById('new-pic-preview-box').classList.add('hidden');
+
+            saveEventState();
+            renderAll();
+            showToast('บันทึกโจทย์ภาพใหม่เรียบร้อย!', '🖼️');
+        }
+
+        function selectPicPuzzle(id) {
+            state.games.picGame.currentId = id;
+            state.games.picGame.step = 0;
+            state.games.picGame.hintsShown = 0;
+            state.games.picGame.answerShown = false;
+            saveEventState();
+            renderAll();
+        }
+
+        function deletePicPuzzle(id) {
+            state.games.picGame.items = state.games.picGame.items.filter(x => x.id !== id);
+            if (state.games.picGame.currentId === id) {
+                state.games.picGame.currentId = state.games.picGame.items[0]?.id || '';
+                state.games.picGame.step = 0;
+                state.games.picGame.hintsShown = 0;
+                state.games.picGame.answerShown = false;
+            }
+            saveEventState();
+            renderAll();
+        }
+
+        function launchPicGameOnScreen() {
+            state.stageMode = 'picgame';
+            state.showQrOnScreen = false;
+            saveEventState();
+            renderAll();
+            showToast('ส่งเกมทายภาพขึ้นจอใหญ่แล้ว!', '📺');
+        }
+
+        function stepPicGameOut() {
+            const pg = state.games.picGame;
+            if (pg.step < 4) {
+                pg.step += 1;
+            } else {
+                pg.answerShown = true;
+            }
+            state.stageMode = 'picgame';
+            state.showQrOnScreen = false;
+            saveEventState();
+            renderAll();
+        }
+
+        function setPicGameStep(stepNum) {
+            state.games.picGame.step = stepNum;
+            if (stepNum < 4) state.games.picGame.answerShown = false;
+            state.stageMode = 'picgame';
+            state.showQrOnScreen = false;
+            saveEventState();
+            renderAll();
+        }
+
+        function revealNextPicHint() {
+            const cur = getActivePicPuzzle();
+            if (!cur || !cur.hints?.length) return showToast('โจทย์ข้อนี้ไม่มีคำใบ้เพิ่มเติม', 'ℹ️');
+            if (state.games.picGame.hintsShown < cur.hints.length) {
+                state.games.picGame.hintsShown += 1;
+                state.stageMode = 'picgame';
+                state.showQrOnScreen = false;
+                saveEventState();
+                renderAll();
+                showToast(`เปิดคำใบ้ที่ ${state.games.picGame.hintsShown} บนจอใหญ่แล้ว`, '💡');
+            } else {
+                showToast('เปิดคำใบ้ครบทุกข้อแล้ว', 'ℹ️');
+            }
+        }
+
+        function revealPicAnswerFull() {
+            state.games.picGame.step = 4;
+            state.games.picGame.answerShown = true;
+            state.stageMode = 'picgame';
+            state.showQrOnScreen = false;
+            saveEventState();
+            renderAll();
+            showToast('เปิดภาพเต็มพร้อมเฉลยคำตอบบนจอใหญ่แล้ว!', '🎉');
+        }
+
+        function recordPicGameWinner() {
+            const inp = document.getElementById('picgame-winner-name');
+            const name = (inp?.value || '').trim();
+            const cur = getActivePicPuzzle();
+            if (!name) return showToast('กรุณากรอกชื่อผู้ที่ทายถูกก่อนบันทึก', '⚠️');
+            state.results.unshift({
+                id: 'pg_' + Date.now(),
+                type: 'game',
+                title: `ทายภาพถูก: ${cur ? cur.answer : 'ปริศนาภาพ'}`,
+                guestName: name,
+                time: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })
+            });
+            inp.value = '';
+            saveEventState();
+            renderAll();
+            showToast(`บันทึกคุณ ${name} ลงทำเนียบผู้ชนะแล้ว!`, '🏆');
+        }
+
+        // =========================================================
+        // MINI-GAME 2: เป๊ะป่ะล่ะ! (Precision Stop-the-Clock Challenge)
+        // =========================================================
+        function setStopwatchTarget(val) {
+            const num = parseFloat(val);
+            if (isNaN(num) || num < 0.5 || num > 60) return;
+            state.games.stopwatch.targetSec = Math.round(num * 100) / 100;
+            state.games.stopwatch.status = 'idle';
+            state.games.stopwatch.elapsedMs = 0;
+            saveEventState();
+            renderAll();
+        }
+
+        function toggleStopwatchBlind(checked) {
+            state.games.stopwatch.blindMode = !!checked;
+            saveEventState();
+            renderAll();
+        }
+
+        function updateStopwatchPlayerName(val) {
+            state.games.stopwatch.playerName = val.trim() || 'ผู้ท้าชิงบนเวที';
+            saveEventState();
+        }
+
+        function pickRandomGuestForStopwatch() {
+            if (!state.guests.length) return showToast('ยังไม่มีแขกเช็กอินในระบบ', '⚠️');
+            const g = state.guests[Math.floor(Math.random() * state.guests.length)];
+            state.games.stopwatch.playerName = g.name;
+            state.games.stopwatch.status = 'idle';
+            state.games.stopwatch.elapsedMs = 0;
+            state.delegateId = g.id;
+            state.stageMode = 'stopwatch';
+            state.showQrOnScreen = false;
+            saveEventState();
+            renderAll();
+            showToast(`สุ่มได้ คุณ ${g.name} และส่งปุ่มกดไปที่มือถือแล้ว!`, '⏱️');
+        }
+
+        function assignVipForStopwatch() {
+            if (!state.games.stopwatch.playerName || state.games.stopwatch.playerName === 'MC ทดสอบ') {
+                state.games.stopwatch.playerName = 'VIP หน้าเวที';
+            }
+            state.games.stopwatch.status = 'idle';
+            state.games.stopwatch.elapsedMs = 0;
+            state.delegateId = 'VIP';
+            state.stageMode = 'stopwatch';
+            state.showQrOnScreen = false;
+            saveEventState();
+            renderAll();
+            showToast('ส่งปุ่ม START/STOP ไปที่หน้าจอ VIP แล้ว!', '👑');
+        }
+
+        function resetStopwatchRound() {
+            state.games.stopwatch.status = 'idle';
+            state.games.stopwatch.startedAt = 0;
+            state.games.stopwatch.elapsedMs = 0;
+            saveEventState();
+            renderAll();
+        }
+
+        function triggerStopwatchAction(actorName = 'MC') {
+            const sw = state.games.stopwatch;
+            state.stageMode = 'stopwatch';
+            state.showQrOnScreen = false;
+
+            if (sw.status === 'idle' || sw.status === 'stopped') {
+                // START RUNNING
+                if (actorName && actorName !== 'MC' && actorName !== 'VIP') {
+                    sw.playerName = actorName;
+                }
+                sw.status = 'running';
+                sw.startedAt = Date.now();
+                sw.elapsedMs = 0;
+                saveEventState();
+                renderAll();
+            } else if (sw.status === 'running') {
+                // STOP CLOCK!
+                const elapsed = Math.max(0, Date.now() - sw.startedAt);
+                sw.status = 'stopped';
+                sw.elapsedMs = elapsed;
+
+                const sec = elapsed / 1000;
+                const diff = Math.abs(sec - sw.targetSec);
+                const pName = (actorName && actorName !== 'MC' && actorName !== 'VIP') ? actorName : (sw.playerName || actorName);
+
+                sw.leaderboard.push({
+                    id: 'sw_' + Date.now(),
+                    name: pName,
+                    timeSec: sec,
+                    targetSec: sw.targetSec,
+                    diffSec: diff
+                });
+                sw.leaderboard.sort((a, b) => a.diffSec - b.diffSec);
+                sw.leaderboard = sw.leaderboard.slice(0, 5);
+
+                if (diff <= 0.05) {
+                    state.results.unshift({
+                        id: 'swr_' + Date.now(),
+                        type: 'game',
+                        title: `เป๊ะป่ะล่ะ! หยุดได้ ${sec.toFixed(2)}s (เป้า ${sw.targetSec.toFixed(2)}s)`,
+                        guestName: pName,
+                        time: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })
+                    });
+                }
+
+                saveEventState();
+                renderAll();
+                showToast(`${pName} หยุดที่ ${sec.toFixed(2)} วินาที! (คลาดเคลื่อน ${diff.toFixed(2)}s)`, diff < 0.03 ? '🎯' : '⏱️');
+            }
+        }
+
+        function clearStopwatchBoard() {
+            state.games.stopwatch.leaderboard = [];
+            state.games.stopwatch.status = 'idle';
+            state.games.stopwatch.elapsedMs = 0;
+            saveEventState();
+            renderAll();
+            showToast('ล้างกระดานสถิติเป๊ะป่ะล่ะเรียบร้อย', '🗑️');
+        }
+
+        // Smooth 60fps Stopwatch Ticker Loop (Updates live DOM digits without storage spam)
+        function ensureStopwatchTicker() {
+            if (stopwatchRafId) cancelAnimationFrame(stopwatchRafId);
+            function tick() {
+                if (state && state.games?.stopwatch?.status === 'running') {
+                    const sw = state.games.stopwatch;
+                    const sec = Math.max(0, (Date.now() - sw.startedAt) / 1000);
+                    const isBlindNow = sw.blindMode && sec >= (sw.targetSec * 0.5);
+                    const stageStr = isBlindNow ? '??.??' : sec.toFixed(2);
+
+                    // MC Backstage always sees real numbers so MC can build hype!
+                    const mcDigits = document.getElementById('mc-sw-live-digits');
+                    if (mcDigits) mcDigits.textContent = sec.toFixed(2);
+
+                    // Stage, Monitor, VIP & Guest see stageStr (masked if blind mode active)
+                    document.querySelectorAll('.live-sw-stage-digits').forEach(el => {
+                        el.textContent = stageStr;
+                    });
+                    stopwatchRafId = requestAnimationFrame(tick);
+                }
+            }
+            if (state && state.games?.stopwatch?.status === 'running') {
+                stopwatchRafId = requestAnimationFrame(tick);
+            }
+        }
+
+        // =========================================================
+        // MINI-GAME 3: วงล้อพาไป (Dare / Question Roulette)
+        // =========================================================
+        function setDareCategory(cat) {
+            state.games.dare.category = cat;
+            saveEventState();
+            renderAll();
+        }
+
+        function pickRandomDareGuest() {
+            if (!state.guests.length) return showToast('ยังไม่มีแขกเช็กอินในระบบ', '⚠️');
+            const g = state.guests[Math.floor(Math.random() * state.guests.length)];
+            state.games.dare.targetGuestName = g.name + (g.table ? ` (${g.table})` : '');
+            state.delegateId = g.id;
+            state.stageMode = 'dare';
+            state.showQrOnScreen = false;
+            saveEventState();
+            renderAll();
+            showToast(`สุ่มผู้รับภารกิจ: คุณ ${g.name} (ส่งปุ่มกดสุ่มโจทย์ให้มือถือเขาแล้ว!)`, '🎯');
+        }
+
+        function clearDareGuest() {
+            state.games.dare.targetGuestName = '';
+            saveEventState();
+            renderAll();
+        }
+
+        function spinDareRoulette(byLabel = 'MC') {
+            const d = state.games.dare;
+            const pool = d.category === 'all' ? d.items : d.items.filter(x => x.cat === d.category);
+            if (!pool.length) return showToast('ไม่มีโจทย์ในหมวดนี้ กรุณาเพิ่มโจทย์ก่อนครับ', '⚠️');
+
+            const candidates = pool.length > 1 && d.currentPrompt
+                ? pool.filter(x => x.id !== d.currentPrompt.id)
+                : pool;
+            const picked = candidates[Math.floor(Math.random() * candidates.length)];
+
+            d.currentPrompt = {
+                ...picked,
+                by: byLabel,
+                target: d.targetGuestName || '',
+                spunAt: Date.now()
+            };
+            state.stageMode = 'dare';
+            state.showQrOnScreen = false;
+            if (byLabel !== 'MC') state.delegateId = null;
+            saveEventState();
+            renderAll();
+            showToast('สุ่มโจทย์วงล้อพาไปขึ้นจอใหญ่แล้ว!', '🎯');
+        }
+
+        function addDareItem() {
+            const inp = document.getElementById('new-dare-text');
+            const cat = document.getElementById('new-dare-cat').value;
+            const text = (inp?.value || '').trim();
+            if (!text) return showToast('กรุณาพิมพ์ข้อความโจทย์ก่อนเพิ่ม', '⚠️');
+            state.games.dare.items.unshift({ id: 'd_' + Date.now(), cat, text });
+            inp.value = '';
+            saveEventState();
+            renderAll();
+            showToast('เพิ่มโจทย์ใหม่เข้าคลังแล้ว', '📝');
+        }
+
+        function deleteDareItem(id) {
+            state.games.dare.items = state.games.dare.items.filter(x => x.id !== id);
+            saveEventState();
+            renderAll();
+        }
+
+        function resetDefaultDares() {
+            state.games.dare.items = JSON.parse(JSON.stringify(DEFAULT_DARES));
+            state.games.dare.currentPrompt = null;
+            saveEventState();
+            renderAll();
+            showToast('คืนค่าชุดโจทย์ตั้งต้นเรียบร้อย', '🔄');
+        }
+
+        // =========================================================
         // GUEST MANAGEMENT & CHECK-IN
         // =========================================================
         function filterGuests(filterCategory) {
@@ -1726,7 +2480,6 @@
             }
             renderGuestsTab();
         }
-
         function toggleGuestWheel(id) {
             const g = state.guests.find(x => x.id === id);
             if (!g) return;
@@ -1734,12 +2487,10 @@
             saveEventState();
             renderAll();
         }
-
         function triggerMcGuestPhoto(id) {
             mcPhotoTargetGuestId = id;
             document.getElementById('mc-guest-photo-input').click();
         }
-
         async function handleMcGuestPhotoSelected(e) {
             const file = e.target.files[0];
             if (!file || !mcPhotoTargetGuestId) return;
@@ -1753,26 +2504,19 @@
             }
             e.target.value = '';
         }
-
         async function handleGuestGiftUpload(e) {
             const file = e.target.files[0];
             if (!file) return;
             tempGuestGiftPhoto = await resizeImageNoCrop(file);
             const prev = document.getElementById('guest-photo-preview');
             if (prev) {
-                prev.innerHTML = `
-                    <div class="ev-well p-2 rounded-2xl">
-                        <img src="${tempGuestGiftPhoto}" class="w-full max-h-44 object-contain rounded-xl">
-                    </div>`;
+                prev.innerHTML = `<div class="ev-well p-2 rounded-2xl"><img src="${tempGuestGiftPhoto}" class="w-full max-h-44 object-contain rounded-xl"></div>`;
             }
             showToast('แนบรูปของขวัญเรียบร้อย', '📸');
         }
-
         function submitGuestCheckIn() {
-            const nameInput = document.getElementById('g-name');
-            const tableInput = document.getElementById('g-table');
-            const name = (nameInput?.value || '').trim();
-            const table = (tableInput?.value || '').trim();
+            const name = (document.getElementById('g-name')?.value || '').trim();
+            const table = (document.getElementById('g-table')?.value || '').trim();
             if (!name) return showToast('กรุณากรอกชื่อเล่นของคุณ', '⚠️');
             if (state.guests.some(g => g.name.toLowerCase() === name.toLowerCase())) {
                 return showToast('ชื่อนี้มีคนใช้เช็กอินแล้ว กรุณาเติมอักษรหรือชื่อแผนกเพิ่ม', '⚠️');
@@ -1798,7 +2542,6 @@
             renderAll();
             showToast('เช็กอินเข้างานสำเร็จ ยินดีต้อนรับครับ!', '🎉');
         }
-
         function toggleGuestSelfGift() {
             const me = state.guests.find(g => g.id === localStorage.getItem(GUEST_SESSION_KEY));
             if (!me || state.giftsLocked) return;
@@ -1806,7 +2549,6 @@
             saveEventState();
             renderAll();
         }
-
         async function handleGuestEditGiftPhoto(e) {
             const file = e.target.files[0];
             if (!file || state.giftsLocked) return;
@@ -1822,7 +2564,7 @@
         }
 
         // =========================================================
-        // CONFIG, POSTER (state.config.posterImg) & CUSTOM PALETTE
+        // CONFIG, POSTER & CUSTOM PALETTE
         // =========================================================
         function updatePosterPreviewUI(imgData) {
             const wrap = document.getElementById('cfg-poster-preview-wrap');
@@ -1838,7 +2580,6 @@
                 rmBtn.classList.add('hidden');
             }
         }
-
         async function handlePosterUpload(e) {
             const file = e.target.files[0];
             if (!file) return;
@@ -1851,7 +2592,6 @@
             showToast('อัปโหลดและซิงก์โปสเตอร์งานเรียบร้อย', '🖼️');
             e.target.value = '';
         }
-
         function removePoster() {
             draftPosterImg = '';
             state.config.posterImg = '';
@@ -1861,7 +2601,6 @@
             renderAll();
             showToast('ลบรูปโปสเตอร์งานแล้ว', '🗑️');
         }
-
         function loadConfigForm() {
             document.getElementById('cfg-event-name').value = state.config.eventName || '';
             document.getElementById('cfg-mc-pin').value = state.meta.mcPin || INITIAL_FALLBACK_PIN;
@@ -1882,26 +2621,19 @@
             });
             applyEventThemeCSS(t);
         }
-
         function syncHexFromPicker(key, val) {
             document.getElementById(`hex-${key}`).value = val.toUpperCase();
             document.documentElement.style.setProperty(`--ev-${key}`, val);
-            if (key === 'accent') {
-                document.documentElement.style.setProperty('--ev-accent-ink', getContrastInk(val));
-            }
+            if (key === 'accent') document.documentElement.style.setProperty('--ev-accent-ink', getContrastInk(val));
         }
-
         function syncPickerFromHex(key, val) {
             const clean = val.trim();
             if (/^#[0-9A-Fa-f]{6}$/.test(clean)) {
                 document.getElementById(`pick-${key}`).value = clean;
                 document.documentElement.style.setProperty(`--ev-${key}`, clean);
-                if (key === 'accent') {
-                    document.documentElement.style.setProperty('--ev-accent-ink', getContrastInk(clean));
-                }
+                if (key === 'accent') document.documentElement.style.setProperty('--ev-accent-ink', getContrastInk(clean));
             }
         }
-
         function resetEventTheme() {
             ['bg', 'surface', 'accent', 'text'].forEach(k => {
                 document.getElementById(`pick-${k}`).value = DEFAULT_THEME[k];
@@ -1910,12 +2642,9 @@
             applyEventThemeCSS(DEFAULT_THEME);
             showToast('คืนค่าสีตั้งต้นในพรีวิวแล้ว กด "บันทึกการตั้งค่าทั้งหมด" เพื่อซิงก์', '🎨');
         }
-
         function saveConfig() {
             const newPin = document.getElementById('cfg-mc-pin').value.trim();
-            if (newPin && newPin.length < 4) {
-                return showToast('กรุณาตั้งรหัส PIN ของ MC อย่างน้อย 4 หลัก', '⚠️');
-            }
+            if (newPin && newPin.length < 4) return showToast('กรุณาตั้งรหัส PIN ของ MC อย่างน้อย 4 หลัก', '⚠️');
             state.config.eventName = document.getElementById('cfg-event-name').value.trim() || state.config.eventName;
             if (newPin) state.meta.mcPin = newPin;
             state.config.welcome = document.getElementById('cfg-welcome').value.trim();
@@ -1942,13 +2671,16 @@
         function downloadSummaryTxt() {
             const targetId = window._pendingDeleteEventId || EVENT_ID;
             if (!targetId) return showToast('ไม่พบรหัสห้องสำหรับส่งออก', '⚠️');
-            const targetState = (targetId === EVENT_ID && state)
+            const rawTarget = (targetId === EVENT_ID && state)
                 ? state
                 : JSON.parse(localStorage.getItem(`muan_event_${targetId}`) || 'null');
-            if (!targetState) return showToast('ไม่พบข้อมูลห้องนี้', '⚠️');
+            if (!rawTarget) return showToast('ไม่พบข้อมูลห้องนี้', '⚠️');
+            const targetState = normalizeLoadedState(rawTarget);
 
             const wheelRes = (targetState.results || []).filter(r => r.type === 'wheel');
             const giftRes = (targetState.results || []).filter(r => r.type === 'gift');
+            const gameRes = (targetState.results || []).filter(r => r.type === 'game');
+            const swBoard = targetState.games?.stopwatch?.leaderboard || [];
 
             const lines = [
                 `==================================================`,
@@ -1959,7 +2691,7 @@
                 ``,
                 `[1] ทำเนียบผู้โชคดีวงล้อแจกโชค (${wheelRes.length} รางวัล):`,
                 ...(wheelRes.length
-                    ? wheelRes.map((r, i) => `${i + 1}. ${r.title} -> คุณ ${r.guestName}${r.guestTable ? ' (' + r.guestTable + ')' : ''} [กดสุ่มโดย: ${r.by || 'MC'} เวลา ${r.time}]`)
+                    ? wheelRes.map((r, i) => `${i + 1}. ${r.title} -> คุณ ${r.guestName}${r.guestTable ? ' (' + r.guestTable + ')' : ''} [กดโดย: ${r.by || 'MC'} เวลา ${r.time}]`)
                     : ['- ยังไม่มีประวัติผลรางวัลวงล้อ']),
                 ``,
                 `[2] ลำดับการเปิดเฉลยเจ้าของของขวัญ (${giftRes.length} รายการ):`,
@@ -1967,7 +2699,11 @@
                     ? [...giftRes].reverse().map((r, i) => `ชิ้นที่ #${r.order || (i + 1)}: คุณ ${r.guestName}${r.guestTable ? ' (' + r.guestTable + ')' : ''} [เวลา ${r.time}]`)
                     : ['- ยังไม่มีประวัติการเปิดเฉลยของขวัญ']),
                 ``,
-                `[3] รายชื่อแขกที่ลงทะเบียนทั้งหมด (${targetState.guests.length} คน):`,
+                `[3] สถิติมินิเกมปาร์ตี้ & เป๊ะป่ะล่ะ Top 5:`,
+                ...(gameRes.length ? gameRes.map((r, i) => `- ${r.title} -> คุณ ${r.guestName} (${r.time})`) : ['- ไม่มีบันทึกผู้ชนะมินิเกม']),
+                ...(swBoard.length ? swBoard.map((s, i) => `  อันดับ #${i + 1} เป๊ะป่ะล่ะ: ${s.name} หยุดที่ ${s.timeSec.toFixed(2)}s (เป้า ${s.targetSec.toFixed(2)}s | คลาดเคลื่อน ±${s.diffSec.toFixed(2)}s)`) : []),
+                ``,
+                `[4] รายชื่อแขกที่ลงทะเบียนทั้งหมด (${targetState.guests.length} คน):`,
                 ...(targetState.guests.length
                     ? targetState.guests.map((g, i) => `${i + 1}. ${g.name} | โต๊ะ: ${g.table || '-'} | สิทธิ์วงล้อ: ${g.wheelEligible !== false ? 'ได้สิทธิ์' : 'ตัดสิทธิ์'} | ของขวัญ: ${g.giftOptIn ? (g.giftRevealed ? 'เปิดเฉลยแล้ว' : 'เข้าร่วม-รอเฉลย') : 'ไม่เข้าร่วม'}`)
                     : ['- ไม่มีรายชื่อแขก'])
@@ -1987,12 +2723,10 @@
             document.getElementById('confirm-export-chk').checked = false;
             document.getElementById('close-event-modal').classList.remove('hidden');
         }
-
         function closeDeleteModal() {
             window._pendingDeleteEventId = null;
             document.getElementById('close-event-modal').classList.add('hidden');
         }
-
         function confirmCloseAndDeleteEvent() {
             if (!document.getElementById('confirm-export-chk').checked) {
                 return showToast('กรุณาติ๊กช่องรับทราบการลบถาวรก่อนยืนยัน', '⚠️');
@@ -2005,12 +2739,69 @@
             window._pendingDeleteEventId = null;
             document.getElementById('close-event-modal').classList.add('hidden');
             showToast(`ลบห้อง ${targetId} ถาวรเรียบร้อยแล้ว`, '🗑️');
+            if (!EVENT_ID) renderAdminEvents();
+            else setTimeout(goToAdminHub, 800);
+        }
 
-            if (!EVENT_ID) {
-                renderAdminEvents();
-            } else {
-                setTimeout(goToAdminHub, 800);
+        // =========================================================
+        // DELEGATED ACTION CARD BUILDER (Context-aware for VIP & Guest!)
+        // Adapts automatically to Wheel, Stopwatch, Dare, or PicGame!
+        // =========================================================
+        function buildDelegatedConsoleHTML(actorLabel) {
+            const safeActor = escapeHtml(actorLabel);
+
+            if (state.stageMode === 'stopwatch') {
+                const sw = state.games.stopwatch;
+                const isRunning = sw.status === 'running';
+                const disp = isRunning ? '0.00' : (sw.status === 'stopped' ? (sw.elapsedMs / 1000).toFixed(2) : '0.00');
+                return `
+                    <div class="ev-well rounded-3xl p-5 space-y-4 animate-arcade">
+                        <div class="inline-block px-3.5 py-1 rounded-full text-xs font-black ev-badge">⏱️ เป๊ะป่ะล่ะ! • เป้าหมาย ${sw.targetSec.toFixed(2)} วินาที</div>
+                        <div class="font-mono-timer text-5xl sm:text-6xl font-extrabold ev-accent-text live-sw-stage-digits">${disp}</div>
+                        <button onclick="triggerStopwatchAction('${safeActor}')" class="w-full py-5 rounded-2xl font-black text-xl ev-accent-btn">
+                            ${isRunning ? '🛑 กดหยุดเดี๋ยวนี้! (STOP)' : '▶ กดเริ่มจับเวลา! (START)'}
+                        </button>
+                    </div>`;
             }
+
+            if (state.stageMode === 'dare') {
+                return `
+                    <div class="ev-well rounded-3xl p-5 space-y-4 animate-arcade">
+                        <div class="inline-block px-3.5 py-1 rounded-full text-xs font-black ev-badge">🎯 วงล้อพาไป • ชะตาอยู่ในมือคุณ!</div>
+                        <div class="text-5xl">🎪</div>
+                        <p class="text-sm font-bold ev-text">แตะปุ่มด้านล่างเพื่อสุ่มคำถามหรือภารกิจขึ้นจอใหญ่!</p>
+                        <button onclick="spinDareRoulette('${safeActor}')" class="w-full py-5 rounded-2xl font-black text-xl ev-accent-btn">
+                            🎯 กดหมุนสุ่มโจทย์เลย!
+                        </button>
+                    </div>`;
+            }
+
+            if (state.stageMode === 'picgame') {
+                const pg = state.games.picGame;
+                return `
+                    <div class="ev-well rounded-3xl p-5 space-y-4 animate-arcade">
+                        <div class="inline-block px-3.5 py-1 rounded-full text-xs font-black ev-badge">🔍 เกมทายภาพบนจอใหญ่</div>
+                        <p class="text-sm font-bold ev-text">คุณได้รับสิทธิ์ควบคุมภาพปริศนา (สเต็ป ${pg.step + 1}/5)</p>
+                        <button onclick="stepPicGameOut()" class="w-full py-5 rounded-2xl font-black text-xl ev-accent-btn">
+                            ${pg.step < 4 ? '🔍 กดซูมออก / เปิดสเต็ปถัดไป!' : '🎉 กดเปิดเฉลยคำตอบบนจอใหญ่!'}
+                        </button>
+                    </div>`;
+            }
+
+            // Default: Lucky Wheel Spin
+            const prize = getCurrentPrize();
+            return `
+                <div class="ev-well rounded-3xl p-5 space-y-4 animate-arcade">
+                    <div class="inline-block px-3.5 py-1 rounded-full text-xs font-black ev-badge">🎯 ถึงตาคุณกดสุ่มรางวัลใหญ่!</div>
+                    ${prize.image ? `<img src="${prize.image}" class="w-full max-h-44 object-contain rounded-xl mx-auto">` : `<div class="text-5xl">🎡</div>`}
+                    <div>
+                        <div class="text-xs ev-text opacity-80 font-bold">รางวัลรอบนี้</div>
+                        <div class="text-xl font-black ev-accent-text">${escapeHtml(prize.name)}</div>
+                    </div>
+                    <button onclick="spinLuckyWheel('${safeActor}')" class="w-full py-5 rounded-2xl font-black text-xl ev-accent-btn">
+                        🎲 กดสุ่มผู้โชคดีเลย!
+                    </button>
+                </div>`;
         }
 
         // =========================================================
@@ -2037,20 +2828,19 @@
                 document.getElementById('stat-wheel-eligible').textContent = state.guests.filter(g => g.wheelEligible !== false).length;
                 document.getElementById('stat-gift-optin').textContent = state.guests.filter(g => g.giftOptIn).length;
 
-                // Stage Mode Console Pads
                 document.querySelectorAll('.stage-mode-btn').forEach(btn => {
+                    const isMiniPad = ['picgame', 'stopwatch', 'dare'].includes(btn.dataset.mode);
                     const active = !state.showQrOnScreen && btn.dataset.mode === state.stageMode;
                     const led = btn.querySelector('.mode-led');
-                    if (active) {
-                        btn.className = 'stage-mode-btn p-4 rounded-2xl text-left btn-3d is-pressed bg-brand-burgundy text-brand-paper flex sm:flex-col items-center sm:items-start justify-between gap-3';
-                        if (led) led.className = 'mode-led w-3.5 h-3.5 rounded-full border-2 border-brand-charcoal bg-brand-gold animate-led';
+                    if (isMiniPad) {
+                        btn.className = `stage-mode-btn p-3 rounded-2xl text-left btn-3d-sm flex items-center justify-between gap-2.5 ${active ? 'is-pressed bg-brand-burgundy text-brand-paper' : 'bg-brand-paper text-brand-charcoal'}`;
+                        if (led) led.className = `mode-led w-2.5 h-2.5 rounded-full border border-brand-charcoal shrink-0 ${active ? 'bg-brand-gold animate-led' : 'bg-brand-well'}`;
                     } else {
-                        btn.className = 'stage-mode-btn p-4 rounded-2xl text-left btn-3d bg-brand-paper text-brand-charcoal flex sm:flex-col items-center sm:items-start justify-between gap-3';
-                        if (led) led.className = 'mode-led w-3.5 h-3.5 rounded-full border-2 border-brand-charcoal bg-brand-well';
+                        btn.className = `stage-mode-btn p-4 rounded-2xl text-left btn-3d flex sm:flex-col items-center sm:items-start justify-between gap-3 ${active ? 'is-pressed bg-brand-burgundy text-brand-paper' : 'bg-brand-paper text-brand-charcoal'}`;
+                        if (led) led.className = `mode-led w-3.5 h-3.5 rounded-full border-2 border-brand-charcoal ${active ? 'bg-brand-gold animate-led' : 'bg-brand-well'}`;
                     }
                 });
 
-                // QR Big Screen Toggle: Static Text ("QR จอใหญ่"), No Green/Red Swap, Uses Pressed/Border + Status Dot (●)
                 const qrBtn = document.getElementById('btn-toggle-qr-screen');
                 const qrDot = document.getElementById('qr-active-dot');
                 if (qrBtn && qrDot) {
@@ -2063,7 +2853,14 @@
                     }
                 }
 
-                const modeMap = { lobby: 'หน้าต้อนรับ', wheel: 'วงล้อแจกโชค', gift: 'ของขวัญของใคร' };
+                const modeMap = {
+                    lobby: 'หน้าต้อนรับ',
+                    wheel: 'วงล้อแจกโชค',
+                    gift: 'ของขวัญของใคร',
+                    picgame: 'มินิเกม: ซูมมั่ว & ใครกันนะ?',
+                    stopwatch: 'มินิเกม: เป๊ะป่ะล่ะ!',
+                    dare: 'มินิเกม: วงล้อพาไป'
+                };
                 const monLbl = document.getElementById('monitor-mode-label');
                 if (monLbl) {
                     monLbl.textContent = state.showQrOnScreen ? 'โหมด: QR เช็กอินขึ้นจอใหญ่' : `โหมด: ${modeMap[state.stageMode] || 'หน้าต้อนรับ'}`;
@@ -2072,14 +2869,17 @@
                 renderLiveMonitor();
                 renderWheelTab();
                 renderGiftTab();
+                renderMiniGamesTab();
                 renderGuestsTab();
             } else {
                 renderGuestView();
                 renderBoard();
             }
+
+            ensureStopwatchTicker();
         }
 
-        // --- Guest View (?role=guest) ---
+        // --- Guest View ---
         function renderGuestView() {
             const c = document.getElementById('guest-card-container');
             if (!c) return;
@@ -2095,17 +2895,11 @@
                         </span>
                         <span class="text-xs font-bold ev-text opacity-75">ลงทะเบียนเข้างาน</span>
                     </div>
-
-                    ${poster ? `
-                    <div class="ev-well p-2.5 rounded-2xl">
-                        <img src="${poster}" alt="Event Poster" class="w-full max-h-56 object-contain rounded-xl">
-                    </div>` : ''}
-
+                    ${poster ? `<div class="ev-well p-2.5 rounded-2xl"><img src="${poster}" alt="Event Poster" class="w-full max-h-56 object-contain rounded-xl"></div>` : ''}
                     <div class="text-center space-y-1">
                         <h2 class="text-2xl font-black ev-text leading-tight">${escapeHtml(state.config.eventName)}</h2>
                         <p class="text-xs sm:text-sm ev-text opacity-85">${escapeHtml(state.config.welcome)}</p>
                     </div>
-
                     <div class="space-y-3.5">
                         <div>
                             <label class="text-xs font-extrabold ev-accent-text block mb-1">ชื่อเล่น / ชื่อที่ใช้ในงาน *</label>
@@ -2115,18 +2909,14 @@
                             <label class="text-xs font-extrabold ev-accent-text block mb-1">โต๊ะ / แผนก (ไม่บังคับ)</label>
                             <input id="g-table" placeholder="เช่น โต๊ะ A3 / ทีม Design" class="w-full rounded-xl px-4 py-3 text-sm font-bold ev-input">
                         </div>
-
                         ${state.config.allowWheelOptOut ? `
                         <label class="flex items-center gap-2.5 text-xs font-bold ev-text ev-well p-3.5 rounded-2xl cursor-pointer">
                             <input id="g-optout-wheel" type="checkbox" class="w-4 h-4 accent-[var(--ev-accent)]">
                             <span>ขอสละสิทธิ์ไม่ร่วมลุ้นรางวัลวงล้อ</span>
                         </label>` : ''}
-
                         ${state.config.enableGift ? `
                         <div class="ev-well p-4 rounded-2xl space-y-3.5">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-black ev-accent-text"><i class="fa-solid fa-gift mr-1.5"></i>นำของขวัญมาร่วมจับไหม?</span>
-                            </div>
+                            <span class="text-xs font-black ev-accent-text block"><i class="fa-solid fa-gift mr-1.5"></i>นำของขวัญมาร่วมจับไหม?</span>
                             <div class="grid grid-cols-2 gap-2.5 text-xs font-extrabold ev-text">
                                 <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border-2 border-[var(--ev-accent)] cursor-pointer bg-[var(--ev-surface)]">
                                     <input id="g-gift-yes" name="giftOpt" type="radio" checked onchange="document.getElementById('g-photo-area')?.classList.remove('hidden')">
@@ -2137,7 +2927,6 @@
                                     <span>ไม่เข้าร่วม</span>
                                 </label>
                             </div>
-
                             ${state.config.giftPhotoCheckIn ? `
                             <div id="g-photo-area" class="space-y-2.5 pt-1">
                                 <div id="guest-photo-preview">
@@ -2155,7 +2944,6 @@
                                 </div>
                             </div>` : ''}
                         </div>` : ''}
-
                         <button onclick="submitGuestCheckIn()" class="w-full py-4 rounded-2xl font-black text-base ev-accent-btn">
                             เช็กอินเข้างานเลย! 🎉
                         </button>
@@ -2164,9 +2952,7 @@
                 return;
             }
 
-            // Checked-in Guest VIP Pass Card
             const isMyTurn = state.delegateId === me.id;
-            const prize = getCurrentPrize();
             c.innerHTML = `
             <div class="ev-surface rounded-[2rem] p-6 sm:p-7 space-y-5 text-center">
                 <div class="flex items-center justify-between gap-2 border-b-2 border-[var(--ev-accent)]/35 pb-3">
@@ -2175,30 +2961,13 @@
                     </span>
                     <span class="text-xs font-extrabold ev-text opacity-85">${escapeHtml(me.table || 'แขกผู้มีเกียรติ')}</span>
                 </div>
-
-                ${poster && !isMyTurn ? `
-                <div class="ev-well p-2 rounded-2xl">
-                    <img src="${poster}" alt="Event Poster" class="w-full max-h-40 object-contain rounded-xl">
-                </div>` : ''}
-
+                ${poster && !isMyTurn ? `<div class="ev-well p-2 rounded-2xl"><img src="${poster}" alt="Event Poster" class="w-full max-h-40 object-contain rounded-xl"></div>` : ''}
                 <div>
                     <div class="text-xs font-bold ev-accent-text uppercase tracking-wider">บัตรประจำตัวผู้ร่วมงาน</div>
                     <h2 class="text-2xl sm:text-3xl font-black ev-text mt-0.5">คุณ ${escapeHtml(me.name)}</h2>
                 </div>
 
-                ${isMyTurn ? `
-                    <div class="ev-well rounded-3xl p-5 space-y-4 animate-arcade">
-                        <div class="inline-block px-3 py-1 rounded-full text-xs font-black ev-badge">🎯 พิธีกรมอบสิทธิ์ให้คุณกดสุ่ม!</div>
-                        ${prize.image ? `<img src="${prize.image}" class="w-full max-h-40 object-contain rounded-xl mx-auto">` : `<div class="text-5xl">🎡</div>`}
-                        <div>
-                            <div class="text-xs ev-text opacity-80 font-bold">รางวัลรอบนี้</div>
-                            <div class="text-lg font-black ev-accent-text">${escapeHtml(prize.name)}</div>
-                        </div>
-                        <button onclick="spinLuckyWheel('${escapeHtml(me.name)}')" class="w-full py-4 rounded-2xl font-black text-lg ev-accent-btn">
-                            🎲 กดสุ่มผู้โชคดีเลย!
-                        </button>
-                    </div>
-                ` : `
+                ${isMyTurn ? buildDelegatedConsoleHTML(me.name) : `
                     <div class="ev-well rounded-2xl p-4 text-sm font-medium ev-text">
                         ${escapeHtml(state.config.lobbyMsg)}
                     </div>
@@ -2207,20 +2976,15 @@
                 ${state.config.enableGift ? `
                 <div class="ev-well rounded-2xl p-4 text-left space-y-3">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-black ev-accent-text">
-                            <i class="fa-solid fa-gift mr-1"></i>ของขวัญของคุณ
-                        </span>
+                        <span class="text-xs font-black ev-accent-text"><i class="fa-solid fa-gift mr-1"></i>ของขวัญของคุณ</span>
                         ${state.giftsLocked ? `
-                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[var(--ev-surface)] ev-text border border-[var(--ev-accent)]">
-                                🔒 ล็อกรายชื่อแล้ว
-                            </span>
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[var(--ev-surface)] ev-text border border-[var(--ev-accent)]">🔒 ล็อกรายชื่อแล้ว</span>
                         ` : `
                             <button onclick="toggleGuestSelfGift()" class="text-[11px] font-extrabold px-3 py-1 rounded-lg ev-secondary-btn">
                                 ${me.giftOptIn ? 'เข้าร่วมอยู่ (แตะเพื่อยกเลิก)' : 'ไม่ได้ร่วม (แตะเพื่อเข้าร่วม)'}
                             </button>
                         `}
                     </div>
-
                     ${me.giftOptIn ? `
                         ${me.giftPhoto
                             ? `<div class="bg-[var(--ev-surface)] p-2 rounded-xl border border-[var(--ev-accent)]/40"><img src="${me.giftPhoto}" class="w-full max-h-44 object-contain rounded-lg"></div>`
@@ -2246,8 +3010,9 @@
         function renderVipView() {
             const c = document.getElementById('vip-container');
             if (!c) return;
-            const prize = getCurrentPrize();
             const isVipTurn = state.delegateId === 'VIP';
+            const prize = getCurrentPrize();
+
             c.innerHTML = `
                 <div class="flex items-center justify-center">
                     <span class="px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest ev-badge">
@@ -2255,23 +3020,14 @@
                     </span>
                 </div>
 
-                <div class="ev-well rounded-3xl p-5 space-y-3">
-                    ${prize.image
-                        ? `<img src="${prize.image}" class="w-full max-h-56 object-contain rounded-2xl mx-auto">`
-                        : `<div class="text-6xl py-3">🎁</div>`
-                    }
-                    <div class="text-xs font-bold ev-accent-text uppercase tracking-wider">รางวัลประจำรอบนี้</div>
-                    <h2 class="text-2xl sm:text-3xl font-black ev-text leading-tight">${escapeHtml(prize.name)}</h2>
-                </div>
-
-                ${isVipTurn ? `
-                    <div class="pt-2 animate-arcade">
-                        <button onclick="spinLuckyWheel('VIP')" class="w-full py-6 rounded-[1.75rem] font-black text-2xl ev-accent-btn">
-                            🎲 กดสุ่มผู้โชคดีเลย!
-                        </button>
-                        <p class="text-xs font-bold ev-accent-text mt-3">✨ แท่นกดพร้อมทำงานแล้ว แตะปุ่มด้านบนเพื่อสุ่มรางวัลขึ้นจอใหญ่</p>
+                ${isVipTurn ? buildDelegatedConsoleHTML('VIP') : `
+                    <div class="ev-well rounded-3xl p-5 space-y-3">
+                        <div class="text-5xl py-2">${state.stageMode === 'stopwatch' ? '⏱️' : (state.stageMode === 'dare' ? '🎯' : '🎁')}</div>
+                        <div class="text-xs font-bold ev-accent-text uppercase tracking-wider">${escapeHtml(state.config.eventName)}</div>
+                        <h2 class="text-xl sm:text-2xl font-black ev-text leading-tight">
+                            ${state.stageMode === 'wheel' ? escapeHtml(prize.name) : 'แท่นกดพิเศษพร้อมรับคำสั่ง'}
+                        </h2>
                     </div>
-                ` : `
                     <div class="ev-well rounded-2xl p-5 text-sm font-bold ev-text opacity-85 flex items-center justify-center gap-2.5">
                         <i class="fa-solid fa-hourglass-half ev-accent-text"></i>
                         <span>รอพิธีกรส่งสิทธิ์ปุ่มกดมาที่เครื่อง VIP...</span>
@@ -2280,114 +3036,209 @@
             `;
         }
 
-        // --- Stage HTML Builder (Shared by Big Screen & Live Screen Monitor with separate QR IDs) ---
+        // --- Stage HTML Builder (Big Screen & Live Monitor) ---
         function buildStageHTML(qrBoxId = 'stage-qr-box') {
             const poster = state.config.posterImg || '';
 
-            // 1. QR Check-in Overlay on Big Screen
+            // 1. QR Check-in Overlay
             if (state.showQrOnScreen) {
                 const url = `${window.location.origin}${window.location.pathname}?event=${EVENT_ID}&role=guest`;
                 return `
                     <div class="ev-surface rounded-[2.5rem] px-8 py-8 sm:px-14 sm:py-10 flex flex-col items-center gap-5 max-w-3xl w-full animate-pop">
-                        <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-widest ev-badge">
-                            📱 SCAN TO CHECK-IN
-                        </span>
+                        <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-widest ev-badge">📱 SCAN TO CHECK-IN</span>
                         <h2 class="text-3xl sm:text-5xl font-black ev-text leading-tight">${escapeHtml(state.config.eventName)}</h2>
                         <div class="bg-white p-5 sm:p-6 rounded-[2rem] border-4 border-[#22201A] shadow-[0_8px_0_#22201A] inline-flex items-center justify-center">
                             <div id="${qrBoxId}"></div>
                         </div>
-                        <p class="text-sm sm:text-base font-bold ev-accent-text">สแกน QR Code เพื่อลงทะเบียนเข้างานและลุ้นรางวัล</p>
+                        <p class="text-sm sm:text-base font-bold ev-accent-text">สแกน QR Code เพื่อลงทะเบียนเข้างานและร่วมสนุก</p>
                         <p class="text-xs ev-text opacity-70 break-all max-w-lg">${escapeHtml(url)}</p>
-                    </div>
-                `;
+                    </div>`;
             }
 
-            // 2. Lucky Wheel Stage
+            // 2. Lucky Wheel
             if (state.stageMode === 'wheel') {
                 const prize = getCurrentPrize();
                 const last = state.lastWinnerResult;
                 if (last) {
                     return `
                         <div class="ev-surface rounded-[2.5rem] px-8 py-9 sm:px-14 sm:py-12 flex flex-col items-center gap-5 max-w-4xl w-full animate-pop">
-                            <span class="px-5 py-1.5 rounded-full text-sm sm:text-base font-black uppercase tracking-widest ev-badge">
-                                🎉 CONGRATULATIONS • ขอแสดงความยินดี 🎉
-                            </span>
-                            ${last.prizeImage ? `
-                            <div class="ev-well p-3 rounded-3xl">
-                                <img src="${last.prizeImage}" class="max-h-52 object-contain rounded-2xl">
-                            </div>` : ''}
+                            <span class="px-5 py-1.5 rounded-full text-sm sm:text-base font-black uppercase tracking-widest ev-badge">🎉 CONGRATULATIONS • ขอแสดงความยินดี 🎉</span>
+                            ${last.prizeImage ? `<div class="ev-well p-3 rounded-3xl"><img src="${last.prizeImage}" class="max-h-52 object-contain rounded-2xl"></div>` : ''}
                             <div class="text-xl sm:text-3xl font-extrabold ev-text">${escapeHtml(last.title)}</div>
                             <div class="ev-well px-10 py-7 rounded-[2rem] w-full max-w-2xl">
                                 <div class="text-xs sm:text-sm font-bold ev-text opacity-75 mb-1">ผู้โชคดีได้แก่</div>
                                 <div class="text-4xl sm:text-6xl font-black ev-accent-text leading-tight">คุณ ${escapeHtml(last.guestName)}</div>
                                 ${last.guestTable ? `<div class="text-base sm:text-xl font-bold ev-text opacity-90 mt-2">${escapeHtml(last.guestTable)}</div>` : ''}
                             </div>
-                        </div>
-                    `;
+                        </div>`;
                 }
                 return `
                     <div class="ev-surface rounded-[2.5rem] px-8 py-9 sm:px-14 sm:py-12 flex flex-col items-center gap-6 max-w-4xl w-full animate-pop">
-                        <span class="px-5 py-1.5 rounded-full text-sm font-black uppercase tracking-widest ev-badge">
-                            🎡 LUCKY DRAW • รางวัลรอบถัดไป
-                        </span>
-                        ${prize.image ? `
-                        <div class="ev-well p-4 rounded-3xl">
-                            <img src="${prize.image}" class="max-h-64 sm:max-h-72 object-contain rounded-2xl">
-                        </div>` : `<div class="text-7xl sm:text-8xl py-2">🎁</div>`}
+                        <span class="px-5 py-1.5 rounded-full text-sm font-black uppercase tracking-widest ev-badge">🎡 LUCKY DRAW • รางวัลรอบถัดไป</span>
+                        ${prize.image ? `<div class="ev-well p-4 rounded-3xl"><img src="${prize.image}" class="max-h-64 sm:max-h-72 object-contain rounded-2xl"></div>` : `<div class="text-7xl sm:text-8xl py-2">🎁</div>`}
                         <h2 class="text-3xl sm:text-6xl font-black ev-text leading-tight">${escapeHtml(prize.name)}</h2>
                         <p class="text-sm sm:text-lg font-bold ev-accent-text">เตรียมลุ้นผู้โชคดีพร้อมกันบนเวที!</p>
-                    </div>
-                `;
+                    </div>`;
             }
 
-            // 3. Gift Owner Reveal Stage (ของขวัญของใคร)
+            // 3. Gift Owner Reveal
             if (state.stageMode === 'gift') {
                 const g = state.lastGiftResult;
                 if (g) {
                     return `
                         <div class="ev-surface rounded-[2.5rem] px-8 py-9 sm:px-14 sm:py-11 flex flex-col items-center gap-5 max-w-4xl w-full animate-pop">
-                            <span class="px-5 py-1.5 rounded-full text-sm font-black uppercase tracking-widest ev-badge">
-                                🎁 เปิดเฉลยเจ้าของของขวัญ (${escapeHtml(g.order)}/${escapeHtml(g.total)})
-                            </span>
-                            ${g.giftPhoto ? `
-                            <div class="ev-well p-3.5 rounded-3xl">
-                                <img src="${g.giftPhoto}" class="max-h-64 sm:max-h-80 object-contain rounded-2xl">
-                            </div>` : `<div class="text-7xl sm:text-8xl py-3">🎁</div>`}
+                            <span class="px-5 py-1.5 rounded-full text-sm font-black uppercase tracking-widest ev-badge">🎁 เปิดเฉลยเจ้าของของขวัญ (${escapeHtml(g.order)}/${escapeHtml(g.total)})</span>
+                            ${g.giftPhoto ? `<div class="ev-well p-3.5 rounded-3xl"><img src="${g.giftPhoto}" class="max-h-64 sm:max-h-80 object-contain rounded-2xl"></div>` : `<div class="text-7xl sm:text-8xl py-3">🎁</div>`}
                             <div class="ev-well px-10 py-6 rounded-[2rem] w-full max-w-2xl">
                                 <div class="text-xs sm:text-sm font-bold ev-text opacity-80 mb-1">เจ้าของของขวัญชิ้นนี้คือ</div>
                                 <div class="text-3xl sm:text-6xl font-black ev-accent-text leading-tight">คุณ ${escapeHtml(g.guestName)}</div>
                                 ${g.guestTable ? `<div class="text-base sm:text-xl font-bold ev-text opacity-90 mt-2">${escapeHtml(g.guestTable)}</div>` : ''}
                             </div>
-                        </div>
-                    `;
+                        </div>`;
                 }
                 const optedCount = state.guests.filter(x => x.giftOptIn).length;
                 return `
                     <div class="ev-surface rounded-[2.5rem] px-8 py-12 sm:px-14 sm:py-14 flex flex-col items-center gap-5 max-w-3xl w-full animate-pop">
-                        <span class="px-5 py-1.5 rounded-full text-sm font-black uppercase tracking-widest ev-badge">
-                            🎁 GIFT EXCHANGE STAGE
-                        </span>
+                        <span class="px-5 py-1.5 rounded-full text-sm font-black uppercase tracking-widest ev-badge">🎁 GIFT EXCHANGE STAGE</span>
                         <div class="text-7xl sm:text-8xl">🎁</div>
                         <h2 class="text-3xl sm:text-6xl font-black ev-text">ช่วงของขวัญของใคร</h2>
                         <p class="text-base sm:text-xl font-bold ev-accent-text">ผู้ร่วมส่งของขวัญทั้งหมด ${optedCount} ท่าน • เตรียมเปิดเฉลยทีละชิ้น!</p>
-                    </div>
-                `;
+                    </div>`;
             }
 
-            // 4. Default Lobby / Welcome Stage (Shows Event Poster object-contain without cropping)
+            // 4. MINI-GAME 1: ซูมมั่ว...แต่ชัวร์ไหม? & ใครกันนะ? (picgame)
+            if (state.stageMode === 'picgame') {
+                const pg = state.games.picGame;
+                const cur = getActivePicPuzzle();
+                if (!cur) {
+                    return `<div class="ev-surface rounded-[2.5rem] p-12 text-3xl font-black ev-text">🔍 เตรียมโจทย์ภาพปริศนา...</div>`;
+                }
+                const step = Math.max(0, Math.min(4, pg.step || 0));
+                const isZoom = cur.mode !== 'who';
+                const scale = isZoom ? ZOOM_SCALES[step] : 1;
+                const filterCss = isZoom ? 'none' : WHO_STYLES[step];
+                const visibleHints = (cur.hints || []).slice(0, pg.hintsShown || 0);
+
+                return `
+                    <div class="ev-surface rounded-[2.5rem] px-7 py-8 sm:px-12 sm:py-10 flex flex-col items-center gap-5 max-w-4xl w-full animate-pop">
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <span class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-widest ev-badge">
+                                ${isZoom ? '🔍 ซูมมั่ว...แต่ชัวร์ไหม?' : '👤 ใครกันนะ? / ภาพปริศนา'}
+                            </span>
+                            <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black ev-well ev-accent-text">
+                                ${isZoom ? `ระดับซูม ${scale}x` : `ความชัดระดับ ${step + 1}/5`}
+                            </span>
+                        </div>
+
+                        <div class="ev-well p-3 rounded-3xl w-full max-w-2xl h-72 sm:h-[420px] overflow-hidden flex items-center justify-center relative">
+                            <img src="${cur.image}"
+                                class="w-full h-full object-contain puzzle-img-transition"
+                                style="transform: scale(${scale}); transform-origin: ${cur.focusX || 50}% ${cur.focusY || 50}%; filter: ${filterCss};">
+                        </div>
+
+                        ${visibleHints.length ? `
+                        <div class="flex flex-wrap items-center justify-center gap-2.5">
+                            ${visibleHints.map((h, idx) => `
+                                <span class="px-4 py-2 rounded-2xl ev-well text-sm sm:text-lg font-extrabold ev-text animate-pop">
+                                    💡 คำใบ้ ${idx + 1}: <strong class="ev-accent-text">${escapeHtml(h)}</strong>
+                                </span>
+                            `).join('')}
+                        </div>` : ''}
+
+                        ${pg.answerShown ? `
+                            <div class="ev-well px-10 py-5 rounded-3xl border-4 border-[var(--ev-accent)] animate-pop">
+                                <div class="text-xs sm:text-sm font-bold ev-text opacity-80">เฉลยคำตอบคือ...</div>
+                                <div class="text-3xl sm:text-5xl font-black ev-accent-text mt-1">🎉 ${escapeHtml(cur.answer)} 🎉</div>
+                            </div>
+                        ` : `
+                            <p class="text-base sm:text-2xl font-black ev-accent-text">รู้คำตอบแล้วรีบยกมือตะโกนทายเลย!</p>
+                        `}
+                    </div>`;
+            }
+
+            // 5. MINI-GAME 2: เป๊ะป่ะล่ะ! (stopwatch)
+            if (state.stageMode === 'stopwatch') {
+                const sw = state.games.stopwatch;
+                const stopSec = (sw.elapsedMs / 1000);
+                const diff = Math.abs(stopSec - sw.targetSec);
+                const disp = sw.status === 'stopped' ? stopSec.toFixed(2) : '0.00';
+
+                let verdict = 'เตรียมตัวจับจังหวะให้เป๊ะ!';
+                if (sw.status === 'running') verdict = sw.blindMode ? '🙈 ซ่อนตัวเลขช่วงท้าย กะจังหวะในใจแล้วกดหยุด!' : 'กำลังวิ่ง... เล็งให้ตรงเป้าแล้วกดหยุด!';
+                if (sw.status === 'stopped') {
+                    if (diff === 0) verdict = '🔥 JACKPOT เป๊ะระดับเทพ 0.00 วินาที!! 🔥';
+                    else if (diff <= 0.05) verdict = `🎯 โคตรเป๊ะ! คลาดเคลื่อนแค่ ±${diff.toFixed(2)} วินาที!`;
+                    else if (diff <= 0.25) verdict = `👏 เกือบเป๊ะ! คลาดเคลื่อน ±${diff.toFixed(2)} วินาที`;
+                    else verdict = `😆 คลาดเคลื่อนไป ±${diff.toFixed(2)} วินาที!`;
+                }
+
+                return `
+                    <div class="ev-surface rounded-[2.5rem] px-8 py-9 sm:px-14 sm:py-11 flex flex-col items-center gap-6 max-w-4xl w-full animate-pop">
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <span class="px-5 py-1.5 rounded-full text-sm font-black uppercase tracking-widest ev-badge">⏱️ เป๊ะป่ะล่ะ! STOP THE CLOCK</span>
+                            <span class="px-4 py-1.5 rounded-full text-sm font-black ev-well ev-text">👤 ${escapeHtml(sw.playerName || 'ผู้ท้าชิง')}</span>
+                        </div>
+
+                        <div class="text-xl sm:text-3xl font-extrabold ev-text">
+                            หยุดเวลาให้ตรงเป้าหมาย <span class="ev-accent-text font-mono-timer text-3xl sm:text-4xl">${sw.targetSec.toFixed(2)}</span> วินาที
+                        </div>
+
+                        <div class="ev-well px-10 py-8 rounded-[2.25rem] w-full max-w-xl">
+                            <div class="font-mono-timer text-6xl sm:text-8xl font-extrabold ev-accent-text tracking-tight live-sw-stage-digits">${disp}</div>
+                            <div class="text-base sm:text-xl font-black ev-text mt-3">${verdict}</div>
+                        </div>
+
+                        ${sw.leaderboard.length ? `
+                        <div class="w-full max-w-xl space-y-2 text-left">
+                            <div class="text-xs sm:text-sm font-black ev-accent-text uppercase tracking-wider text-center">🏆 อันดับคนมือนิ่งสูงสุด (Top 3)</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                ${sw.leaderboard.slice(0, 3).map((item, idx) => `
+                                    <div class="ev-well p-3 rounded-2xl text-center">
+                                        <div class="text-xs font-black ev-accent-text">#${idx + 1} ${escapeHtml(item.name)}</div>
+                                        <div class="font-mono-timer text-lg font-extrabold ev-text">${item.timeSec.toFixed(2)}s</div>
+                                        <div class="text-[11px] font-bold ev-text opacity-75">±${item.diffSec.toFixed(2)}s</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>` : ''}
+                    </div>`;
+            }
+
+            // 6. MINI-GAME 3: วงล้อพาไป (dare)
+            if (state.stageMode === 'dare') {
+                const d = state.games.dare;
+                const p = d.currentPrompt;
+                const catNames = { fun: '🤣 หมวดสายฮาหน้าเวที', secret: '🤫 หมวดล้วงความลับ', mission: '🔥 หมวดภารกิจวัดใจ' };
+                return `
+                    <div class="ev-surface rounded-[2.5rem] px-8 py-10 sm:px-14 sm:py-12 flex flex-col items-center gap-6 max-w-4xl w-full animate-pop">
+                        <span class="px-5 py-1.5 rounded-full text-sm font-black uppercase tracking-widest ev-badge">🎯 วงล้อพาไป • PARTY ROULETTE</span>
+                        ${(p?.target || d.targetGuestName) ? `
+                            <div class="px-5 py-2 rounded-2xl ev-well text-lg sm:text-2xl font-black ev-text">
+                                ผู้รับภารกิจ: <span class="ev-accent-text">คุณ ${escapeHtml(p?.target || d.targetGuestName)}</span>
+                            </div>
+                        ` : ''}
+
+                        ${p ? `
+                            <div class="ev-well px-8 py-9 sm:px-12 sm:py-11 rounded-[2.25rem] w-full max-w-3xl space-y-4 animate-pop">
+                                <div class="text-sm sm:text-base font-black ev-accent-text">${catNames[p.cat] || '🎪 ภารกิจพิเศษ'}</div>
+                                <div class="text-2xl sm:text-5xl font-black ev-text leading-snug">“${escapeHtml(p.text)}”</div>
+                            </div>
+                        ` : `
+                            <div class="text-7xl sm:text-8xl py-2">🎪</div>
+                            <h2 class="text-3xl sm:text-5xl font-black ev-text">จะโดนคำถาม หรือ ภารกิจวัดใจ?</h2>
+                            <p class="text-base sm:text-xl font-bold ev-accent-text">กดปุ่มหมุนสุ่มโจทย์เพื่อลุ้นพร้อมกันทั้งห้อง!</p>
+                        `}
+                    </div>`;
+            }
+
+            // 7. Default Lobby
             return `
                 <div class="ev-surface rounded-[2.5rem] px-8 py-9 sm:px-14 sm:py-12 flex flex-col items-center gap-6 max-w-4xl w-full animate-pop">
-                    <span class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-widest ev-badge">
-                        ✨ WELCOME TO THE PARTY ✨
-                    </span>
-                    ${poster ? `
-                    <div class="ev-well p-3.5 rounded-3xl w-full flex items-center justify-center">
-                        <img src="${poster}" alt="Event Poster" class="max-h-[48vh] w-full object-contain rounded-2xl">
-                    </div>` : `<div class="text-7xl sm:text-8xl">🎉</div>`}
+                    <span class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-widest ev-badge">✨ WELCOME TO THE PARTY ✨</span>
+                    ${poster ? `<div class="ev-well p-3.5 rounded-3xl w-full flex items-center justify-center"><img src="${poster}" alt="Event Poster" class="max-h-[48vh] w-full object-contain rounded-2xl"></div>` : `<div class="text-7xl sm:text-8xl">🎉</div>`}
                     <h2 class="text-3xl sm:text-6xl font-black ev-text leading-tight">${escapeHtml(state.config.eventName)}</h2>
                     <p class="text-base sm:text-xl font-medium ev-text opacity-90 max-w-2xl whitespace-pre-line">${escapeHtml(state.config.welcome)}</p>
-                </div>
-            `;
+                </div>`;
         }
 
         function renderScreenView() {
@@ -2408,7 +3259,7 @@
             const mon = document.getElementById('mc-live-monitor');
             if (!mon) return;
             mon.innerHTML = `
-                <div class="scale-[0.42] origin-center w-[225%] flex flex-col items-center justify-center pointer-events-none select-none">
+                <div class="scale-[0.41] origin-center w-[230%] flex flex-col items-center justify-center pointer-events-none select-none">
                     ${buildStageHTML('monitor-qr-box')}
                 </div>`;
             if (state.showQrOnScreen) {
@@ -2445,9 +3296,7 @@
                                     ${isCur ? `<span class="text-[10px] font-black text-brand-burgundy">● รางวัลที่เลือกอยู่ตอนนี้</span>` : ''}
                                 </div>
                             </div>
-                            <button onclick="deletePrize('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl bg-brand-well text-brand-burgundy border border-brand-charcoal text-xs font-extrabold hover:bg-brand-burgundy hover:text-white transition shrink-0">
-                                ลบ
-                            </button>
+                            <button onclick="deletePrize('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl bg-brand-well text-brand-burgundy border border-brand-charcoal text-xs font-extrabold hover:bg-brand-burgundy hover:text-white transition shrink-0">ลบ</button>
                         </div>`;
                     }).join('');
                 }
@@ -2465,14 +3314,11 @@
 
             const dStatus = document.getElementById('mc-delegate-status');
             if (dStatus) {
-                if (state.delegateId === 'VIP') {
-                    dStatus.textContent = '👑 เครื่องปุ่มกด VIP';
-                } else if (state.delegateId) {
+                if (state.delegateId === 'VIP') dStatus.textContent = '👑 เครื่องปุ่มกด VIP';
+                else if (state.delegateId) {
                     const g = state.guests.find(x => x.id === state.delegateId);
                     dStatus.textContent = g ? `🎯 คุณ ${g.name}${g.table ? ' (' + g.table + ')' : ''}` : 'ไม่มี (MC กดเอง)';
-                } else {
-                    dStatus.textContent = 'ไม่มี (MC กดเอง)';
-                }
+                } else dStatus.textContent = 'ไม่มี (MC กดเอง)';
             }
         }
 
@@ -2503,7 +3349,6 @@
                 return;
             }
 
-            // Sort: revealed items with most recent order or keep clean visual grouping
             const sorted = [...opted].sort((a, b) => {
                 if (!!a.giftRevealed !== !!b.giftRevealed) return a.giftRevealed ? 1 : -1;
                 return (a.giftRevealOrder || 0) - (b.giftRevealOrder || 0);
@@ -2518,17 +3363,11 @@
                             </span>
                             <span class="text-[11px] font-bold text-brand-espresso">${escapeHtml(g.table || 'ไม่ระบุโต๊ะ')}</span>
                         </div>
-
                         <div class="h-44 rounded-2xl well-3d flex items-center justify-center overflow-hidden p-2">
-                            ${g.giftPhoto
-                                ? `<img src="${g.giftPhoto}" class="w-full h-full object-contain rounded-xl">`
-                                : `<div class="text-center text-xs font-bold text-brand-espresso/65"><div class="text-2xl mb-1">📷</div>ยังไม่มีรูปของขวัญ</div>`
-                            }
+                            ${g.giftPhoto ? `<img src="${g.giftPhoto}" class="w-full h-full object-contain rounded-xl">` : `<div class="text-center text-xs font-bold text-brand-espresso/65"><div class="text-2xl mb-1">📷</div>ยังไม่มีรูปของขวัญ</div>`}
                         </div>
-
                         <div class="font-black text-base text-brand-charcoal truncate">คุณ ${escapeHtml(g.name)}</div>
                     </div>
-
                     <div class="flex gap-2 pt-1">
                         <button onclick="spotlightGiftOnScreen('${escapeHtml(g.id)}')" class="flex-1 py-2 rounded-xl bg-brand-charcoal text-brand-paper text-xs font-extrabold btn-3d-sm">
                             <i class="fa-solid fa-tv mr-1 text-brand-gold"></i>ขึ้นจอใหญ่
@@ -2541,6 +3380,177 @@
             `).join('');
         }
 
+        // --- MC Mini-Games Tab Renderer ---
+        function renderMiniGamesTab() {
+            // 1. Picture Game Panel
+            const pg = state.games.picGame;
+            const badge = document.getElementById('picgame-count-badge');
+            if (badge) badge.textContent = `${pg.items.length} ข้อ`;
+
+            const pList = document.getElementById('picgame-list');
+            if (pList) {
+                pList.innerHTML = pg.items.length ? pg.items.map(item => {
+                    const active = item.id === pg.currentId;
+                    return `
+                    <div onclick="selectPicPuzzle('${escapeHtml(item.id)}')" class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border-2 cursor-pointer transition ${active ? 'bg-brand-gold/30 border-brand-burgundy' : 'bg-brand-paper border-brand-espresso/30 hover:bg-brand-well'}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img src="${item.image}" class="w-11 h-11 object-contain rounded-xl bg-brand-charcoal border border-brand-charcoal shrink-0">
+                            <div class="min-w-0">
+                                <div class="text-xs font-black text-brand-charcoal truncate">${escapeHtml(item.answer)}</div>
+                                <div class="text-[10px] font-bold text-brand-espresso">${item.mode === 'who' ? '👤 โหมดใครกันนะ (เงา/เบลอ)' : '🔍 โหมดซูมมั่ว'} • คำใบ้ ${item.hints?.length || 0} ข้อ</div>
+                            </div>
+                        </div>
+                        <button onclick="event.stopPropagation(); deletePicPuzzle('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg bg-brand-well text-brand-burgundy border border-brand-charcoal text-[11px] font-extrabold">ลบ</button>
+                    </div>`;
+                }).join('') : `<div class="text-xs text-center text-brand-espresso py-4">ยังไม่มีโจทย์ภาพ</div>`;
+            }
+
+            const ctrlBody = document.getElementById('mc-picgame-control-body');
+            const curPic = getActivePicPuzzle();
+            if (ctrlBody) {
+                if (!curPic) {
+                    ctrlBody.innerHTML = `<div class="well-3d p-8 rounded-2xl text-center text-xs font-bold text-brand-espresso">กรุณาเพิ่มหรือเลือกโจทย์ภาพทางด้านซ้าย</div>`;
+                } else {
+                    const step = pg.step || 0;
+                    const isZoom = curPic.mode !== 'who';
+                    const stepLabels = isZoom ? ['8x ลึกสุด', '4.8x', '2.8x', '1.6x', '1x ภาพเต็ม'] : ['เงาดำปริศนา', 'เบลอหนัก', 'เบลอกลาง', 'เบลอจาง', 'ภาพจริง'];
+                    ctrlBody.innerHTML = `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                            <div class="well-3d p-2.5 rounded-2xl h-48 overflow-hidden flex items-center justify-center bg-brand-charcoal">
+                                <img src="${curPic.image}" class="w-full h-full object-contain puzzle-img-transition"
+                                    style="transform: scale(${isZoom ? ZOOM_SCALES[step] : 1}); transform-origin: ${curPic.focusX || 50}% ${curPic.focusY || 50}%; filter: ${isZoom ? 'none' : WHO_STYLES[step]};">
+                            </div>
+                            <div class="space-y-2.5">
+                                <div class="well-3d p-3 rounded-xl">
+                                    <div class="text-[10px] font-black text-brand-espresso uppercase">เฉลยหลังบ้าน (เห็นเฉพาะ MC)</div>
+                                    <div class="text-base font-black text-brand-burgundy">${escapeHtml(curPic.answer)}</div>
+                                </div>
+                                <div class="text-xs font-bold text-brand-espresso">
+                                    สถานะบนจอ: <strong class="text-brand-charcoal">${stepLabels[step]}</strong> ${pg.answerShown ? '<span class="text-brand-burgundy">(ขึ้นข้อความเฉลยแล้ว)</span>' : ''}
+                                </div>
+                                <div class="text-xs font-bold text-brand-espresso">
+                                    คำใบ้ที่เปิดแล้ว: <strong class="text-brand-charcoal">${pg.hintsShown || 0} / ${curPic.hints?.length || 0} ข้อ</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5 Direct Step Jump Buttons -->
+                        <div class="grid grid-cols-5 gap-2">
+                            ${stepLabels.map((lbl, idx) => `
+                                <button onclick="setPicGameStep(${idx})" class="py-2 px-1 rounded-xl text-[11px] font-black btn-3d-sm ${step === idx ? 'bg-brand-charcoal text-brand-paper is-pressed' : 'bg-brand-paper text-brand-charcoal'}">
+                                    ${idx + 1}. ${lbl}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                            <button onclick="stepPicGameOut()" class="py-3.5 rounded-2xl bg-brand-gold text-brand-charcoal text-xs sm:text-sm font-black btn-3d">
+                                ${isZoom ? '🔍 ซูมออก 1 สเต็ป' : '✨ เพิ่มความชัด 1 สเต็ป'}
+                            </button>
+                            <button onclick="revealNextPicHint()" class="py-3.5 rounded-2xl bg-brand-caramel text-brand-paper text-xs sm:text-sm font-black btn-3d">
+                                💡 เปิดคำใบ้ถัดไป (${pg.hintsShown || 0}/${curPic.hints?.length || 0})
+                            </button>
+                            <button onclick="revealPicAnswerFull()" class="py-3.5 rounded-2xl bg-brand-burgundy text-brand-paper text-xs sm:text-sm font-black btn-3d">
+                                🎉 เฉลยภาพเต็ม + คำตอบ!
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+
+            // 2. Stopwatch Panel
+            const sw = state.games.stopwatch;
+            const swCustom = document.getElementById('sw-custom-target');
+            if (swCustom && document.activeElement !== swCustom) swCustom.value = sw.targetSec.toFixed(2);
+            const swBlind = document.getElementById('sw-blind-toggle');
+            if (swBlind) swBlind.checked = !!sw.blindMode;
+            const swName = document.getElementById('sw-player-name');
+            if (swName && document.activeElement !== swName) swName.value = sw.playerName || '';
+
+            const swPBadge = document.getElementById('mc-sw-player-badge');
+            if (swPBadge) swPBadge.textContent = `ผู้เล่น: ${sw.playerName || 'ผู้ท้าชิง'}`;
+            const swTBadge = document.getElementById('mc-sw-target-badge');
+            if (swTBadge) swTBadge.textContent = `เป้าหมาย: ${sw.targetSec.toFixed(2)} วินาที`;
+
+            const swDigits = document.getElementById('mc-sw-live-digits');
+            const swDiffLbl = document.getElementById('mc-sw-diff-label');
+            const swMainBtn = document.getElementById('mc-sw-main-btn');
+            if (swDigits && swMainBtn && swDiffLbl) {
+                if (sw.status === 'running') {
+                    swMainBtn.textContent = '🛑 กดหยุดเวลา! (STOP)';
+                    swMainBtn.className = 'col-span-2 py-3.5 rounded-2xl bg-brand-gold text-brand-charcoal text-base font-black btn-3d animate-arcade';
+                    swDiffLbl.textContent = sw.blindMode ? 'บนจอใหญ่จะซ่อนตัวเลขเมื่อผ่านครึ่งทาง' : 'เวลาเดินอยู่... กดหยุดให้ตรงเป้า!';
+                } else if (sw.status === 'stopped') {
+                    const sec = sw.elapsedMs / 1000;
+                    const diff = Math.abs(sec - sw.targetSec);
+                    swDigits.textContent = sec.toFixed(2);
+                    swDiffLbl.textContent = `หยุดที่ ${sec.toFixed(2)}s (คลาดเคลื่อน ±${diff.toFixed(2)}s)`;
+                    swMainBtn.textContent = '▶ เริ่มรอบถัดไป (START)';
+                    swMainBtn.className = 'col-span-2 py-3.5 rounded-2xl bg-brand-burgundy text-brand-paper text-base font-black btn-3d';
+                } else {
+                    swDigits.textContent = '0.00';
+                    swDiffLbl.textContent = 'พร้อมเริ่มจับเวลา';
+                    swMainBtn.textContent = '▶ กดเริ่มเวลา (START)';
+                    swMainBtn.className = 'col-span-2 py-3.5 rounded-2xl bg-brand-burgundy text-brand-paper text-base font-black btn-3d';
+                }
+            }
+
+            const swBoard = document.getElementById('mc-sw-leaderboard');
+            if (swBoard) {
+                swBoard.innerHTML = sw.leaderboard.length ? sw.leaderboard.map((item, idx) => `
+                    <div class="flex items-center justify-between p-3 rounded-2xl border-2 border-brand-charcoal ${idx === 0 ? 'bg-brand-gold/35' : 'bg-brand-paper'}">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-brand-charcoal text-brand-gold font-black text-xs flex items-center justify-center">#${idx + 1}</span>
+                            <div>
+                                <div class="font-black text-sm text-brand-charcoal">${escapeHtml(item.name)}</div>
+                                <div class="text-[11px] font-bold text-brand-espresso">เป้า ${item.targetSec.toFixed(2)}s • คลาดเคลื่อน ±${item.diffSec.toFixed(2)}s</div>
+                            </div>
+                        </div>
+                        <span class="font-mono-timer font-extrabold text-base text-brand-burgundy">${item.timeSec.toFixed(2)}s</span>
+                    </div>
+                `).join('') : `<div class="well-3d p-6 rounded-2xl text-center text-xs font-bold text-brand-espresso">ยังไม่มีสถิติผู้ท้าชิงในรอบนี้</div>`;
+            }
+
+            // 3. Dare Roulette Panel
+            const d = state.games.dare;
+            const catMeta = [
+                { id: 'all', label: '🎪 รวมทุกหมวด' },
+                { id: 'fun', label: '🤣 สายฮาหน้าเวที' },
+                { id: 'secret', label: '🤫 ล้วงความลับ' },
+                { id: 'mission', label: '🔥 ภารกิจวัดใจ' }
+            ];
+            const pills = document.getElementById('dare-cat-pills');
+            if (pills) {
+                pills.innerHTML = catMeta.map(c => `
+                    <button onclick="setDareCategory('${c.id}')" class="px-3.5 py-2 rounded-xl text-xs font-black btn-3d-sm ${d.category === c.id ? 'bg-brand-charcoal text-brand-paper is-pressed' : 'bg-brand-paper text-brand-charcoal'}">
+                        ${c.label}
+                    </button>
+                `).join('');
+            }
+            const tReadout = document.getElementById('dare-target-readout');
+            if (tReadout) tReadout.textContent = d.targetGuestName || 'ไม่ระบุ (เล่นรวม/คนบนเวที)';
+
+            const curDareBox = document.getElementById('mc-dare-current-box');
+            if (curDareBox) {
+                curDareBox.innerHTML = d.currentPrompt
+                    ? `<div class="text-[11px] font-black text-brand-caramel uppercase">โจทย์ล่าสุดบนจอใหญ่</div>
+                       <div class="text-base sm:text-lg font-black text-brand-charcoal">“${escapeHtml(d.currentPrompt.text)}”</div>`
+                    : `<div class="text-xs font-bold text-brand-espresso py-2">ยังไม่ได้กดสุ่มโจทย์ขึ้นจอใหญ่</div>`;
+            }
+
+            const dareList = document.getElementById('mc-dare-list');
+            if (dareList) {
+                const filtered = d.category === 'all' ? d.items : d.items.filter(x => x.cat === d.category);
+                const badgeIcon = { fun: '🤣', secret: '🤫', mission: '🔥' };
+                dareList.innerHTML = filtered.length ? filtered.map(item => `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-brand-paper border border-brand-espresso/35 text-xs">
+                        <span class="font-bold text-brand-charcoal">${badgeIcon[item.cat] || '🎯'} ${escapeHtml(item.text)}</span>
+                        <button onclick="deleteDareItem('${escapeHtml(item.id)}')" class="text-brand-burgundy font-black px-2 shrink-0">ลบ</button>
+                    </div>
+                `).join('') : `<div class="text-xs text-center text-brand-espresso py-4">ไม่มีโจทย์ในหมวดนี้</div>`;
+            }
+        }
+
         // --- MC Guests Tab ---
         function renderGuestsTab() {
             document.querySelectorAll('.guest-filter-pill').forEach(p => {
@@ -2549,9 +3559,7 @@
             });
 
             const q = (document.getElementById('guest-search-input')?.value || '').trim().toLowerCase();
-            let list = state.guests.filter(g =>
-                g.name.toLowerCase().includes(q) || (g.table || '').toLowerCase().includes(q)
-            );
+            let list = state.guests.filter(g => g.name.toLowerCase().includes(q) || (g.table || '').toLowerCase().includes(q));
             if (currentGuestFilter === 'wheel') list = list.filter(g => g.wheelEligible !== false);
             if (currentGuestFilter === 'gift') list = list.filter(g => g.giftOptIn);
             if (currentGuestFilter === 'nophoto') list = list.filter(g => g.giftOptIn && !g.giftPhoto);
@@ -2571,18 +3579,14 @@
                     <div class="space-y-2.5">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <div class="font-black text-base text-brand-charcoal truncate">
-                                    คุณ ${escapeHtml(g.name)}
-                                </div>
+                                <div class="font-black text-base text-brand-charcoal truncate">คุณ ${escapeHtml(g.name)}</div>
                                 <div class="text-xs font-bold text-brand-espresso">${escapeHtml(g.table || 'ไม่ระบุโต๊ะ')}</div>
                             </div>
                             <button onclick="toggleGuestWheel('${escapeHtml(g.id)}')" class="px-3 py-1 rounded-full text-[11px] font-black border-2 border-brand-charcoal shrink-0 ${eligible ? 'bg-brand-gold text-brand-charcoal' : 'bg-brand-burgundy text-brand-paper'}">
                                 วงล้อ: ${eligible ? 'ได้สิทธิ์' : 'ตัดสิทธิ์'}
                             </button>
                         </div>
-
-                        ${isHolder ? `<div class="px-2.5 py-1 rounded-lg bg-brand-burgundy text-brand-paper text-[11px] font-black inline-block">🎯 กำลังถือสิทธิ์ปุ่มกดสุ่ม</div>` : ''}
-
+                        ${isHolder ? `<div class="px-2.5 py-1 rounded-lg bg-brand-burgundy text-brand-paper text-[11px] font-black inline-block">🎯 กำลังถือสิทธิ์ปุ่มกด</div>` : ''}
                         <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
                             <span class="px-2.5 py-0.5 rounded-full border border-brand-charcoal ${g.giftOptIn ? 'bg-brand-caramel text-brand-paper' : 'bg-brand-well text-brand-espresso'}">
                                 ${g.giftOptIn ? '🎁 จับของขวัญ' : 'ไม่จับของขวัญ'}
@@ -2593,7 +3597,6 @@
                             </span>` : ''}
                         </div>
                     </div>
-
                     <div class="flex gap-2 pt-1">
                         <button onclick="grantPrivilegeToGuest('${escapeHtml(g.id)}')" class="flex-1 py-2 rounded-xl bg-brand-burgundy text-brand-paper text-xs font-black btn-3d-sm">
                             <i class="fa-solid fa-gamepad mr-1"></i>มอบสิทธิ์กด
@@ -2616,11 +3619,12 @@
                 list.innerHTML = `<p class="text-xs ev-text opacity-70 text-center py-5 font-medium">ยังไม่มีประกาศผลรางวัลบนเวที</p>`;
                 return;
             }
+            const iconMap = { gift: '🎁', wheel: '🎡', game: '🎮' };
             list.innerHTML = state.results.map(r => `
                 <div class="flex items-center justify-between gap-3 p-3 rounded-2xl ev-well text-xs">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <span class="w-8 h-8 rounded-xl ev-badge flex items-center justify-center text-sm shrink-0">
-                            ${r.type === 'gift' ? '🎁' : '🎡'}
+                            ${iconMap[r.type] || '🏆'}
                         </span>
                         <div class="min-w-0">
                             <div class="font-extrabold ev-accent-text truncate">${escapeHtml(r.title)}</div>
@@ -2632,7 +3636,7 @@
             `).join('');
         }
 
-        // --- Esc Key Handler for Pure Stage Mode (?role=screen) ---
+        // Esc Key Handler for Pure Stage Mode (?role=screen)
         window.addEventListener('keydown', (e) => {
             if (ROLE === 'screen' && e.key === 'Escape') {
                 document.getElementById('screen-esc-hint').classList.toggle('hidden');
@@ -2653,11 +3657,9 @@
                 return;
             }
 
-            // Inside an Event Room
             applyEventThemeCSS(state.config.theme);
 
             if (ROLE === 'screen') {
-                // Pure Stage Mode: No Header, No Controls
                 document.getElementById('app-header').classList.add('hidden');
                 document.getElementById('app-main').classList.remove('hidden');
                 document.getElementById('view-screen').classList.remove('hidden');
