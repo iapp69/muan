@@ -162,18 +162,18 @@
     <!-- =========================================================
          TOP HEADER (สำหรับหน้า Event: แขก/VIP/จอใหญ่/MC)
          ========================================================= -->
-    <header id="app-header" class="hidden sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <header id="app-header" class="hidden sticky top-0 z-40 bg-[#f4f1ea]/95 dark:bg-[#22201A]/95 backdrop-blur-md border-b border-[#5D4D3B]/30">
         <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <button onclick="goToEventHome()" title="กลับหน้าหลักของงานนี้" class="flex items-center gap-2.5 text-left hover:opacity-80 transition cursor-pointer">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-fuchsia-600 to-amber-500 text-white flex items-center justify-center font-extrabold text-lg shadow">ม</div>
+                <div class="w-9 h-9 rounded-xl bg-[#823525] text-[#f4f1ea] flex items-center justify-center font-extrabold text-lg shadow border-b-2 border-[#5D4D3B]">ม</div>
                 <div>
-                    <h1 id="header-event-name" class="font-extrabold text-sm sm:text-base bg-gradient-to-r from-fuchsia-600 to-amber-500 bg-clip-text text-transparent leading-tight">ม่วน (Muan)</h1>
-                    <p class="text-[10px] text-slate-400">Party Hub • Real-time Sync</p>
+                    <h1 id="header-event-name" class="font-extrabold text-sm sm:text-base text-[#823525] dark:text-[#BA9F6E] leading-tight">ม่วน (Muan)</h1>
+                    <p class="text-[10px] text-[#5D4D3B] dark:text-[#BA9F6E]/70">Party Hub • Real-time Sync</p>
                 </div>
             </button>
 
             <!-- Role Switcher (ซ่อนอัตโนมัติสำหรับ แขก / VIP / จอใหญ่) -->
-            <div id="mc-role-switcher" class="hidden flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl text-[11px] font-bold">
+            <div id="mc-role-switcher" class="hidden flex items-center gap-1 bg-white dark:bg-[#2c2820] border border-[#5D4D3B]/25 p-1 rounded-2xl text-[11px] font-bold">
                 <button id="role-btn-guest" onclick="switchRole('guest')" class="px-2.5 py-1.5 rounded-xl"><i class="fa-solid fa-mobile-screen mr-1"></i>มือถือแขก</button>
                 <button id="role-btn-vip" onclick="switchRole('vip')" class="px-2.5 py-1.5 rounded-xl"><i class="fa-solid fa-crown mr-1"></i>ปุ่ม VIP</button>
                 <button id="role-btn-screen" onclick="switchRole('screen')" class="px-2.5 py-1.5 rounded-xl"><i class="fa-solid fa-tv mr-1"></i>จอใหญ่</button>
@@ -183,15 +183,15 @@
             <!-- Right Controls -->
             <div class="flex items-center gap-1.5">
                 <div id="mc-header-actions" class="hidden flex items-center gap-1.5">
-                    <button onclick="goToAdminHub()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] font-bold">← Admin Hub</button>
-                    <button onclick="openQrModal(EVENT_ID, state.config.eventName)" class="px-2.5 py-1.5 rounded-xl bg-fuchsia-100 dark:bg-fuchsia-900/40 text-fuchsia-700 dark:text-fuchsia-300 text-[11px] font-bold">
+                    <button onclick="goToAdminHub()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#2c2820] border border-[#5D4D3B]/25 text-[#5D4D3B] dark:text-[#BA9F6E] text-[11px] font-bold">← Admin Hub</button>
+                    <button onclick="openQrModal(EVENT_ID, state.config.eventName)" class="px-2.5 py-1.5 rounded-xl bg-[#BA9F6E]/25 text-[#5D4D3B] dark:text-[#BA9F6E] border border-[#BA9F6E]/50 text-[11px] font-bold">
                         <i class="fa-solid fa-qrcode mr-1"></i>QR เช็กอิน
                     </button>
-                    <button onclick="openPopoutScreen()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[11px] font-bold">
+                    <button onclick="openPopoutScreen()" class="px-2.5 py-1.5 rounded-xl bg-[#22201A] dark:bg-[#BA9F6E] text-[#f4f1ea] dark:text-[#22201A] text-[11px] font-bold">
                         <i class="fa-solid fa-up-right-from-square mr-1"></i>แยกจอใหญ่
                     </button>
                 </div>
-                <button onclick="toggleDarkMode()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs">
+                <button onclick="toggleDarkMode()" class="w-8 h-8 rounded-xl bg-white dark:bg-[#2c2820] border border-[#5D4D3B]/25 text-[#5D4D3B] dark:text-[#BA9F6E] text-xs">
                     <i class="fa-solid fa-circle-half-stroke"></i>
                 </button>
             </div>
@@ -486,10 +486,10 @@
                                 <input id="cfg-msg-pending" class="w-full mt-1 rounded-xl px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                             </div>
                             <div>
-                                <label class="text-xs font-bold text-slate-500">ตั้งเวลาจบงานอัตโนมัติ (ไม่บังคับ)</label>
-                                <input id="cfg-end-time" type="datetime-local" class="w-full mt-1 rounded-xl px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                                <label class="text-xs font-bold text-[#5D4D3B] dark:text-[#BA9F6E]/80">ตั้งเวลาจบงานอัตโนมัติ (ไม่บังคับ)</label>
+                                <input id="cfg-end-time" type="datetime-local" class="w-full mt-1 rounded-xl px-3 py-2 text-xs bg-[#f4f1ea] dark:bg-[#22201A] border border-[#5D4D3B]/30 outline-none focus:border-[#BA9F6E]">
                             </div>
-                            <button onclick="saveConfigFromInputs()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-amber-500 text-white font-extrabold shadow">💾 บันทึกการตั้งค่าทั้งหมด</button>
+                            <button onclick="saveConfigFromInputs()" class="w-full py-3 rounded-2xl bg-[#823525] hover:bg-[#6d2b1d] text-[#f4f1ea] font-extrabold btn-3d">💾 บันทึกการตั้งค่าทั้งหมด</button>
                         </div>
                     </div>
                 </div>
@@ -838,6 +838,7 @@
             sessionStorage.setItem(`muan_mc_ok_${EVENT_ID}`, '1');
             showOnlySection(null);
             switchRole('mc');
+            switchMcTab(urlParams.get('tab') || 'control');
         }
 
         // --- Role & Tabs ---
@@ -852,8 +853,8 @@
                 const btn = document.getElementById(`role-btn-${r}`);
                 if (btn) {
                     btn.className = r === role
-                        ? 'px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-fuchsia-600 shadow-sm'
-                        : 'px-2.5 py-1.5 rounded-xl text-slate-500';
+                        ? 'px-2.5 py-1.5 rounded-xl bg-[#823525] text-[#f4f1ea] shadow-sm'
+                        : 'px-2.5 py-1.5 rounded-xl text-[#5D4D3B] dark:text-[#BA9F6E]/80';
                 }
             });
             renderAll(false);
@@ -867,8 +868,8 @@
                 if (panel) panel.classList.toggle('hidden', t !== tab);
                 if (btn) {
                     btn.className = t === tab
-                        ? 'px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap bg-gradient-to-r from-fuchsia-600 to-amber-500 text-white shadow'
-                        : 'px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300';
+                        ? 'px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap bg-[#823525] text-[#f4f1ea] btn-3d'
+                        : 'px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap bg-white dark:bg-[#2c2820] border border-[#5D4D3B]/30 text-[#5D4D3B] dark:text-[#BA9F6E]';
                 }
             });
             if (tab === 'lucky' || tab === 'gift') renderDrawSetup();
